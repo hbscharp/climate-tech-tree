@@ -1,0 +1,1652 @@
+{
+  "Biogen": {
+    "slot": 0,
+    "name": "Biogenetics",
+    "description": "Understanding the intricacies of the genetic code",
+    "requires": [],
+    "leads_to": [
+      "Brain",
+      "Gene"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 3,
+      "wealth": 2,
+      "growth": 2
+    },
+    "flags": "000100000",
+    "track": "Life and cognition",
+    "tier": 1
+  },
+  "Indust": {
+    "slot": 1,
+    "name": "Industrial Base",
+    "description": "Bootstrap our industrial infrastructure",
+    "requires": [],
+    "leads_to": [
+      "Super",
+      "Chemist",
+      "Poly",
+      "IndEcon"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Computing and industry",
+    "tier": 1
+  },
+  "InfNet": {
+    "slot": 2,
+    "name": "Information Networks",
+    "description": "The foundation of scientific research",
+    "requires": [],
+    "leads_to": [
+      "Chaos",
+      "Poly",
+      "PlaNets"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 3,
+      "wealth": 2,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Computing and industry",
+    "tier": 1
+  },
+  "Physic": {
+    "slot": 3,
+    "name": "Applied Physics",
+    "description": "Powerful, versatile modern lasers",
+    "requires": [],
+    "leads_to": [
+      "Chaos",
+      "Chemist",
+      "OptComp"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 2,
+      "wealth": 1,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 1
+  },
+  "Psych": {
+    "slot": 4,
+    "name": "Social Psych",
+    "description": "We must build a stable society",
+    "requires": [],
+    "leads_to": [
+      "DocLoy",
+      "EthCalc",
+      "Brain"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 1
+  },
+  "Mobile": {
+    "slot": 5,
+    "name": "Doctrine: Mobility",
+    "description": "Fast attacks and disciplined troops succeed on Planet as on Earth",
+    "requires": [],
+    "leads_to": [
+      "DocFlex",
+      "DocLoy"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 0,
+      "wealth": 0,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 1
+  },
+  "Ecology": {
+    "slot": 6,
+    "name": "Centauri Ecology",
+    "description": "By studying the Xenofungus we can learn how to survive",
+    "requires": [],
+    "leads_to": [
+      "CentEmp",
+      "EcoEng"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 2,
+      "growth": 3
+    },
+    "flags": "100000000",
+    "track": "Environment and economics",
+    "tier": 1
+  },
+  "Super": {
+    "slot": 7,
+    "name": "Superconductor",
+    "description": "Efficient energy transmission for powerful weaponry",
+    "requires": [
+      "OptComp",
+      "Indust"
+    ],
+    "leads_to": [
+      "E=Mc2",
+      "Fusion"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 2,
+      "wealth": 0,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 4
+  },
+  "Chaos": {
+    "slot": 8,
+    "name": "Nonlinear Mathematics",
+    "description": "Harness Chaos Theory for new kinds of weaponry",
+    "requires": [
+      "Physic",
+      "InfNet"
+    ],
+    "leads_to": [
+      "String"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 3,
+      "wealth": 0,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 2
+  },
+  "E=Mc2": {
+    "slot": 9,
+    "name": "Applied Relativity",
+    "description": "Updating Einstein's theories",
+    "requires": [
+      "Super",
+      "Subat"
+    ],
+    "leads_to": [
+      "Unified",
+      "DocSec"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 3,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 5
+  },
+  "Fusion": {
+    "slot": 10,
+    "name": "Fusion Power",
+    "description": "A cheap, clean power source",
+    "requires": [
+      "Algor",
+      "Super"
+    ],
+    "leads_to": [
+      "EcoEng2",
+      "SupLube"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 6
+  },
+  "Alloys": {
+    "slot": 11,
+    "name": "Silksteel Alloys",
+    "description": "Strong, flexible metals for construction and defense",
+    "requires": [
+      "Subat",
+      "IndAuto"
+    ],
+    "leads_to": [
+      "Magnets",
+      "DocSec"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 0,
+      "wealth": 4,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 4
+  },
+  "Subat": {
+    "slot": 12,
+    "name": "Advanced Subatomic Theory",
+    "description": "The search for the smallest particles of matter",
+    "requires": [
+      "Chemist",
+      "Poly"
+    ],
+    "leads_to": [
+      "E=Mc2",
+      "Alloys"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 3,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 3
+  },
+  "Chemist": {
+    "slot": 13,
+    "name": "High Energy Chemistry",
+    "description": "Better defenses through Chemistry",
+    "requires": [
+      "Indust",
+      "Physic"
+    ],
+    "leads_to": [
+      "Subat",
+      "Fossil"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 2
+  },
+  "Surface": {
+    "slot": 14,
+    "name": "Frictionless Surfaces",
+    "description": "Materials not subject to friction ",
+    "requires": [
+      "Unified",
+      "IndRob"
+    ],
+    "leads_to": [
+      "Quantum"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 3,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 10
+  },
+  "Metal": {
+    "slot": 15,
+    "name": "Nanometallurgy",
+    "description": "Manipulate metals at the molecular level",
+    "requires": [
+      "ProbMec",
+      "DocInit"
+    ],
+    "leads_to": [
+      "MatComp",
+      "QuanMac"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 1,
+      "wealth": 0,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 8
+  },
+  "String": {
+    "slot": 16,
+    "name": "Superstring Theory",
+    "description": "Understand the fundamental forces of the universe",
+    "requires": [
+      "Chaos",
+      "Cyber"
+    ],
+    "leads_to": [
+      "Magnets"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 2,
+      "wealth": 0,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 5
+  },
+  "MilAlg": {
+    "slot": 17,
+    "name": "Advanced Military Algorithms",
+    "description": "Apply new tools to new kinds of warfare",
+    "requires": [
+      "DocFlex",
+      "OptComp"
+    ],
+    "leads_to": [
+      "Algor",
+      "Viral"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 0,
+      "wealth": 1,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 4
+  },
+  "Magnets": {
+    "slot": 18,
+    "name": "Monopole Magnets",
+    "description": "The secrets of magnetism",
+    "requires": [
+      "String",
+      "Alloys"
+    ],
+    "leads_to": [
+      "Unified",
+      "NanoMin"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 1,
+      "wealth": 5,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 6
+  },
+  "MatComp": {
+    "slot": 19,
+    "name": "Matter Compression",
+    "description": "Create materials of extremely high density",
+    "requires": [
+      "Metal",
+      "NanoMin"
+    ],
+    "leads_to": [
+      "Solids"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 9
+  },
+  "Unified": {
+    "slot": 20,
+    "name": "Unified Field Theory",
+    "description": "Discover the fundamental mechanism of the universe",
+    "requires": [
+      "Magnets",
+      "E=Mc2"
+    ],
+    "leads_to": [
+      "Surface",
+      "Create"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 3,
+      "wealth": 0,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 7
+  },
+  "Gravity": {
+    "slot": 21,
+    "name": "Graviton Theory",
+    "description": "Unlock the mechanisms of gravity",
+    "requires": [
+      "QuanMac",
+      "MindMac"
+    ],
+    "leads_to": [
+      "AGrav"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 0,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 13
+  },
+  "Poly": {
+    "slot": 22,
+    "name": "Polymorphic Software",
+    "description": "The first massive neural nets",
+    "requires": [
+      "Indust",
+      "InfNet"
+    ],
+    "leads_to": [
+      "Subat",
+      "OptComp"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 3,
+      "wealth": 1,
+      "growth": 0
+    },
+    "flags": "000000010",
+    "track": "Computing and industry",
+    "tier": 2
+  },
+  "AGrav": {
+    "slot": 23,
+    "name": "Applied Gravitonics",
+    "description": "Control the forces of gravity",
+    "requires": [
+      "Gravity",
+      "DigSent"
+    ],
+    "leads_to": [
+      "ConSing"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 0,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 14
+  },
+  "Quantum": {
+    "slot": 25,
+    "name": "Quantum Power",
+    "description": "Create incredible power by splitting light itself",
+    "requires": [
+      "Surface",
+      "PlaEcon"
+    ],
+    "leads_to": [
+      "QuanMac"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 11
+  },
+  "SingMec": {
+    "slot": 26,
+    "name": "Singularity Mechanics",
+    "description": "Unravel the secrets of black holes",
+    "requires": [
+      "Create",
+      "HAL9000"
+    ],
+    "leads_to": [
+      "ConSing"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 12
+  },
+  "ConSing": {
+    "slot": 27,
+    "name": "Controlled Singularity",
+    "description": "Control the power of black holes",
+    "requires": [
+      "SingMec",
+      "AGrav"
+    ],
+    "leads_to": [
+      "TranT"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 1,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 15
+  },
+  "TempMec": {
+    "slot": 28,
+    "name": "Temporal Mechanics",
+    "description": "Manipulate time itself",
+    "requires": [
+      "Eudaim",
+      "Matter"
+    ],
+    "leads_to": [
+      "Thresh"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "001000000",
+    "track": "Speculative capabilities",
+    "tier": 14
+  },
+  "ProbMec": {
+    "slot": 29,
+    "name": "Probability Mechanics",
+    "description": "Predict and control random events",
+    "requires": [
+      "DocSec",
+      "Algor"
+    ],
+    "leads_to": [
+      "Metal"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 7
+  },
+  "Algor": {
+    "slot": 30,
+    "name": "Pre-Sentient Algorithms",
+    "description": "Computers on the verge of self-awareness",
+    "requires": [
+      "MilAlg",
+      "Cyber"
+    ],
+    "leads_to": [
+      "Fusion",
+      "ProbMec",
+      "Orbital"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "000000010",
+    "track": "Computing and industry",
+    "tier": 5
+  },
+  "Solids": {
+    "slot": 31,
+    "name": "Super Tensile Solids",
+    "description": "Unbreakable materials",
+    "requires": [
+      "MatComp",
+      "Space"
+    ],
+    "leads_to": [
+      "NanEdit"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 0,
+      "wealth": 5,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 10
+  },
+  "PlaNets": {
+    "slot": 32,
+    "name": "Planetary Networks",
+    "description": "We can pool our knowledge with a worldwide database",
+    "requires": [
+      "InfNet"
+    ],
+    "leads_to": [
+      "IndAuto",
+      "Cyber"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Computing and industry",
+    "tier": 2
+  },
+  "DigSent": {
+    "slot": 33,
+    "name": "Digital Sentience",
+    "description": "Computers with personality",
+    "requires": [
+      "IndRob",
+      "MindMac"
+    ],
+    "leads_to": [
+      "AGrav",
+      "HAL9000",
+      "SentEco"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "000000010",
+    "track": "Speculative capabilities",
+    "tier": 10
+  },
+  "HAL9000": {
+    "slot": 34,
+    "name": "Self-Aware Machines",
+    "description": "Machines that think",
+    "requires": [
+      "Space",
+      "DigSent"
+    ],
+    "leads_to": [
+      "SingMec",
+      "NanEdit"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 3
+    },
+    "flags": "000000010",
+    "track": "Speculative capabilities",
+    "tier": 11
+  },
+  "DocInit": {
+    "slot": 35,
+    "name": "Doctrine: Initiative",
+    "description": "Complete naval supremacy requires new equipment and tactics",
+    "requires": [
+      "DocFlex",
+      "IndAuto"
+    ],
+    "leads_to": [
+      "Metal",
+      "HomoSup"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 0,
+      "wealth": 0,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 4
+  },
+  "DocFlex": {
+    "slot": 36,
+    "name": "Doctrine: Flexibility",
+    "description": "Control of Planet requires naval power",
+    "requires": [
+      "Mobile"
+    ],
+    "leads_to": [
+      "MilAlg",
+      "DocInit",
+      "DocAir"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 0,
+      "wealth": 1,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 2
+  },
+  "Integ": {
+    "slot": 37,
+    "name": "Intellectual Integrity",
+    "description": "Do not mistake wishes for truth",
+    "requires": [
+      "EthCalc",
+      "DocLoy"
+    ],
+    "leads_to": [
+      "Cyber",
+      "PlaEcon"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 3
+  },
+  "Fossil": {
+    "slot": 38,
+    "name": "Synthetic Fossil Fuels",
+    "description": "Man-made oil, coal, and natural gas",
+    "requires": [
+      "Chemist",
+      "Gene"
+    ],
+    "leads_to": [
+      "DocAir",
+      "SupLube"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 0,
+      "wealth": 2,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 4
+  },
+  "DocAir": {
+    "slot": 39,
+    "name": "Doctrine: Air Power",
+    "description": "Let us return to the air",
+    "requires": [
+      "Fossil",
+      "DocFlex"
+    ],
+    "leads_to": [
+      "MindMac",
+      "Orbital"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 0,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 5
+  },
+  "DocSec": {
+    "slot": 40,
+    "name": "Photon/Wave Mechanics",
+    "description": "Control light itself",
+    "requires": [
+      "E=Mc2",
+      "Alloys"
+    ],
+    "leads_to": [
+      "ProbMec"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 2,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 6
+  },
+  "MindMac": {
+    "slot": 41,
+    "name": "Mind/Machine Interface",
+    "description": "The integration of man and machine",
+    "requires": [
+      "DocAir",
+      "Neural"
+    ],
+    "leads_to": [
+      "Gravity",
+      "DigSent",
+      "BioMac"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 0,
+      "wealth": 2,
+      "growth": 2
+    },
+    "flags": "000000010",
+    "track": "Life and cognition",
+    "tier": 6
+  },
+  "NanoMin": {
+    "slot": 42,
+    "name": "Nanominiaturization",
+    "description": "Microscopic machines",
+    "requires": [
+      "Magnets",
+      "SupLube"
+    ],
+    "leads_to": [
+      "MatComp",
+      "IndRob"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 0,
+      "wealth": 4,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Computing and industry",
+    "tier": 8
+  },
+  "DocLoy": {
+    "slot": 43,
+    "name": "Doctrine: Loyalty",
+    "description": "Loyalty is the engine that drives armies",
+    "requires": [
+      "Mobile",
+      "Psych"
+    ],
+    "leads_to": [
+      "Integ"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 0,
+      "wealth": 2,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 2
+  },
+  "EthCalc": {
+    "slot": 44,
+    "name": "Ethical Calculus",
+    "description": "A new system of morality to encompass our future",
+    "requires": [
+      "Psych"
+    ],
+    "leads_to": [
+      "Integ",
+      "Gene"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 2
+  },
+  "IndEcon": {
+    "slot": 45,
+    "name": "Industrial Economics",
+    "description": "Even on Planet, industry creates wealth",
+    "requires": [
+      "Indust"
+    ],
+    "leads_to": [
+      "IndAuto",
+      "EnvEcon"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 5,
+      "growth": 2
+    },
+    "flags": "000000100",
+    "track": "Society and institutions",
+    "tier": 2
+  },
+  "IndAuto": {
+    "slot": 46,
+    "name": "Industrial Automation",
+    "description": "Robotics can help us build an empire",
+    "requires": [
+      "IndEcon",
+      "PlaNets"
+    ],
+    "leads_to": [
+      "Alloys",
+      "DocInit",
+      "Neural",
+      "IndRob"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 4,
+      "growth": 3
+    },
+    "flags": "000000100",
+    "track": "Computing and industry",
+    "tier": 3
+  },
+  "CentMed": {
+    "slot": 47,
+    "name": "Centauri Meditation",
+    "description": "Planet will speak to us...if we will listen",
+    "requires": [
+      "EcoEng",
+      "CentEmp"
+    ],
+    "leads_to": [
+      "CentGen"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 2,
+      "growth": 4
+    },
+    "flags": "001000000",
+    "track": "Planet and transcendence",
+    "tier": 5
+  },
+  "Brain": {
+    "slot": 48,
+    "name": "Secrets of the Human Brain",
+    "description": "Understanding the mechanisms of self-awareness",
+    "requires": [
+      "Psych",
+      "Biogen"
+    ],
+    "leads_to": [
+      "Neural",
+      "CentEmp"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 5,
+      "wealth": 0,
+      "growth": 3
+    },
+    "flags": "000000001",
+    "track": "Life and cognition",
+    "tier": 2
+  },
+  "Gene": {
+    "slot": 49,
+    "name": "Gene Splicing",
+    "description": "Enhancing plant and animal DNA",
+    "requires": [
+      "Biogen",
+      "EthCalc"
+    ],
+    "leads_to": [
+      "Fossil",
+      "BioEng",
+      "EcoEng"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 2,
+      "wealth": 4,
+      "growth": 3
+    },
+    "flags": "000100000",
+    "track": "Life and cognition",
+    "tier": 3
+  },
+  "BioEng": {
+    "slot": 50,
+    "name": "Bio-Engineering",
+    "description": "Unlock the last secrets of genetics",
+    "requires": [
+      "Gene",
+      "Neural"
+    ],
+    "leads_to": [
+      "Viral"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 2,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "000100000",
+    "track": "Life and cognition",
+    "tier": 5
+  },
+  "BioMac": {
+    "slot": 51,
+    "name": "Biomachinery",
+    "description": "Machinery integrated on a cellular level",
+    "requires": [
+      "MindMac",
+      "Viral"
+    ],
+    "leads_to": [
+      "HomoSup"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 4,
+      "growth": 1
+    },
+    "flags": "000100000",
+    "track": "Life and cognition",
+    "tier": 7
+  },
+  "Neural": {
+    "slot": 52,
+    "name": "Neural Grafting",
+    "description": "Enhance individuals with on-board circuitry",
+    "requires": [
+      "Brain",
+      "IndAuto"
+    ],
+    "leads_to": [
+      "MindMac",
+      "BioEng"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 1,
+      "growth": 1
+    },
+    "flags": "000000000",
+    "track": "Life and cognition",
+    "tier": 4
+  },
+  "Cyber": {
+    "slot": 53,
+    "name": "Cyberethics",
+    "description": "Defining the role of computers in society",
+    "requires": [
+      "PlaNets",
+      "Integ"
+    ],
+    "leads_to": [
+      "String",
+      "Algor"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 3,
+      "wealth": 4,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 4
+  },
+  "Eudaim": {
+    "slot": 54,
+    "name": "Eudaimonia",
+    "description": "True and complete happiness",
+    "requires": [
+      "SentEco",
+      "WillPow"
+    ],
+    "leads_to": [
+      "TempMec"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 12
+  },
+  "WillPow": {
+    "slot": 55,
+    "name": "The Will to Power",
+    "description": "In strength, wisdom",
+    "requires": [
+      "HomoSup",
+      "CentPsi"
+    ],
+    "leads_to": [
+      "Eudaim",
+      "Create"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 3,
+      "wealth": 1,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Society and institutions",
+    "tier": 9
+  },
+  "Thresh": {
+    "slot": 56,
+    "name": "Threshold of Transcendence",
+    "description": "The brink of a new epoch",
+    "requires": [
+      "Create",
+      "TempMec"
+    ],
+    "leads_to": [
+      "TranT"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "010000000",
+    "track": "Planet and transcendence",
+    "tier": 15
+  },
+  "Matter": {
+    "slot": 57,
+    "name": "Matter Transmission",
+    "description": "Transmit objects from one end of Planet to the other",
+    "requires": [
+      "NanEdit",
+      "AlphCen"
+    ],
+    "leads_to": [
+      "TempMec"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 0,
+      "wealth": 3,
+      "growth": 2
+    },
+    "flags": "010000000",
+    "track": "Speculative capabilities",
+    "tier": 13
+  },
+  "CentEmp": {
+    "slot": 58,
+    "name": "Centauri Empathy",
+    "description": "We must learn Planet’s ways",
+    "requires": [
+      "Brain",
+      "Ecology"
+    ],
+    "leads_to": [
+      "CentMed"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 0,
+      "growth": 6
+    },
+    "flags": "000000000",
+    "track": "Planet and transcendence",
+    "tier": 3
+  },
+  "EnvEcon": {
+    "slot": 59,
+    "name": "Environmental Economics",
+    "description": "An economy both lucrative and green",
+    "requires": [
+      "IndEcon",
+      "EcoEng"
+    ],
+    "leads_to": [
+      "PlaEcon",
+      "EcoEng2"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 4,
+      "growth": 3
+    },
+    "flags": "000000100",
+    "track": "Environment and economics",
+    "tier": 5
+  },
+  "EcoEng": {
+    "slot": 60,
+    "name": "Ecological Engineering",
+    "description": "We can reshape this world",
+    "requires": [
+      "Ecology",
+      "Gene"
+    ],
+    "leads_to": [
+      "CentMed",
+      "EnvEcon"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Environment and economics",
+    "tier": 4
+  },
+  "PlaEcon": {
+    "slot": 61,
+    "name": "Planetary Economics",
+    "description": "Unify global markets for maximum profits",
+    "requires": [
+      "EnvEcon",
+      "Integ"
+    ],
+    "leads_to": [
+      "Quantum",
+      "SentEco"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 4,
+      "growth": 3
+    },
+    "flags": "000000100",
+    "track": "Environment and economics",
+    "tier": 6
+  },
+  "EcoEng2": {
+    "slot": 62,
+    "name": "Adv. Ecological Engineering",
+    "description": "The last word in Terraforming",
+    "requires": [
+      "Fusion",
+      "EnvEcon"
+    ],
+    "leads_to": [
+      "CentPsi"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 0,
+      "wealth": 4,
+      "growth": 2
+    },
+    "flags": "000000000",
+    "track": "Environment and economics",
+    "tier": 7
+  },
+  "CentPsi": {
+    "slot": 63,
+    "name": "Centauri Psi",
+    "description": "Harness the Psi powers of the Mind Worm",
+    "requires": [
+      "CentGen",
+      "EcoEng2"
+    ],
+    "leads_to": [
+      "WillPow",
+      "AlphCen"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 1,
+      "wealth": 1,
+      "growth": 6
+    },
+    "flags": "100000000",
+    "track": "Planet and transcendence",
+    "tier": 8
+  },
+  "AlphCen": {
+    "slot": 64,
+    "name": "Secrets of Alpha Centauri",
+    "description": "Map the Planetary Mind",
+    "requires": [
+      "CentPsi",
+      "SentEco"
+    ],
+    "leads_to": [
+      "Matter"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 4,
+      "wealth": 0,
+      "growth": 2
+    },
+    "flags": "001001001",
+    "track": "Planet and transcendence",
+    "tier": 12
+  },
+  "Create": {
+    "slot": 65,
+    "name": "Secrets of Creation",
+    "description": "What is the purpose and order of the universe?",
+    "requires": [
+      "Unified",
+      "WillPow"
+    ],
+    "leads_to": [
+      "SingMec",
+      "Thresh"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 4,
+      "wealth": 1,
+      "growth": 0
+    },
+    "flags": "000000001",
+    "track": "Planet and transcendence",
+    "tier": 10
+  },
+  "Space": {
+    "slot": 66,
+    "name": "Advanced Spaceflight",
+    "description": "Explore the reaches of space",
+    "requires": [
+      "Orbital",
+      "SupLube"
+    ],
+    "leads_to": [
+      "Solids",
+      "HAL9000"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 4,
+      "wealth": 2,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 8
+  },
+  "HomoSup": {
+    "slot": 67,
+    "name": "Homo Superior",
+    "description": "Let us evolve our brains and bodies",
+    "requires": [
+      "BioMac",
+      "DocInit"
+    ],
+    "leads_to": [
+      "WillPow"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 2,
+      "wealth": 1,
+      "growth": 4
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 8
+  },
+  "SupLube": {
+    "slot": 68,
+    "name": "Organic Superlubricant",
+    "description": "Lubricants that learn where to apply themselves",
+    "requires": [
+      "Fusion",
+      "Fossil"
+    ],
+    "leads_to": [
+      "NanoMin",
+      "Space"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 2,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Energy and materials",
+    "tier": 7
+  },
+  "QuanMac": {
+    "slot": 69,
+    "name": "Quantum Machinery",
+    "description": "Immensely powerful machines",
+    "requires": [
+      "Quantum",
+      "Metal"
+    ],
+    "leads_to": [
+      "Gravity"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 4,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Speculative capabilities",
+    "tier": 12
+  },
+  "NanEdit": {
+    "slot": 71,
+    "name": "Matter Editation",
+    "description": "Manipulate the smallest particles of matter",
+    "requires": [
+      "HAL9000",
+      "Solids"
+    ],
+    "leads_to": [
+      "Matter"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 2,
+      "wealth": 3,
+      "growth": 1
+    },
+    "flags": "000100000",
+    "track": "Speculative capabilities",
+    "tier": 12
+  },
+  "OptComp": {
+    "slot": 72,
+    "name": "Optical Computers",
+    "description": "Computations at the speed of light",
+    "requires": [
+      "Physic",
+      "Poly"
+    ],
+    "leads_to": [
+      "Super",
+      "MilAlg"
+    ],
+    "weights": {
+      "power": 2,
+      "tech": 4,
+      "wealth": 1,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Computing and industry",
+    "tier": 3
+  },
+  "IndRob": {
+    "slot": 73,
+    "name": "Industrial Nanorobotics",
+    "description": "Miniature robotic factories",
+    "requires": [
+      "NanoMin",
+      "IndAuto"
+    ],
+    "leads_to": [
+      "Surface",
+      "DigSent"
+    ],
+    "weights": {
+      "power": 3,
+      "tech": 1,
+      "wealth": 8,
+      "growth": 1
+    },
+    "flags": "000000100",
+    "track": "Computing and industry",
+    "tier": 9
+  },
+  "CentGen": {
+    "slot": 74,
+    "name": "Centauri Genetics",
+    "description": "Decipher Planet’s genetic code",
+    "requires": [
+      "CentMed",
+      "Viral"
+    ],
+    "leads_to": [
+      "CentPsi"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 2,
+      "wealth": 0,
+      "growth": 5
+    },
+    "flags": "010000000",
+    "track": "Planet and transcendence",
+    "tier": 7
+  },
+  "SentEco": {
+    "slot": 75,
+    "name": "Sentient Econometrics",
+    "description": "Using intelligent computers to predict the economy",
+    "requires": [
+      "PlaEcon",
+      "DigSent"
+    ],
+    "leads_to": [
+      "Eudaim",
+      "AlphCen"
+    ],
+    "weights": {
+      "power": 1,
+      "tech": 1,
+      "wealth": 3,
+      "growth": 4
+    },
+    "flags": "000000100",
+    "track": "Environment and economics",
+    "tier": 11
+  },
+  "Viral": {
+    "slot": 76,
+    "name": "Retroviral Engineering",
+    "description": "We unleash this weapon at our own risk",
+    "requires": [
+      "BioEng",
+      "MilAlg"
+    ],
+    "leads_to": [
+      "BioMac",
+      "CentGen"
+    ],
+    "weights": {
+      "power": 4,
+      "tech": 2,
+      "wealth": 0,
+      "growth": 2
+    },
+    "flags": "000110000",
+    "track": "Life and cognition",
+    "tier": 6
+  },
+  "Orbital": {
+    "slot": 77,
+    "name": "Orbital Spaceflight",
+    "description": "Return to space",
+    "requires": [
+      "DocAir",
+      "Algor"
+    ],
+    "leads_to": [
+      "Space"
+    ],
+    "weights": {
+      "power": 0,
+      "tech": 4,
+      "wealth": 3,
+      "growth": 3
+    },
+    "flags": "000000000",
+    "track": "Physical science and space",
+    "tier": 6
+  },
+  "TranT": {
+    "slot": 88,
+    "name": "Transcendent Thought",
+    "description": "Beyond the Era of Individual Sentience",
+    "requires": [
+      "Thresh",
+      "ConSing"
+    ],
+    "leads_to": [],
+    "weights": {
+      "power": 0,
+      "tech": 2,
+      "wealth": 0,
+      "growth": 0
+    },
+    "flags": "000000000",
+    "track": "Planet and transcendence",
+    "tier": 16
+  }
+}
