@@ -4,14 +4,14 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-Stages 1, 2A–H (77 retrospectives) and 3A (20 candidates: G1–7, N1–6, S1–7) are complete. **Next: 3B — buildings, heating and cooling.** Work one batch at a time. Save the research before discussing findings. Update this checkpoint and the README after each batch.
+**Stages 1–3 complete: 77 historical retrospectives and 144 candidate capabilities. Next: Stage 4 — the Earth 2100 database and dependency graph.** See the [eight-batch inventory](README.md#stage-3-inventory) and [final institutions study](missing/institutions.md). Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-For 3B, compare passive design and retrofits, ventilation, heat pumps, district systems, refrigerants, heat resilience and building standards. Check who can afford safe temperatures, who pays for upgrades and what happens during an outage. Try a worked cold-day example separating useful heat, electric energy, peak power and load shifting. Reuse [S4 and S6](missing/storage.md) rather than inventing extra storage or flexibility. Consider IDs B1 onward. These are prompts, not a fixed candidate list.
+Start by deciding how to represent knowledge, deployable projects, operational capacity, policies and outcomes. Preserve source IDs and links when merging or splitting candidates. Distinguish hard prerequisites from alternatives, complementary investments, shared resources and optional upgrades. A policy that funds a retrofit does not produce a second energy saving. Test a small cross-branch example before scaling up. No Earth 2100 schema, graph or simulation is final yet.
 
 ## Research workflow
 
 - Use [3A](missing/electricity.md) for the overview, comparison bands and worked-example format. Add grouped catalogues and an [ETS guide](missing/ets-electricity.md) under `missing/`. Link relevant retrospectives. Check original facilities and improvements before calling something absent.
-- Search the user's Energy Transition Show notes **read-only** at `C:/src/attic/ETS/eps/episodes` if available. Recursively search `episode-*.md` (UTF-8) by filename and content. For 3B start with #53, #60, #170, #197 and #225. Match episode titles, dates and public URLs to frontmatter. Follow leads to papers or statistics; distinguish observations from model results. Do not copy the archive into the project.
+- Search the user's Energy Transition Show notes **read-only** at `C:/src/attic/ETS/eps/episodes` if available. Recursively search `episode-*.md` (UTF-8) by filename and content. The eight `missing/ets-*.md` guides record the selected readings for Stage 3. Match episode titles, dates and public URLs to frontmatter. Follow leads to papers or statistics; distinguish observations from model results. Do not copy the archive into the project.
 - Record maturity, infrastructure, materials, skills, timing, maintenance, alternatives, environmental costs and who benefits. Separate knowing how from being able to build, operate and renew. Regions can inherit capabilities. Track actual services and absolute impacts, not equipment purchases. Avoid counting the same asset twice.
 - Check relative links, unique IDs, citations and example arithmetic. Label illustrative assumptions and scenario dates. Preserve the original installation; `smac.json` and `index.md` are generated historical data, not the new tree.
 
@@ -19,14 +19,9 @@ For 3B, compare passive design and retrofits, ventilation, heat pumps, district 
 
 | Stage | Focus |
 | --- | --- |
-| 3C | Transportation and mobility |
-| 3D | Industrial decarbonization |
-| 3E | Food, agriculture and freshwater |
-| 3F | Climate science, mitigation and carbon removal |
-| 3G | Adaptation and ecosystem recovery |
-| 3H | Economic and institutional innovation |
+
 | 4 | Build a separate Earth 2100 database and dependency graph; test multiple paths without mandatory speculative breakthroughs |
 | 5 | Design mechanics and simulation; stress-test the [proposed endgame](retrospective/transcendent-thought.md) |
 | 6 | Visualize the historical tree, present capabilities and possible futures |
 
-Stage 3 collects candidates. Node boundaries, dependencies, balance and victory rules remain open.
+Stage 3 is a research catalogue. Node boundaries, dependencies, balance and victory rules remain open.

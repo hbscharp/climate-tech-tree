@@ -154,7 +154,7 @@ The future dates in these articles are scenario checkpoints, not deployment fore
 
 ## 3. Identify missing technologies
 
-Compare the 77 entries with climate capabilities that lack a dedicated node. Distinguish an omission from an existing terrain improvement, facility or technology under another name.
+**Stage 3 complete: 144 candidate capabilities across eight batches.** Compare the 77 historical entries with climate capabilities that lack a dedicated node. Distinguish an omission from an existing terrain improvement, facility or technology under another name. These identifiers are research references, not 144 compulsory inventions.
 
 ### Stage 3A — clean electricity and energy storage
 
@@ -165,7 +165,78 @@ Compare the 77 entries with climate capabilities that lack a dedicated node. Dis
 - [Storage and flexible demand](missing/storage.md) — seven ways to shift supply or demand, with explicit limits on double counting.
 - [Energy Transition Show reading guide](missing/ets-electricity.md) — episode references, evidence boundaries and questions to test.
 
-**Next: Stage 3B — buildings, heating and cooling.** Compare reducing heat demand, changing the energy source and shifting when equipment runs. Reuse Stage 3A's electricity and thermal storage accounts.
+### Stage 3B — buildings, heating and cooling
+
+[Start with the insulation trial and 100-home feeder example](missing/buildings.md). The 16 candidates bring Stage 3 to 36. Measure safe occupied hours as well as electricity: a cold home using no heat is not an efficiency success.
+
+- [Building design and renovation](missing/building-envelope.md) — B1–B8, from passive design to inspections.
+- [Heating, cooling and refrigeration](missing/heating-cooling.md) — B9–B16, from individual heat pumps to district networks and neighbourhood shade.
+- [Energy Transition Show reading guide](missing/ets-buildings.md) — nine episodes and follow-up studies.
+
+### Stage 3C — transportation and mobility
+
+[Start with the 120-appointment comparison](missing/mobility.md). The 16 candidates bring Stage 3 to 52. Measure affordable return journeys and reliable deliveries, not distance travelled alone.
+
+- [Everyday access](missing/everyday-access.md) — T1–T8, from neighbourhood services to public transport and street allocation.
+- [Vehicles, freight and long-distance travel](missing/vehicles-freight.md) — T9–T16, from charging to shipping and aviation.
+- [Energy Transition Show reading guide](missing/ets-mobility.md) — nine episodes, including the return to sustainable mobility in #283.
+
+### Stage 3D — industrial decarbonization
+
+[Start with the steel comparison and limestone balance](missing/industry.md). The 18 candidates bring Stage 3 to 70. Compare equivalent material service, not just tonnes produced. Keep the emissions from changing the electricity supply separate from the gains due to reuse.
+
+- [Materials and manufacturing](missing/industrial-materials.md) — I1–I10, from structural reuse and scrap quality to joint cement and steel recycling.
+- [Heat, chemistry and industrial infrastructure](missing/industrial-energy.md) — I11–I18, including hydrogen, ammonia, process emissions and conversion planning.
+- [Energy Transition Show reading guide](missing/ets-industry.md) — eight episodes and research follow-ups.
+
+### Stage 3E — food, agriculture and freshwater
+
+[Start with the river basin and harvest comparisons](missing/food-water.md). The 20 candidates bring Stage 3 to 90. Track usable return flows, seasonal water availability and affordable food reaching households.
+
+- [Farming and land](missing/farming.md) — F1–F8, from crop trials and nutrients to electric machinery and agrivoltaics.
+- [Food security](missing/food-security.md) — F9–F12, from preservation to affordable diets and reserves.
+- [Freshwater](missing/freshwater.md) — W1–W8, from basin monitoring to drought allocation.
+- [Energy Transition Show reading guide](missing/ets-food-water.md) — four episodes and independent checks.
+
+### Stage 3F — climate science, mitigation and carbon removal
+
+[Start with the global carbon balance and the cement district](missing/climate.md). The 18 candidates bring Stage 3 to 108. Distinguish avoided emissions, atmospheric removal and the obligation to monitor stored carbon.
+
+- [Climate evidence and mitigation](missing/climate-evidence.md) — C1–C9, from observations and models to carbon budgets and non-CO₂ gases.
+- [Removal, storage and climate intervention](missing/carbon-removal.md) — C10–C18, from land stewardship to geological storage and solar intervention governance.
+- [Energy Transition Show reading guide](missing/ets-climate.md) — eleven episodes and follow-up research.
+
+### Stage 3G — adaptation and ecosystem recovery
+
+[Start with the flood evacuation and outage comparisons](missing/adaptation.md). The 18 candidates bring Stage 3 to 126. Check who reaches safety, who waits longest for services and whether restored habitat functions over time.
+
+- [Adaptation and recovery](missing/adaptation-services.md) — A1–A10, from early assistance through coastal planning, relocation and service continuity.
+- [Ecosystems and biodiversity](missing/ecosystems.md) — E1–E8, from intact habitat and connectivity to river and marine recovery.
+- [Energy Transition Show reading guide](missing/ets-adaptation.md) — four episodes and independent ecological evidence.
+
+### Stage 3H — economic and institutional innovation
+
+[Start with the household retrofit and carbon dividend budget](missing/institutions.md). The final 18 candidates bring Stage 3 to 144. Separate who pays, what the public budget commits and what resources are actually used.
+
+- [Policy, finance and public services](missing/policy-finance.md) — P1–P9, from carbon pricing and investment to utility governance and housing.
+- [Governance and cooperation](missing/governance.md) — P10–P18, from delivery and worker transitions to treaties, wellbeing and long-term obligations.
+- [Energy Transition Show reading guide](missing/ets-institutions.md) — ten episodes, follow-up studies and a paired South African case.
+
+### Stage 3 inventory
+
+| Batch | Research IDs | Count |
+| --- | --- | ---: |
+| [3A · Electricity](missing/electricity.md) | G1–7, N1–6, S1–7 | 20 |
+| [3B · Buildings](missing/buildings.md) | B1–16 | 16 |
+| [3C · Mobility](missing/mobility.md) | T1–16 | 16 |
+| [3D · Industry](missing/industry.md) | I1–18 | 18 |
+| [3E · Food and water](missing/food-water.md) | F1–12, W1–8 | 20 |
+| [3F · Climate](missing/climate.md) | C1–18 | 18 |
+| [3G · Adaptation](missing/adaptation.md) | A1–10, E1–8 | 18 |
+| [3H · Institutions](missing/institutions.md) | P1–18 | 18 |
+| **Total** | | **144** |
+
+**Next: Stage 4.** Classify candidates before connecting them. For example, a heat pump (B9), rental finance (P9), a prefabricated retrofit (B7) and a distribution upgrade (N2) can enable the same renovated home. They do not produce four independent energy savings.
 
 ## 4. Design the Earth tree
 
