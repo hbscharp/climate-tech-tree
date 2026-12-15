@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Earth 2100 source decisions v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "decisions"],
+  "properties": {
+    "version": {"const": 1},
+    "decisions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source", "batch", "decision", "reason"],
+        "properties": {
+          "source": {"type": "string", "pattern": "^(candidate:[A-Z][1-9][0-9]*|smac:[A-Za-z0-9=]+)$"},
+          "batch": {"type": "string", "pattern": "^4C\\.[1-8]$"},
+          "decision": {"enum": ["retain", "split", "merge", "analogy", "exclude"]},
+          "reason": {"type": "string", "pattern": "\\S"}
+        }
+      }
+    }
+  }
+}

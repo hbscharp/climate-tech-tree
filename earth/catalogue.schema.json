@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Earth 2100 reusable catalogue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "definitions", "relationships"],
+  "properties": {
+    "version": {"const": 1},
+    "definitions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/definition"}},
+    "relationships": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/relationship"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^earth\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "definition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "name", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["knowledge", "capability", "project", "institution", "operation"]},
+        "name": {"$ref": "#/$defs/text"},
+        "sources": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^(candidate:[A-Z][1-9][0-9]*|smac:[A-Za-z0-9=]+)$"}
+        }
+      }
+    },
+    "route": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["from", "type", "phase", "scope", "actor"],
+      "properties": {
+        "from": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["requires", "alternative", "improves", "reserves", "consumes", "produces", "governs", "measures"]},
+        "phase": {"enum": ["start", "commission", "operate"]},
+        "scope": {"enum": ["site", "region", "global"]},
+        "actor": {"$ref": "#/$defs/text"},
+        "target": {"$ref": "#/$defs/id"},
+        "routes": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/route"}},
+        "effect": {"$ref": "#/$defs/text"}
+      },
+      "oneOf": [
+        {"properties": {"type": {"const": "alternative"}}, "required": ["routes"], "not": {"required": ["target"]}},
+        {"properties": {"type": {"enum": ["requires", "reserves", "consumes"]}}, "required": ["target"], "not": {"required": ["routes"]}},
+        {"properties": {"type": {"enum": ["improves", "produces", "governs", "measures"]}}, "required": ["target", "effect"], "not": {"required": ["routes"]}}
+      ]
+    }
+  }
+}

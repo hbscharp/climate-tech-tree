@@ -4,9 +4,13 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3 complete: 77 historical retrospectives and 144 candidate capabilities. Next: Stage 4 — the Earth 2100 database and dependency graph.** See the [eight-batch inventory](README.md#stage-3-inventory) and [final institutions study](missing/institutions.md). Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B and [4C.1–8](earth/README.md#reconciliation) complete. Next: 4D — dependency relationships.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-Start by deciding how to represent knowledge, deployable projects, operational capacity, policies and outcomes. Preserve source IDs and links when merging or splitting candidates. Distinguish hard prerequisites from alternatives, complementary investments, shared resources and optional upgrades. A policy that funds a retrofit does not produce a second energy saving. Test a small cross-branch example before scaling up. No Earth 2100 schema, graph or simulation is final yet.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries, 221 decisions, no pending or excluded sources. All 376 Earth definitions have provenance. The 879 citations are not edges. The only 14 relationships are the school pilot. Preserve its 20 original IDs, alternative supply routes, optional financing and tested resource constraints. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment.
+
+**Suggested 4D.1:** read [relationship semantics](DESIGN.md#3-give-relationships-precise-meanings), `earth/catalogue.schema.json`, `earth/validate.py` and `earth/pilot.py`. Compare the pilot endpoint and phase restrictions with the first electricity connections before bulk editing. Start from a small tested slice: existing or imported supply versus local construction, shared capacity and the distinction between delivering and measuring power. Keep state, stocks and outcomes outside the definition graph. Document any schema extension and test both accepted and rejected relationships. Leave player-facing progression to 4E, initial regional state to 4F and full reachability to 4G.
+
+[Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
 ## Research workflow
 
@@ -19,9 +23,21 @@ Start by deciding how to represent knowledge, deployable projects, operational c
 
 | Stage | Focus |
 | --- | --- |
-
-| 4 | Build a separate Earth 2100 database and dependency graph; test multiple paths without mandatory speculative breakthroughs |
+| 4A | [Technology ontology and design principles](DESIGN.md) — complete |
+| 4B | [Structured database, schemas and school pilot](earth/README.md) — complete |
+| 4C.1 | Electricity and reconciliation format — complete |
+| 4C.2 | Buildings and transportation — complete |
+| 4C.3 | Industry, materials and manufacturing — complete |
+| 4C.4 | Agriculture, food, water and life sciences — complete |
+| 4C.5 | Climate science, adaptation and ecology — complete |
+| 4C.6 | Computing, communications, fundamental science and space — complete |
+| 4C.7 | Economics, institutions and political philosophy — complete |
+| 4C.8 | Endgame and completeness audit — complete |
+| 4D | Connect prerequisites, alternatives, complementary investments and shared constraints |
+| 4E | Design research branches and player-facing progression |
+| 4F | Define starting conditions and regional differences |
+| 4G | Validate reachability, cycles, alternative routes and unintended bottlenecks |
 | 5 | Design mechanics and simulation; stress-test the [proposed endgame](retrospective/transcendent-thought.md) |
 | 6 | Visualize the historical tree, present capabilities and possible futures |
 
-Stage 3 is a research catalogue. Node boundaries, dependencies, balance and victory rules remain open.
+Stage 3 is the research corpus; Stage 4C defines the Earth catalogue. Dependencies beyond the pilot, progression, balance and final victory rules remain open.

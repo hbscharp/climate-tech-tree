@@ -236,8 +236,34 @@ The future dates in these articles are scenario checkpoints, not deployment fore
 | [3H · Institutions](missing/institutions.md) | P1–18 | 18 |
 | **Total** | | **144** |
 
-**Next: Stage 4.** Classify candidates before connecting them. For example, a heat pump (B9), rental finance (P9), a prefabricated retrofit (B7) and a distribution upgrade (N2) can enable the same renovated home. They do not produce four independent energy savings.
-
 ## 4. Design the Earth tree
 
-Keep proposed Earth capabilities separate from the historical graph. For each, specify prerequisites, what can be deployed, who benefits, the time to scale and a measurable outcome. Include both emissions reduction and adaptation. Test a pathway that succeeds without speculative breakthroughs.
+### Stage 4A — technology ontology and design principles
+
+[What belongs in the technology network?](DESIGN.md) distinguishes knowledge, capabilities, projects, institutions and operations. The school solar example tests when ordinary technology is available, where deployment is blocked and why installed capacity does not guarantee a service. The 144 research references are not a target node count.
+
+### Stage 4B — structured database and school pilot
+
+[Run the pilot and tests](earth/README.md). The original [Earth catalogue](earth/catalogue.json) pilot introduced 20 definitions and 14 scoped relationships. The [school scenario](earth/school.json) holds availability, competing installation requests and independent hourly examples. Both have JSON schemas; the validator checks links to the research corpus. The historical graph is unchanged.
+
+### Stage 4C — historical reconciliation (complete)
+
+[Historical crosswalks and review method](earth/README.md#reconciliation) · [Machine-readable decisions](earth/reconciliation.json)
+
+| Batch | Candidates reviewed | Historical entries reviewed | Catalogue size after batch |
+| --- | ---: | ---: | ---: |
+| 4C.1 · Electricity | 20 | 6 | 63 |
+| 4C.2 · Buildings and transportation | 32 | 8 | 127 |
+| 4C.3 · Industry, materials and manufacturing | 18 | 12 | 172 |
+| 4C.4 · Agriculture, food, water and life sciences | 20 | 13 | 231 |
+| 4C.5 · Climate science, adaptation and ecology | 36 | 15 | 309 |
+| 4C.6 · Computing, communications, fundamental science and space | 0 | 12 | 333 |
+| 4C.7 · Economics, institutions and political philosophy | 18 | 9 | 373 |
+| 4C.8 · Endgame and completeness audit | 0 | 2 | 376 |
+| **Total** | **144** | **77** | **376** |
+
+**221 of 221 sources reviewed.** The [Stage 4C audit](earth/README.md#stage-4c-audit) found 879 provenance links and no pending or excluded sources. The 376 definitions include the original 20 pilot IDs; they are not 376 research unlocks. Only the school pilot has executable relationships so far.
+
+The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates current qualification from a record of sustained performance. Several regions can succeed. Review service in every district, cumulative ecological limits, evidence quality, recovery after comparable shocks and funding for the next replacement cycle.
+
+**Next: 4D — dependency relationships.** Connect prerequisites, alternatives and shared constraints without turning source citations into requirements. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).

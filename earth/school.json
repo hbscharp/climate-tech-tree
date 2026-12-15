@@ -1,0 +1,24 @@
+{
+  "region": {
+    "available": ["earth.solar-pv", "earth.module-supplier", "earth.module-delivery"],
+    "capacity": {"earth.pv-crew": 1}
+  },
+  "requests": [
+    {"site":"school", "project":"earth.install-pv", "funded":true, "suitable":true, "permitted":true},
+    {"site":"library", "project":"earth.install-pv", "funded":true, "suitable":true, "permitted":true}
+  ],
+  "commissioned": {
+    "site":"school", "grid_online":true, "available_kw":80, "load_kw":30,
+    "contract_kw":20, "feeder_kw":20, "qualified":[], "batteries":{}, "aggregate":[]
+  },
+  "intervals": {
+    "daylight": {},
+    "efficient": {"available_kw":100},
+    "reinforced": {"contract_kw":50, "feeder_kw":50},
+    "outage": {"grid_online":false},
+    "night": {
+      "grid_online":false, "available_kw":0, "load_kw":15, "qualified":["earth.islanding"],
+      "batteries":{"school-pack":{"stored_kwh":20, "discharge_kw":10}}
+    }
+  }
+}
