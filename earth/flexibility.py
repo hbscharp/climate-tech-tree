@@ -51,7 +51,8 @@ def hydrogen_balance(catalogue, available, *, opening_kwh_h2, capacity_kwh_h2, e
     allocated = fsum(withdrawals_kwh_h2.values())
     if allocated > fuel and not isclose(allocated, fuel, rel_tol=1e-12):
         raise ValueError('Hydrogen allocations exceed available fuel')
-    return {'electric_used_kwh': gain / storage_efficiency, 'stored_gain_kwh_h2': gain,
+    used = min(electric_offer_kwh, gain / storage_efficiency)
+    return {'electric_used_kwh': used, 'stored_gain_kwh_h2': gain,
             'industrial_kwh_h2': allocated - fuel_for_power,
             'electric_output_kwh': fuel_for_power * power_efficiency,
             'closing_kwh_h2': max(0, fuel - allocated)}

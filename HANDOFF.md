@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.6b](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.6c — industrial heat, hydrogen, ammonia and synthetic fuels.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.6d](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.7a — farming and soil systems.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 436 definitions, 957 provenance links and 291 relationships touching 227 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a and 24 in 4D.6b). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 190 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 450 definitions, 973 provenance links and 342 relationships touching 261 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c and 23 in 4D.6d). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 212 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -26,7 +26,11 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.6b checkpoint:** [cement, concrete and nonferrous recovery](earth/README.md#4d6b--cement-concrete-and-nonferrous-recovery) covers I7–I10. `earth/materials.py` separates kiln chemistry from heat, counts lifetime placements and limits recovered clinker to qualified material from completed compatible steel heats. The battery registry transitions `recycling` to `processed`; keep qualified, off-grade and lost metal separate.
 
-**Suggested 4D.6c:** review [I11–I15](missing/industrial-energy.md). Reconcile industrial heat reuse with `earth/heating.py` before export. Reuse the thermal and hydrogen balances in `earth/flexibility.py`. Test competing electricity and hydrogen claims from steel, ammonia and fuel synthesis. Link qualified transport fuel to `earth/freight.py` without double-counting hydrogen production already included in steel route factors. Distinguish temporary carbon use from durable storage. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.6c checkpoint:** [industrial heat, hydrogen and synthesis](earth/README.md#4d6c--industrial-heat-hydrogen-and-synthesis) covers I11–I15. `earth/industry.py` links internal heat use to district exports and electrolyser headroom. Preserve one H₂ inventory across competing withdrawals; do not add electrolysis twice to steel factors. Carbon in fuel is temporary, not durable removal.
+
+**4D.6d checkpoint:** [industrial capture, shared infrastructure and conversion](earth/README.md#4d6d--industrial-capture-shared-infrastructure-and-conversion) completes I16–I18. `earth/transition.py` separates retained and verified process CO₂ from removal. Compare annual schedules at equal deliveries. Mill closure tests reuse heat, rail and clinker fixtures. Defer wider monitoring and liability to 4D.8.
+
+**Suggested 4D.7a:** review [farming and land](missing/farming.md) and [food and water](missing/food-water.md). Start with local trial evidence, soil cover and rotations. Connect nutrient budgets to limited ammonia deliveries from 4D.6c without equating fertiliser delivered with uptake. Track land and harvests over time; split F1–F8 further if needed. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
@@ -65,8 +69,14 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.5c | Freight, logistics, shipping and aviation — complete |
 | 4D.6a | Material efficiency, repair, scrap grading and steel — complete |
 | 4D.6b | Cement, concrete and nonferrous recovery — complete |
-| 4D.6c | Industrial heat, hydrogen, ammonia and synthetic fuels |
-| 4D.6d | Industrial carbon capture, infrastructure and conversion |
+| 4D.6c | Industrial heat, hydrogen, ammonia and synthetic fuels — complete |
+| 4D.6d | Industrial carbon capture, infrastructure and conversion — complete |
+| 4D.7 | Agriculture, food security and freshwater allocation |
+| 4D.8 | Climate science and carbon management |
+| 4D.9 | Adaptation and ecosystems |
+| 4D.10 | Computing and fundamental science |
+| 4D.11 | Economics and institutions |
+| 4D.12 | Endgame and dependency audit |
 | 4E | Design research branches and player-facing progression |
 | 4F | Define starting conditions and regional differences |
 | 4G | Validate reachability, cycles, alternative routes and unintended bottlenecks |

@@ -516,7 +516,7 @@ In a separate [hydrogen balance](flexibility.py), ammonia takes 75,000 of 525,00
 
 ### 4D.6b · Cement, concrete and nonferrous recovery
 
-[I7–I10](../missing/industrial-materials.md) add 24 relationships and seven definitions: `earth.clay-processing`, `earth.kiln-clinker`, `earth.concrete-service`, `earth.slag-evidence`, `earth.joint-clinker`, `earth.metal-refinery` and `earth.conductor-evidence`. The catalogue has 436 definitions, 957 citations and 291 relationships touching 227 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_materials.py -v` for the [acceptance cases](test_materials.py). The [materials pilot](materials.py) uses illustrative inputs, not plant forecasts.
+[I7–I10](../missing/industrial-materials.md) add 24 relationships and seven definitions: `earth.clay-processing`, `earth.kiln-clinker`, `earth.concrete-service`, `earth.slag-evidence`, `earth.joint-clinker`, `earth.metal-refinery` and `earth.conductor-evidence`. At 4D.6b the catalogue had 436 definitions, 957 citations and 291 relationships touching 227 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_materials.py -v` for the [acceptance cases](test_materials.py). The [materials pilot](materials.py) uses illustrative inputs, not plant forecasts.
 
 **Kiln chemistry.** [Pure carbonate decomposition](../missing/industry.md#a-separate-check--why-a-clean-kiln-still-emits) yields approximately 56 t lime and 44 t CO₂ per 100 t CaCO₃ decomposed. With 40 MWh of heat at 250 kg CO₂e/MWh, `kiln_balance` adds 10 t CO₂e. Zero-emission heat removes those ten, not the 44. No capture or later carbonation is credited. Do not apply the 44% factor to clinker, binder or concrete; actual decomposed carbonate must be supplied separately.
 
@@ -537,6 +537,67 @@ Using those 27 t once reduces virgin clinker demand from 145.8 to **118.8 t**, w
 **Retired packs.** Pass the registry returned by [retire_pack](vehicles.py) into `recover_packs`. Only entries marked `recycling` may enter; carry the new `processed` registry forward. Whole packs compete for refinery capacity measured in tracked metal input, not battery kWh or gross casing mass. A 10 kg copper assay with 90% recovery and 80% of recovered material meeting grade gives 7.2 kg qualified, 1.8 kg off grade and 1 kg loss. A separate 20 kg aluminium stream at 80% recovery and full qualification gives 16 kg. Neither a road pack nor a second-life stationary battery supplies this metal while in service.
 
 **Conductor substitution.** Hold length, current profile and temperature fixed. For a candidate with 1.6 times the resistivity and 0.3 times the density, replacing a 100 kg conductor at the same section takes 30 kg but raises bulk losses from 1,000 to 1,600 kWh. Increasing section to 1.6 times restores the original losses at 48 kg. Joint tests must still pass. This is not cable sizing or approval: thermal ratings, mechanical limits, clearances and actual joint losses remain separate.
+
+### 4D.6c · Industrial heat, hydrogen and synthesis
+
+[I11–I15](../missing/industrial-energy.md) add 28 relationships and eight definitions: `earth.process-exchange`, `earth.process-lift`, `earth.electric-line`, `earth.electrolysis-line`, `earth.treated-water`, `earth.ammonia-plant`, `earth.carbon-plant` and `earth.hydrogen-account`. At 4D.6c the catalogue had 444 definitions, 967 citations and 319 relationships touching 241 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_industry.py -v` for the [acceptance cases](test_industry.py). All quantities below are invented comparisons, not plant specifications.
+
+**One hour, two heat customers.** The [industrial pilot](industry.py) starts with 600 kWh of heat available at 60°C and 1,100 kWh of electricity net of other commitments. A factory needs 300 kWh of heat at 90°C. Homes need 450 kWh at 50°C through [district mains](heating.py) carrying up to 500 kWh with 10% losses. A 1 MW electrolyser takes remaining electricity at 70% efficiency including compression. The buffer starts empty and water is sufficient.
+
+| Factory route | Source heat used | Factory electricity | District heat delivered | Electrolysis electricity | Hydrogen energy |
+|---|---:|---:|---:|---:|---:|
+| Resistance | 0 | 300 | 450 | 800 | 560 |
+| Tested lift, COP 3 | 200 | 100 | 360 | 1,000 | 700 |
+
+All columns are kWh in their respective accounts. The compressor adds 100 kWh to 200 kWh extracted, not 300 kWh withdrawn from the source. Hydrogen gains 140 kWh, but homes now lack 90 kWh of heat. Do not declare a winner without accounting for replacement heat. Pass either the net surplus to `district_hour` or the original source and internal withdrawal, never both deductions. At compatible temperatures `process_hour` uses direct exchange first. Then use eligible precharged storage via `thermal_hour`, then resistance within remaining power. A 450°C store cannot serve an 800°C load. Lift rating and COP are supplied for a tested temperature pair, not extrapolated by the pilot.
+
+**One hydrogen inventory.** `hydrogen_hour` uses [hydrogen_balance](flexibility.py) with a finite buffer, charging before withdrawals. This fixture requires storage, not a universal prerequisite for hydrogen use. Carry `closing_kwh_h2` to the next hour. Prioritise requests in input order; specify only quantities the plants can accept given delivery, nitrogen, feedstock, staffing and other limits. Reconversion output is separate, not recycled into the same electricity offer.
+
+| Order | Iron | Ammonia | Carbon synthesis | Power | Unmet hydrogen |
+|---|---:|---:|---:|---:|---:|
+| Requested, kWh H₂ | 300 | 240 | 200 | 60 | — |
+| Iron first, left to right | 300 | 240 | 160 | 0 | 100 |
+| Power first, right to left | 200 | 240 | 200 | 60 | 100 |
+
+The second allocation returns 30 kWh electric at 50% reconversion efficiency. At 0.3 litres of treated water per kWh H₂, halving the allocation from 210 to 105 litres limits output to 350 kWh H₂, leaving 50 for ammonia with iron first. At full output the same 1,000 kWh of electrolysis emits 50 or 700 kg CO₂e on the two illustrative electricity supplies. These are production electricity emissions only. Do not add them to the [steel factors](#4d6a--material-reuse-and-steel) that already include electrolysis.
+
+**Ammonia.** With 6 kWh H₂ per kg ammonia-equivalent, 240 kWh H₂ supplies 40 kg. Add 10 kg imported. Farms request 40 kg and shipping 20 kg; changing priority moves the 10 kg gap between buyers. Imports need no local synthesis. Track seasonal delivery separately from elemental nitrogen, field uptake and nitrous oxide. If shipping receives ammonia, it is no longer farm stock.
+
+**Carbon in fuel.** `synthetic_batch` converts the 160 kWh H₂ allocation at 75% into 120 kWh of product. At 0.25 kg CO₂ input per kWh, 30 of 35 kg CO₂ enter product. [Fuel allocation](freight.py) serves 80 kWh aviation then 40 of 60 kWh marine demand if both uses qualify. Burning both releases 30 kg CO₂. If only aviation qualifies, 20 kg are released and 10 kg remain temporarily in 40 kWh of product. The unused 5 kg feed stays outside the product. Keep origins separate: fossil, recycled, biogenic or atmospheric. No durable removal is awarded. The fixture assumes full carbon incorporation and combustion of allocated fuel; it excludes upstream capture, auxiliary synthesis loads, other emissions and eventual disposal. Product functions settle each batch once, not repeated claims on the same withdrawal.
+
+### 4D.6d · Industrial capture, shared infrastructure and conversion
+
+[I16–I18](../missing/industrial-energy.md) close the industrial branch with 23 relationships, five capabilities (`separator`, `carbon-link`, `injection-site`, `exchange-link`, `replacement-line`) and one operation (`replacement-output`), all under `earth.`. The catalogue now has 450 definitions, 973 citations and 342 relationships touching 261 definitions. [Transition scenarios](transition.py) and [tests](test_transition.py) use invented quantities, not forecasts. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_transition.py -v`.
+
+**Where did the carbon go?** Start with the [same kiln](materials.py) after choosing material demand and substitution. Decomposing 100 t of pure calcium carbonate produces 56 t lime and 44 t CO₂. Heat adds 10 t CO₂e outside the separator. At unchanged output:
+
+| Stage | t CO₂ | Difference from previous stage |
+|---|---:|---|
+| Generated | 44 | Process stream only |
+| Separated | 39.6 | 4.4 bypasses capture |
+| Shipped | 30 | 9.6 vented at source |
+| Received | 29.4 | 0.6 lost en route |
+| Injected | 25 | 4.4 vented at destination |
+| Retained | 24 | 1 subsequently released |
+| Independently verified | 20 | 4 still retained but not substantiated for a claim |
+
+This stress test keeps capture running through downstream disruptions, with no buffer or fuel diversion. At 0.5 MWh and 2 m³ per tonne separated, it uses 19.8 MWh and 79.2 m³. Power at 500 kg CO₂e/MWh adds 9.9 t. Physical emissions fall from 54 to **39.9 t CO₂e**; avoided emissions are 14.1 t, or 10.1 t counting only verified retention against the same penalty. Neither is atmospheric removal. No verification means no storage claim, not a physical release. An unconstrained lossless route at the same separation rate gives 24.3 t CO₂e; zero injection with separation still running gives 63.9 t. Bypassing the separator would be better during that outage.
+
+The fixture checks installed assets for positive flows on one dedicated route. Transport allowance, period injection limit and remaining geological capacity bind independently; injection uses up capacity even if some carbon later escapes. Verification is supplied evidence. No shared dispatch, other lifecycle penalties, multi-period reversal ledger or automatic liability settlement yet. Keep [C16–C17](../missing/carbon-removal.md) for 4D.8.
+
+**What survives a mill closure?** The integration test keeps connections and permissions unchanged. Without completed steel heats, recovered clinker falls from 27 t to zero, leaving 145.8 t required against 120 t virgin capacity. In the representative district hour, losing 600 kWh of heat (100 previously reused internally) costs customers 450 kWh after network losses. A passenger train gets the noon path only because the mill cancels its freight request. These are separate service windows, not a conversion factor between steel and heat. Exchange terms describe access and fallback obligations; they do not dispatch backup supply.
+
+**What bridges a delayed grid connection?** Six annual orders of 1,000 t, old line through year 2, qualified replacement from year 3. The new line needs both qualification and a live connection. Delivered intensities are 2, 0.4 and 1.4 t CO₂e/t for old, new and imported product respectively, including assumed upstream burdens. No backlog or separate construction emissions.
+
+| Plan | Local t | Imported t | Missed t | Cumulative t CO₂e |
+|---|---:|---:|---:|---:|
+| Connected year 3 | 6,000 | 0 | 0 | 5,600 |
+| Connected year 5, extend old line | 6,000 | 0 | 0 | 8,800 |
+| Year 5, import bridge | 4,000 | 2,000 | 0 | 7,600 |
+| Year 5, half bridge | 4,000 | 1,000 | 1,000 | 6,200 |
+| Year 5, no bridge | 4,000 | 0 | 2,000 | 4,800 |
+
+Compare emissions **at equal service**. The last row misses a third of orders. Imports restore deliveries but not two workforce-years of local work. At 100 wage units and 10 municipal units per local tonne, the full import bridge yields 400,000 in wages and 40,000 in receipts instead of 600,000 and 60,000. Public income support of 150,000 replaces 75% of lost wages, not production. During overlap, the new line serves orders first and the old line fills only the balance. Equal labour intensity is illustrative. Procurement, worker agreements and project commissioning are distinct; the graph does not automatically retire the old line.
 
 ## Executable boundary
 

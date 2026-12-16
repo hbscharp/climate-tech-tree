@@ -292,6 +292,10 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.6a · Material reuse and steel](earth/README.md#4d6a--material-reuse-and-steel) complete.** This slice brought the catalogue to 429 definitions and 267 relationships. The [steel tests](earth/test_steel.py) reproduce the 1,000-tonne public works comparison, including a reversal in hydrogen steel’s emissions advantage as electricity gets more carbon-intensive.
 
-**[4D.6b · Cement, concrete and nonferrous recovery](earth/README.md#4d6b--cement-concrete-and-nonferrous-recovery) complete.** The catalogue now has 436 definitions and 291 relationships. The [materials tests](earth/test_materials.py) separate kiln chemistry from heat, compare lifetime clinker demand, and track qualified steelmaking slag and retired battery metals.
+**[4D.6b · Cement, concrete and nonferrous recovery](earth/README.md#4d6b--cement-concrete-and-nonferrous-recovery) complete.** This slice brought the catalogue to 436 definitions and 291 relationships. The [materials tests](earth/test_materials.py) separate kiln chemistry from heat, compare lifetime clinker demand, and track qualified steelmaking slag and retired battery metals.
 
-**Next: 4D.6c — industrial heat, hydrogen, ammonia and synthetic fuels.** Trace competing uses of electricity, fuel and feedstocks through the [industrial energy branch](missing/industrial-energy.md). See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.6c · Industrial heat, hydrogen and synthesis](earth/README.md#4d6c--industrial-heat-hydrogen-and-synthesis) complete.** This brought the catalogue to 444 definitions and 319 relationships. The [industry tests](earth/test_industry.py) connect factory heat recovery to district heating, share one hydrogen stock across four uses and track carbon through fuel combustion.
+
+**[4D.6d · Industrial capture, shared infrastructure and conversion](earth/README.md#4d6d--industrial-capture-shared-infrastructure-and-conversion) complete.** The catalogue now has 450 definitions and 342 relationships. [Transition tests](earth/test_transition.py) distinguish verified storage from atmospheric removal, trace a mill closure across three services and compare bridging options for delayed commissioning.
+
+**Next: 4D.7a — farming and soil systems.** Start with [farming and land](missing/farming.md), including locally tested crops, rotations and nutrient budgets. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
