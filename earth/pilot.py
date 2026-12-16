@@ -1,9 +1,15 @@
-"""School acceptance fixtures only: one crew interval and independent one-hour snapshots."""
+"""Regional construction starts and independent one-hour school snapshots."""
+from math import isfinite
+
 from validate import load, validate, validate_school
 
 
 def missing(catalogue, action, phase, available, scope):
-    """Return unsatisfied gates; each inner route requires all its members."""
+    return missing_by_scope(catalogue, action, phase, {scope: available})
+
+
+def missing_by_scope(catalogue, action, phase, available):
+    """Check each gate against its own scope; a route needs all its members."""
     reasons = []
     for edge in catalogue['relationships']:
         if edge['from'] != action or edge['phase'] != phase:
@@ -11,10 +17,11 @@ def missing(catalogue, action, phase, available, scope):
         verb = edge['type']
         if verb not in {'requires', 'alternative'}:
             continue
-        if edge['scope'] != scope:
-            raise ValueError(f'Unsupported pilot scope for {action}: {edge["scope"]}')
+        scope = edge['scope']
+        if scope not in available:
+            raise ValueError(f'Unsupported pilot scope for {action}: {scope}')
         routes = edge['routes'] if verb == 'alternative' else [[edge['target']]]
-        deficits = [set(route) - set(available) for route in routes]
+        deficits = [set(route) - set(available[scope]) for route in routes]
         if all(deficits):
             reasons.append(' or '.join(' + '.join(sorted(ids)) for ids in deficits))
     return reasons
@@ -26,13 +33,18 @@ def starts(catalogue, scenario):
     results = {}
     for request in scenario['requests']:
         action = request['project']
-        if action != 'earth.install-pv':
+        if action not in {'earth.install-pv', 'earth.utility-pv', 'earth.onshore-wind', 'earth.offshore-wind'}:
             raise ValueError(f'Unsupported pilot project: {action}')
         reasons = missing(catalogue, action, 'start', region['available'], 'region')
         reasons.extend(flag for flag in ('funded', 'suitable', 'permitted') if not request[flag])
-        reservations = {edge['target'] for edge in catalogue['relationships']
-                        if edge['from'] == action and edge['phase'] == 'start'
-                        and edge['type'] == 'reserves'}
+        reservations = set()
+        for edge in catalogue['relationships']:
+            if edge['from'] != action or edge['phase'] != 'start':
+                continue
+            if edge['type'] == 'consumes' or (edge['type'] == 'reserves' and edge['scope'] != 'region'):
+                raise ValueError(f'Unsupported pilot resource rule for {action}: {edge["type"]} at {edge["scope"]}')
+            if edge['type'] == 'reserves':
+                reservations.add(edge['target'])
         busy = sorted(key for key in reservations if free.get(key, 0) < 1)
         if reasons:
             status = 'blocked: ' + '; '.join(reasons)
@@ -44,6 +56,19 @@ def starts(catalogue, scenario):
             status = 'started'
         results[request['site']] = status
     return results
+
+
+def transfer_hour(catalogue, available, *, surplus_kw, corridor_kw, demand_kw, loss_fraction):
+    """One directed link; surplus and headroom are sending-end limits, demand is net."""
+    limits = (surplus_kw, corridor_kw, demand_kw)
+    if not all(isfinite(kw) and kw >= 0 for kw in limits) or not 0 <= loss_fraction < 1:
+        raise ValueError('Expected nonnegative power and a loss fraction in [0, 1)')
+    blocked = missing(catalogue, 'earth.power-transfer', 'operate', available, 'region')
+    efficiency = 1 - loss_fraction
+    sent = 0 if blocked else min(surplus_kw, corridor_kw, demand_kw / efficiency)
+    received = min(demand_kw, sent * efficiency)
+    return {'blocked': blocked, 'sent_kwh': sent, 'received_kwh': received,
+            'lost_kwh': sent - received, 'unserved_kwh': demand_kw - received}
 
 
 def dispatch(catalogue, site):

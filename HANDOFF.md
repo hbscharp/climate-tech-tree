@@ -4,11 +4,29 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B and [4C.1–8](earth/README.md#reconciliation) complete. Next: 4D — dependency relationships.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.6b](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.6c — industrial heat, hydrogen, ammonia and synthetic fuels.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries, 221 decisions, no pending or excluded sources. All 376 Earth definitions have provenance. The 879 citations are not edges. The only 14 relationships are the school pilot. Preserve its 20 original IDs, alternative supply routes, optional financing and tested resource constraints. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 436 definitions, 957 provenance links and 291 relationships touching 227 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a and 24 in 4D.6b). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 190 tests.
 
-**Suggested 4D.1:** read [relationship semantics](DESIGN.md#3-give-relationships-precise-meanings), `earth/catalogue.schema.json`, `earth/validate.py` and `earth/pilot.py`. Compare the pilot endpoint and phase restrictions with the first electricity connections before bulk editing. Start from a small tested slice: existing or imported supply versus local construction, shared capacity and the distinction between delivering and measuring power. Keep state, stocks and outcomes outside the definition graph. Document any schema extension and test both accepted and rejected relationships. Leave player-facing progression to 4E, initial regional state to 4F and full reachability to 4G.
+**4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
+
+**4D.4a checkpoint:** [building fabric and ventilation](earth/README.md#4d4a--building-fabric-and-ventilation) covers B1–B8. `earth/test_envelope.py` derives 300/600 and 225/450 kW thermal for 100 homes before/after renovation. No blanket renovation bonus. `design_load` gives steady requirements, not delivered heat or a temperature trajectory.
+
+**4D.4b checkpoint:** [heating schedules](earth/README.md#4d4b--heat-pumps-district-heating-and-thermal-storage) reproduce the 100-home cases. A 200 kWh thermal tank fits the renovated homes on 200 kW; a 600 kWh tank allows a 150 kW peak. `earth/heating.py` accounts separately for cycle and standing losses. District heat after internal reuse must be reconciled with I11/I17 later.
+
+**4D.4c checkpoint:** the [heatwave replay](earth/README.md#4d4c--cooling-extreme-heat-and-indoor-safety) uses hourly `critical_served_kwh` from the shared 72-hour outage. Compare hourly closing temperatures, not universal safety limits. The unshaded refuge peaks at hour 56, eight hours after electricity returns. `earth/test_cooling.py` also covers cold storage, chilled mains, smoke, staffing and access. Allocation is one-way; no feedback to battery dispatch.
+
+**4D.5a checkpoint:** [everyday access](earth/README.md#4d5a--everyday-access) covers T1–T8. `earth/test_access.py` reproduces the five 120-appointment comparisons. `audit_day` allocates complete trips in order and counts every scheduled vehicle movement once. Bookings are not observed visits. `flat_recharge` is only an aggregate screen; meter values already include charging losses.
+
+**4D.5b checkpoint:** [electric fleets and charging](earth/README.md#4d5b--electric-fleets-and-charging) covers T9–T10. `earth/vehicles.py` uses physical pack IDs, whole-hour bays and battery-side trip energy. Carry the returned registry forward. Export protects all trips declared in the supplied horizon. `earth/test_vehicles.py` couples the clinic fleet to real heating rows; the larger tank and earlier charging both work under different schedules.
+
+**4D.5c checkpoint:** [freight, shipping and aviation](earth/README.md#4d5c--freight-shipping-and-aviation) covers T11–T16. `earth/test_freight.py` links truck dispatch to battery and cold-room records. Rail paths and port capacity are shared. Reconcile qualified fuel allocations with I15 production later; unallocated demand is not supply.
+
+**4D.6a checkpoint:** [material reuse and steel](earth/README.md#4d6a--material-reuse-and-steel) covers I1–I6. `earth/steel.py` screens one proposal, not actual dispatch. Share arc furnace output across scrap and primary iron. Route electricity already includes electrolysis. Hold reuse and scrap constant to isolate the primary-route emissions crossover. `earth/test_steel.py` reproduces all four public works portfolios.
+
+**4D.6b checkpoint:** [cement, concrete and nonferrous recovery](earth/README.md#4d6b--cement-concrete-and-nonferrous-recovery) covers I7–I10. `earth/materials.py` separates kiln chemistry from heat, counts lifetime placements and limits recovered clinker to qualified material from completed compatible steel heats. The battery registry transitions `recycling` to `processed`; keep qualified, off-grade and lost metal separate.
+
+**Suggested 4D.6c:** review [I11–I15](missing/industrial-energy.md). Reconcile industrial heat reuse with `earth/heating.py` before export. Reuse the thermal and hydrogen balances in `earth/flexibility.py`. Test competing electricity and hydrogen claims from steel, ammonia and fuel synthesis. Link qualified transport fuel to `earth/freight.py` without double-counting hydrogen production already included in steel route factors. Distinguish temporary carbon use from durable storage. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
@@ -33,11 +51,26 @@ Start with the [research index and review method](README.md). The project asks t
 | 4C.6 | Computing, communications, fundamental science and space — complete |
 | 4C.7 | Economics, institutions and political philosophy — complete |
 | 4C.8 | Endgame and completeness audit — complete |
-| 4D | Connect prerequisites, alternatives, complementary investments and shared constraints |
+| 4D | Connect prerequisites, alternatives, complementary investments and shared constraints — in progress |
+| 4D.1 | Solar, wind and grid connections — complete |
+| 4D.2 | Hydropower, geothermal and civil nuclear generation — complete |
+| 4D.3a | Chronological electricity storage — complete |
+| 4D.3b | Thermal storage, hydrogen, demand flexibility and aggregation — complete |
+| 4D.3c | Grid-forming support, microgrids and reliability — complete |
+| 4D.4a | Building fabric and ventilation — complete |
+| 4D.4b | Heat pumps, district heating and thermal storage — complete |
+| 4D.4c | Cooling, extreme heat, indoor safety and resilient buildings — complete |
+| 4D.5a | Everyday access — complete |
+| 4D.5b | Electric road fleets, charging and grid integration — complete |
+| 4D.5c | Freight, logistics, shipping and aviation — complete |
+| 4D.6a | Material efficiency, repair, scrap grading and steel — complete |
+| 4D.6b | Cement, concrete and nonferrous recovery — complete |
+| 4D.6c | Industrial heat, hydrogen, ammonia and synthetic fuels |
+| 4D.6d | Industrial carbon capture, infrastructure and conversion |
 | 4E | Design research branches and player-facing progression |
 | 4F | Define starting conditions and regional differences |
 | 4G | Validate reachability, cycles, alternative routes and unintended bottlenecks |
 | 5 | Design mechanics and simulation; stress-test the [proposed endgame](retrospective/transcendent-thought.md) |
 | 6 | Visualize the historical tree, present capabilities and possible futures |
 
-Stage 3 is the research corpus; Stage 4C defines the Earth catalogue. Dependencies beyond the pilot, progression, balance and final victory rules remain open.
+Stage 3 is the research corpus; Stage 4C defines the Earth catalogue. Remaining dependencies, progression, balance and final victory rules remain open.

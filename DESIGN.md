@@ -56,6 +56,7 @@ Read each row from the **action being considered**. Keep evidence links separate
 | Improves | Changes a specific performance limit, cost or delay; not a gate. | Higher efficiency may help an area-limited roof. |
 | Consumes or reserves | Draws down a stock or occupies shared capacity for a time. | Construction consumes cable; the crew becomes available again when released. |
 | Produces or changes | Creates a defined result in the appropriate account. | Commissioning adds an asset. Operating it supplies electricity. |
+| Retires | Withdraws the selected asset’s capability when retirement takes effect. | Closing one station leaves other stations, technical knowledge and stewardship duties intact. |
 | Governs | Specifies permission, payment, priority or obligations for a scoped action. | A tariff sets export compensation; it does not create export capacity. |
 | Measures | Provides evidence about state or outcomes. | A meter reports export; it does not generate power. |
 

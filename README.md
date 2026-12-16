@@ -262,8 +262,36 @@ The future dates in these articles are scenario checkpoints, not deployment fore
 | 4C.8 · Endgame and completeness audit | 0 | 2 | 376 |
 | **Total** | **144** | **77** | **376** |
 
-**221 of 221 sources reviewed.** The [Stage 4C audit](earth/README.md#stage-4c-audit) found 879 provenance links and no pending or excluded sources. The 376 definitions include the original 20 pilot IDs; they are not 376 research unlocks. Only the school pilot has executable relationships so far.
+**221 of 221 sources reviewed.** The [Stage 4C audit](earth/README.md#stage-4c-audit) found 879 provenance links and no pending or excluded sources. The 376 definitions include the original 20 pilot IDs; they are not 376 research unlocks. At the close of 4C only the school pilot had executable relationships.
 
 The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates current qualification from a record of sustained performance. Several regions can succeed. Review service in every district, cumulative ecological limits, evidence quality, recovery after comparable shocks and funding for the next replacement cycle.
 
-**Next: 4D — dependency relationships.** Connect prerequisites, alternatives and shared constraints without turning source citations into requirements. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+### Stage 4D — dependency relationships
+
+**[4D.1 · Solar, wind and grid connections](earth/README.md#stage-4d--dependency-network) complete.** This first slice brought the network to 377 definitions and 29 relationships. The pilot tests competing construction requests and a one-hour interregional transfer alongside the original school examples. A usable corridor can be inherited; a permit, a queue position or a meter cannot supply electricity.
+
+**[4D.2 · Hydropower, geothermal and civil nuclear generation](earth/README.md#4d2--hydropower-geothermal-and-civil-nuclear-generation) complete.** This slice brought the catalogue to 382 definitions and 56 relationships. [Generation fixtures](earth/generation.py) test water conservation, site and design evidence, and station retirement without erasing other capacity or obligations.
+
+**[4D.3a · Chronological electricity storage](earth/README.md#4d3a--chronological-electricity-storage) complete.** This slice brought the catalogue to 384 definitions and 68 relationships. The [storage pilot](earth/storage.py) carries usable energy between hours and tests charge limits, losses and reserves against the [worked island cases](missing/electricity.md).
+
+**[4D.3b · Thermal storage, hydrogen, demand flexibility and aggregation](earth/README.md#4d3b--thermal-storage-hydrogen-demand-flexibility-and-aggregation) complete.** This slice brought the catalogue to 387 definitions and 91 relationships. The [flexibility tests](earth/test_flexibility.py) show how shifting 2 MWh of real work clears the island’s 1.6 MWh shortage without changing generation, storage or total demand.
+
+**[4D.3c · Grid-forming support, microgrids and reliability](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) complete.** This slice brought the catalogue to 391 definitions and 107 relationships. In the [72-hour outage test](earth/test_reliability.py), doubling battery capacity leaves an eight-hour interruption unchanged. Additional supply on the cloudy day prevents it.
+
+**[4D.4a · Building fabric and ventilation](earth/README.md#4d4a--building-fabric-and-ventilation) complete.** This slice brought the catalogue to 395 definitions and 129 relationships. The [building tests](earth/test_envelope.py) reproduce the 100-home heating example from fabric, junction and airflow data, and compare summer shading with winter solar gain.
+
+**[4D.4b · Heat pumps, district heating and thermal storage](earth/README.md#4d4b--heat-pumps-district-heating-and-thermal-storage) complete.** This slice brought the catalogue to 401 definitions and 147 relationships. The [heating tests](earth/test_heating.py) compare tank schedules, feeder reinforcement and heating equipment for 100 homes, plus district heat after internal reuse and losses.
+
+**[4D.4c · Cooling, extreme heat and indoor safety](earth/README.md#4d4c--cooling-extreme-heat-and-indoor-safety) complete.** This slice brought the catalogue to 405 definitions and 166 relationships. The [cooling tests](earth/test_cooling.py) replay the 72-hour outage. The unshaded refuge peaks eight hours after power returns; window shade cuts the number of hourly readings above 30°C from eleven to three.
+
+**[4D.5a · Everyday access](earth/README.md#4d5a--everyday-access) complete.** This slice brought the catalogue to 410 definitions and 192 relationships. The [access tests](earth/test_access.py) compare five ways to serve 120 clinic appointments and show how two timetables can reach the same number of people while excluding different residents.
+
+**[4D.5b · Electric fleets and charging](earth/README.md#4d5b--electric-fleets-and-charging) complete.** This slice brought the catalogue to 416 definitions and 216 relationships. The [vehicle tests](earth/test_vehicles.py) compare clinic bus queues, car charging alongside heating, export with protected travel and mutually exclusive pack retirement routes.
+
+**[4D.5c · Freight, shipping and aviation](earth/README.md#4d5c--freight-shipping-and-aviation) complete.** This slice brought the catalogue to 424 definitions and 244 relationships. The [freight tests](earth/test_freight.py) compare delivered tonnes, chilled receipts, shared rail slots, ferry turnaround and competing demands on a qualified fuel batch.
+
+**[4D.6a · Material reuse and steel](earth/README.md#4d6a--material-reuse-and-steel) complete.** This slice brought the catalogue to 429 definitions and 267 relationships. The [steel tests](earth/test_steel.py) reproduce the 1,000-tonne public works comparison, including a reversal in hydrogen steel’s emissions advantage as electricity gets more carbon-intensive.
+
+**[4D.6b · Cement, concrete and nonferrous recovery](earth/README.md#4d6b--cement-concrete-and-nonferrous-recovery) complete.** The catalogue now has 436 definitions and 291 relationships. The [materials tests](earth/test_materials.py) separate kiln chemistry from heat, compare lifetime clinker demand, and track qualified steelmaking slag and retired battery metals.
+
+**Next: 4D.6c — industrial heat, hydrogen, ammonia and synthetic fuels.** Trace competing uses of electricity, fuel and feedstocks through the [industrial energy branch](missing/industrial-energy.md). See the [remaining roadmap](HANDOFF.md#provisional-roadmap).

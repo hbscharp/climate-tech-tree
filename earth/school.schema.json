@@ -17,7 +17,7 @@
         "type":"object", "additionalProperties":false,
         "required":["site", "project", "suitable", "permitted", "funded"],
         "properties": {
-          "site":{"type":"string", "minLength":1}, "project":{"const":"earth.install-pv"},
+          "site":{"type":"string", "minLength":1}, "project":{"enum":["earth.install-pv", "earth.utility-pv", "earth.onshore-wind", "earth.offshore-wind"]},
           "suitable":{"type":"boolean"}, "permitted":{"type":"boolean"}, "funded":{"type":"boolean"}
         }
       }

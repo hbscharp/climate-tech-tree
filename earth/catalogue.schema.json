@@ -31,7 +31,7 @@
       "required": ["from", "type", "phase", "scope", "actor"],
       "properties": {
         "from": {"$ref": "#/$defs/id"},
-        "type": {"enum": ["requires", "alternative", "improves", "reserves", "consumes", "produces", "governs", "measures"]},
+        "type": {"enum": ["requires", "alternative", "improves", "reserves", "consumes", "produces", "retires", "governs", "measures"]},
         "phase": {"enum": ["start", "commission", "operate"]},
         "scope": {"enum": ["site", "region", "global"]},
         "actor": {"$ref": "#/$defs/text"},
@@ -42,7 +42,7 @@
       "oneOf": [
         {"properties": {"type": {"const": "alternative"}}, "required": ["routes"], "not": {"required": ["target"]}},
         {"properties": {"type": {"enum": ["requires", "reserves", "consumes"]}}, "required": ["target"], "not": {"required": ["routes"]}},
-        {"properties": {"type": {"enum": ["improves", "produces", "governs", "measures"]}}, "required": ["target", "effect"], "not": {"required": ["routes"]}}
+        {"properties": {"type": {"enum": ["improves", "produces", "retires", "governs", "measures"]}}, "required": ["target", "effect"], "not": {"required": ["routes"]}}
       ]
     }
   }

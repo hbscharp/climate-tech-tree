@@ -2,7 +2,7 @@
 
 [Design and acceptance cases](../DESIGN.md) · [Research index](../README.md)
 
-Stage 4C reconciliation is complete. Only the school example is executable; the rest are definitions awaiting Stage 4D relationships and later simulation. It reads the local research catalogue and `smac.json` without needing the original game, scraped wiki or ETS archive.
+Stage 4C reconciliation is complete. Stage 4D is connecting the catalogue in tested slices. The pilots evaluate selected construction starts, one directed electricity transfer, school dispatch, generation, chronological storage and flexible service acceptance cases, not the full network. Validation reads the local research catalogue and `smac.json` without needing the original game, scraped wiki or ETS archive.
 
 ## Run from the repository root
 
@@ -251,9 +251,296 @@ The 4C snapshot has **376 definitions**: 23 knowledge, 43 capabilities, 106 proj
 
 All applicable gates must pass. One `alternative` edge represents an OR of complete AND routes: `(supplier AND delivery) OR (factory AND inputs)`. A partial route cannot be completed with an unrelated part of the other route. Multiple alternative edges would each need a complete route. Unlike `requires`, `improves` is not a gate. `produces` links a project to the knowledge or functionality it supports, not guaranteed success or an immediate energy credit.
 
+## Stage 4D · Dependency network
+
+### 4D.1 · Solar, wind and grid connections
+
+[Generation G1–G3](../missing/generation.md) and [delivery N1–N3](../missing/grid.md) add 15 relationships alongside the 14 pilot examples. All 29 use the existing relationship schema. They touch 31 definitions including route members; this is not a completeness or reachability claim. The N1 source now also supports `earth.transfer-capacity` (377 definitions and 880 citations). A corridor can be inherited, restored or commissioned. Requiring its **construction project** to operate it would incorrectly exclude an inherited link.
+
+| Decision | Representation | Boundary |
+| --- | --- | --- |
+| Start rooftop or utility solar | Same design knowledge, complete import or factory route, regional `earth.pv-crew` reservation | One crew slot per request for this test interval, not equal labour per MW. No tandem prerequisite. |
+| Start wind | Offshore work reserves a regional `earth.wind-port` slot; onshore work does not | Contracted port access can count. Funding, suitability and permission are supplied by the request; vessels and materials are not yet scheduled. |
+| Connect a generating site | `earth.connection-queue` governs commissioning of utility PV and both wind projects | A queue position cannot produce power. Both wind projects support the same operation on distinct assets; both PV projects share `earth.grid-solar`. `earth.meter` measures solar output, never adds it. |
+| Reinforce a feeder | Reassess `earth.feeder` and `earth.feeder-import` at commissioning | Directional limits on one asset, not two independent transformers. Neither changes the export contract or interregional capacity. |
+| Transfer power | `earth.interconnector` produces `earth.transfer-capacity` at commissioning; `earth.power-transfer` requires it at operation | A regional link does not expand the local feeder. Even a usable link can have zero spare headroom or no surplus at the sending end. |
+
+**Executable checks:** run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_electricity.py -v`. The [electricity tests](test_electricity.py) vary requests in memory, leaving the original school file unchanged. A solar farm ahead of the school can take the last crew; an unsuitable farm cannot. A second offshore request must wait for a busy port even while onshore work starts. The commissioned school snapshot must still refer to a rooftop request.
+
+`transfer_hour` models one direction for one hour. A missing regional capability blocks transfer. Otherwise, sent power is the minimum of spare sending supply, sending-end corridor headroom and receiving demand divided by efficiency. With 100 kW surplus, 60 kW headroom, 80 kW residual demand and 10% illustrative losses, send 60 kWh, lose 6, receive 54 and leave 26 unmet by this link. At zero surplus, a wider corridor delivers nothing. These are supplied limits, not inferred from projects. There is no network-wide dispatch, simultaneous flow allocation or automatic coupling to the school.
+
+### 4D.2 · Hydropower, geothermal and civil nuclear generation
+
+[Generation G4–G7](../missing/generation.md) and [Fusion Power](../retrospective/fusion-power.md) add five definitions and 27 relationships. There are now 382 definitions, 887 citations and 56 relationships touching 56 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_generation.py -v` for the [acceptance cases](test_generation.py). The [generation fixtures](generation.py) do not dispatch the whole grid.
+
+**G4 · One release, several services.** `earth.reservoir-release` can improve the timing of `earth.inflow-generation`; it is not a prerequisite for run-of-river power. W8 rules govern managed releases. Storage, basin and compliance accounts observe different aspects of the same flow. In `hydro_hour` all volumes cover one hour. Opening storage plus natural inflow equals closing storage plus downstream water. Downstream water equals turbine passage plus bypass plus spill, not a separate water demand for each beneficiary.
+
+| Illustrative hour | Opening + inflow (m³) | Turbine / bypass / spill (m³) | Closing (m³) | Downstream (m³) | kWh |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Run of river, turbine limit 60 | 0 + 100 | 60 / 40 / 0 | 0 | 100 | 12 |
+| Request 30, downstream minimum 40, turbine limit 35 | 80 + 20 | 35 / 5 / 0 | 60 | 40 | 7 |
+| Wet hour, capacity 100, request 10 | 90 + 50 | 10 / 0 / 30 | 100 | 40 | 2 |
+| Following dry hour, minimum 120 | 100 + 0 | 100 / 0 / 0 | 0 | 100 | 20 |
+
+The last two hours share a 200 m³ turbine limit per hour. The dry hour falls 20 m³ short. Assume a fixed illustrative net yield of 0.2 kWh/m³, no evaporation, one downstream gauge before diversions and no credit for unplanned spill. Zero usable storage means run of river. Do not feed pumped returns into this natural-only balance. S3 must track charging energy and losses separately; mixed reservoirs and varying head are not simulated here.
+
+**G5–G6 · Two independent questions.** A regional survey team can investigate a particular prospect. Completing `earth.geothermal-exploration` yields site evidence, not a field. Both the conventional field and the next-generation pilot need a local assessment. Only `earth.geothermal-replication` additionally needs regional evidence for that design; an external trial can supply it. `missing_by_scope` keeps the two records separate. `geothermal_blockers` distinguishes missing (`None`) from adverse (`False`) and accepted (`True`) findings. The graph checks record presence; the fixture checks the verdict. A rejected design does not block conventional development at an otherwise suitable site. Commissioned fields share the net output operation; actual pumping, cooling and decline remain scenario inputs.
+
+**G7 · Retire one asset, not a technology.** The schema adds `retires` with a required effect. Validation limits it to a project withdrawing a capability at site commissioning, here the effective closure date, not completion of all decommissioning work. Readers of the v1 format must recognise the new verb. `station_after` applies a completed project to a copy of one station’s conditions. A new build adds `earth.nuclear-station`; renewal retains one instance. Neither grants `earth.nuclear-licence`. Both conditions must be present to operate. Renewal and retirement require the existing station, not current permission to generate. Closure withdraws that station and clears its operating permission, preserving stewardship obligations. Test other units with separate records. Licence dates, outages, costs and generation quantities are not inferred. Fusion research produces evidence only.
+
+### 4D.3a · Chronological electricity storage
+
+[Stationary batteries, multiday demonstrations and pumped storage](../missing/storage.md) add 12 relationships and two definitions. The graph now has 384 definitions, 891 citations and 68 relationships touching 65 definitions. `earth.pumped-capacity` permits operation of an inherited or commissioned installation. `earth.storage-record` measures dispatch and the results of a multiday trial; it does not create energy. The trial produces evidence, not a fleet. No graph schema change was needed: dispatch requires a capability but depletes its **inventory**, not the capability itself.
+
+Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_storage.py -v` for the [acceptance cases](test_storage.py). In [storage.py](storage.py), `dispatch_hours` checks the catalogue’s site gate and runs one store on one bus for consecutive hours. Supply serves demand first. Charge only from the remaining surplus, discharge only against the remaining deficit, and pass each closing balance into the next hour. To resume in a separate call pass the previous `closing_kwh` as `opening_kwh`. Pass `None` instead of a store for the direct-use baseline.
+
+- Power ratings are in kW. Each interval lasts one hour. Inventory is **deliverable kWh**; all round-trip losses are booked on charging. `opening + charge input = closing + discharge + loss`. Do not subtract losses again from delivered output. Pumped storage is a load when charging; its recovered output must not enter G4 as natural inflow.
+- `reserve_kw` withholds discharge headroom and `reserve_kwh` protects a deliverable energy floor from ordinary dispatch. Each hour declares its own commitments. A `call_reserve` authorises use of the same stock and power for that hour, not a second supply. `reserve_gap_kwh` reports the energy missing at closing, including after a call. This is not certification of a particular response duration or authority to run an island.
+- Example: with 14 kWh initially, 8 kW output, 3 kW and 6 kWh held back and 8 kW residual demand, ordinary dispatch supplies 5 then 3 kWh. A call in hour three supplies the remaining 6 kWh, leaves 2 kWh unmet and creates a 6 kWh reserve gap. Only subsequent charging can refill it.
+
+The tests reproduce [all five island portfolios](../missing/electricity.md) and check each hourly balance. In case D the island generates 26 MWh against 24 MWh of demand, yet curtails 2 MWh and misses 1.6 MWh overnight. Increasing charge power from 2 to 2.25 MW in case E, with the same 16 MWh store, eliminates that day’s shortfall. It ends empty; a following day with zero generation misses all 24 MWh. These are illustrative inputs, not reliability forecasts.
+
+The storage fixture is independent of the school snapshots. It does not yet optimise schedules, track multiple owners, simulate network outages, estimate degradation or model changing reservoir head, makeup water or evaporation. Basin and drought links describe future constraints. The school’s island qualification remains separate.
+
+### 4D.3b · Thermal storage, hydrogen, demand flexibility and aggregation
+
+[S4–S7](../missing/storage.md) add 23 relationships and three definitions: `earth.thermal-capacity`, `earth.hydrogen-reconversion` and `earth.flex-meter`. At 4D.3b the graph had 387 definitions, 895 citations and 91 relationships touching 87 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_flexibility.py -v` for the [acceptance cases](test_flexibility.py). These are independent fixtures in [flexibility.py](flexibility.py), not a joint dispatch optimiser. When combining them, debit each electrical input once from the same available supply. Do not offer the same surplus to several stores.
+
+**S4 · Match the service.** `thermal_hour` carries heating or cooling in kWh thermal. First deduct standing losses, then serve compatible demand, then refill up to capacity. A 60 °C tank can supply a 45 °C service but not a 400 °C process; for chilled storage the inequality reverses. At an illustrative COP of 3, 1 MWh electricity stores 3 MWh of heat; after a 10% standing loss, 2.7 MWh thermal remains. It cannot supply general electrical loads. Each call assumes one fixed temperature and mode, with available equipment power already reflected in the offer. No building comfort or temperature evolution is inferred.
+
+**S5 · One hydrogen inventory.** `hydrogen_balance` uses kWh of fuel on one consistent heating-value basis, not deliverable electricity as in S1. Fill from an allocated electricity offer up to capacity, then debit explicit allocations for iron, ammonia, carbon products and reconversion. Reject overbooking rather than silently prioritising an industry. At 70% conversion to stored fuel and 50% back to power, 100 MWh electricity can return 35 MWh. Allocate 20, 15 and 5 MWh of fuel to iron, ammonia and synthesis and only 30 remain for power, returning 15 MWh. Carry the closing fuel to the next period. Only reconversion needs power equipment. These examples assume compatible delivery and adequate production capacity; they do not infer water use, lifecycle emissions or seasonal leakage.
+
+**S6 · Move work, not the deadline.** `reschedule` replaces one participant’s existing job profile, preserving all other demand and reserve flags. Both profiles must fit the consented half-open window `[release, deadline)`, preserve total job energy and respect equipment limits. Check the resulting gross hourly load against the supplied feeder limit. This checks the schedule, not actual completion; run `dispatch_hours` to identify shortages. No vehicle export is implied.
+
+| [Island case D](../missing/electricity.md), MWh | Day demand | Night demand | Charge input | Curtailed | Night discharge | Unserved | Closing |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 8 | 16 | 16 | 2 | 14.4 | 1.6 | 0 |
+| Move 125 kW × 16 night hours into 250 kW × 8 sunny hours | 10 | 14 | 16 | 0 | 14 | 0 | 0.4 |
+
+Both use 26 MWh of generation and request 24 MWh. Charging still loses 1.6 MWh. Previously curtailed energy now serves the shifted job directly. This requires genuinely movable demand and 1.25 MW of load capacity; it is not an efficiency bonus or evidence that every day is reliable.
+
+**S7 · Dispatch an existing fleet.** `aggregate_hour` accepts a registry keyed by physical battery ID, deduplicates enrolment, skips opt-outs and dispatches in first-enrolled order on one online feeder. Use the returned `assets` as the next hour’s registry, not a second fleet. Each pack uses the S1 dispatch calculation with its protected kW and kWh. Limit the whole request by remaining feeder headroom. In the test, a 20 kW request delivers 12 kWh in hour one and only 6 kWh in hour two despite 20 kW of feeder headroom in hour two. The protected 6 kWh remains. Delivered energy here is gross response, not a settlement credit: metered change against baseline and rebound still need evaluation. This is neither an islanding qualification nor a model of multiple simultaneous aggregators.
+
+### 4D.3c · Grid-forming support, microgrids and reliability
+
+[N4–N6](../missing/grid.md) add 16 relationships and four definitions: `earth.synchronous-reference`, `earth.island-team`, `earth.critical-plan` and `earth.critical-meter`. At 4D.3c the graph had 391 definitions, 902 provenance links and 107 relationships touching 97 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_reliability.py -v` for the [acceptance cases](test_reliability.py).
+
+**Can the site operate independently?** In [reliability.py](reliability.py), `commission_island` requires a grid-forming device **or** synchronous reference, plus a trained team and agreed critical loads. A passed site test qualifies the site; a failed reassessment withdraws qualification. `assess` accepts inherited qualification but checks reference availability each hour. Without a live reference during disconnection, neither rooftop generation nor the battery serves the site. Stored energy remains in the account. A voltage reference supplies no energy by itself.
+
+**What stays powered?** On one connected bus, use local generation, then imports limited by sending surplus, corridor capacity and losses, then one store. Neighbours facing the same shortage may have nothing to send. Isolated sites cannot import. This pilot sheds all ordinary loads during isolation, even with surplus, as a policy choice. Storage respects prior power and energy reservations unless called for isolated critical loads. Allocate available electricity in declared priority order. With only 5 kW, the clinic gets 4 and water gets 1; reversing the order leaves the entire 4 kW deficit at the clinic. The critical plan determines who bears the shortage.
+
+**Three days disconnected.** Illustrative one-hour steps, not engineering forecasts. A qualified site needs 9 kW continuously: clinic 4, water 2, cold chain 1 and cooling refuge 2. Its empty 144 kWh battery charges at up to 20 kW and discharges at up to 9 kW. Book 90% round-trip efficiency at charging. Each day has eight hours of solar followed by sixteen dark hours. No reserve commitments or overnight reset.
+
+| Day | Daylight supply | Stored at dusk | Delivered in 24 h | Unserved | Closing stock |
+|---|---:|---:|---:|---:|---:|
+| 1 | 29 kW | 144 kWh | 216 kWh | 0 | 0 |
+| 2 | 19 kW | 72 kWh | 144 kWh | 72 kWh | 0 |
+| 3 | 29 kW | 144 kWh | 216 kWh | 0 | 0 |
+
+Of 616 kWh generated, 216 go directly to loads and 400 to charging. After 40 kWh of losses, discharge supplies 360 kWh. That delivers **576 of 648 kWh**. Hours 41–48 interrupt all four services together: 32, 16, 8 and 16 kWh unmet respectively. Count eight community shortage hours, not 32. Track each service’s longest continuous interruption separately; recovery ends the streak.
+
+Doubling capacity to 288 kWh still leaves 72 kWh unmet: no extra generation was available to bank on day one. Supplying an extra 10 kW for the eight daylight hours of day two instead adds 80 kWh before losses and eliminates this shortage. Neither a forecast nor a future generator receives automatic energy credit.
+
+**Boundary.** These are electrical shortfalls, not measured health outcomes or water deliveries. The graph connects adequacy tests to transfer, storage, hydrogen, aggregation and backup; the fixture does not dispatch all of them jointly. Compare market and regulated arrangements against the same service target. Routine supply adequacy and disaster restoration are distinct: the scenario specifies outage and recovery times rather than simulating repairs or predicting outage probabilities.
+
+### 4D.4a · Building fabric and ventilation
+
+[B1–B8](../missing/building-envelope.md) add 22 relationships and four definitions: `earth.envelope-survey`, `earth.ventilation-plan`, `earth.ventilation-recovery` and `earth.resident-agreement`. At 4D.4a the catalogue had 395 definitions, 908 citations and 129 relationships touching 115 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_envelope.py -v` for the [acceptance cases](test_envelope.py).
+
+**What changes a building?** A survey precedes insulation, sealing or fitted panels. Air sealing also needs an agreed ventilation plan, not necessarily mechanical heat recovery. Occupied prefabricated renovations require resident agreement and reserve regional factory capacity. The factory delivers physical upgrades; it does not give a second energy discount. Codes govern inspection, not automatic upgrades. Conventional roof coatings need not wait for specialist trials. These graph rules do not schedule construction or set a building’s numerical performance.
+
+**What changes its load?** [design_load](envelope.py) compares steady conditions at the same indoor temperature. Enter as-built values, not project counts. Add planar heat transfer (including windows), thermal bridges and air exchange in W/K. For air use approximately 1.2 J/(litre K) × [operating leakage + delivered ventilation × (1 − effective recovery)] in litres per second. Multiply the total by indoor minus outdoor temperature and divide by 1,000 for kW. Subtract admitted solar and internal gains. Positive net demand needs heating; negative needs cooling. Fan electricity is separate.
+
+| Per home | Fabric W/K | Bridges W/K | Leakage L/s | Ventilation L/s | Total W/K | Heating at 20 K difference |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 200 | 40 | 20 | 30 | 300 | 6 kW |
+| Renovated | 160 | 20 | 7.5 | 30 | 225 | 4.5 kW |
+| Renovated, 75% recovery | 160 | 20 | 7.5 | 30 | 198 | 3.96 kW |
+
+**Reproduce the [100-home decision](../missing/buildings.md#worked-decision--can-100-homes-fit-on-the-existing-feeder).** Hold 20°C indoors, with 20 hours at 10°C outside then four at 0°C. Assume no solar or internal gains. Before renovation the estate needs 300 then 600 kW of heat (8,400 kWh thermal). After renovation without recovery it needs 225 then 450 kW (6,300 kWh thermal). The illustrative 25% saving follows from those inputs, not a universal bonus. Leaving junctions untreated raises the renovated peak to 490 kW. None of these numbers is feeder electricity.
+
+**Check the service.** Only commissioned recovery can temper the balanced ventilation stream. Bypass sets recovery to zero. At 75% the example saves 0.54 kW of heat per home at peak, with a separate 0.05 kW electric fan load. Compare electricity after applying equipment performance. Delivering 10 instead of the specified 30 L/s leaves a 20 L/s shortfall even with 20 L/s of leakage. A pressure test does not certify outdoor-air delivery. These are invented scenario values, not ventilation standards.
+
+**Check both seasons.** In the renovated home, blocking 80% of 3 kW of window gains cuts cooling from 5.25 to 2.85 kW at 35°C outside and 25°C inside. Leave the same shade down at 0°C outside and 20°C inside and heating rises from 1.5 to 3.9 kW. With cool outdoor air and strong internal gains, a better insulated building can also need more cooling at unchanged airflow. The pilot does not predict indoor temperatures during outages, humidity, pollutants, roof performance or actual consumption. Those require additional inputs beyond a steady sensible load.
+
+### 4D.4b · Heat pumps, district heating and thermal storage
+
+[Heating research](../missing/heating-cooling.md) adds 18 relationships and six capabilities: `earth.shallow-loop`, `earth.air-pump`, `earth.ground-pump`, `earth.heating-mains`, `earth.cooling-mains` and `earth.heat-exchanger`. At 4D.4b the catalogue had 401 definitions, 914 citations and 147 relationships touching 130 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_heating.py -v` for the [worked schedules](test_heating.py).
+
+Both pump projects reserve regional installers and require refrigerant service. A buried loop is distinct from the pump and from geothermal generation. Neither a renovation nor a feeder upgrade is compulsory. Commissioning grants capability, not a fixed operating efficiency. Controls can coordinate dispatch; the player may also choose a simple schedule.
+
+**Can 100 homes stay within 200 kW?** The [local pilot](heating.py) takes hourly heat requirements from the [building example](#4d4a--building-fabric-and-ventilation) in the tests. Air-source COP (heat output per unit of electricity) falls from 3 for 20 hours to 2 for four hours. Available output is 600 kW thermal. The feeder has 200 kW spare after unrelated demand. Values are illustrative, not equipment ratings or forecasts.
+
+| Local schedule | Peak draw kW | Actual electricity kWh | Unserved heat kWh thermal |
+|---|---:|---:|---:|
+| Original, resistance | 200 | 4,800 | 3,600 |
+| Original, air pump | 200 | 2,800 | 800 |
+| Original, air pump + 800 kWh tank | 200 | 3,066.67 | 0 |
+| Renovated, air pump | 200 | 2,300 | 200 |
+| Renovated, air pump + 200 kWh tank | 200 | 2,366.67 | 0 |
+| Renovated, air pump + 600 kWh tank | 150 | 2,300 | 0 |
+| Same 600 kWh tank at 90% cycle efficiency | 150 | 2,322.22 | 0 |
+
+Without tanks, raising headroom to 600, 300 or 225 kW respectively restores full resistance, air-source or renovated air-source service at 8,400, 3,200 or 2,400 kWh electric. These are the unconstrained [Stage 3B cases](../missing/buildings.md). The restricted and lossless 600 kWh renovated schedules consume identical electricity, but only one meets demand. A separate ground-source example at COP 3 throughout needs another 10 kW for circulation while running. At 200 kW it misses 120 kWh thermal in the original homes; 210 kW suffices (3,040 kWh electric). This is not a ranking of technologies.
+
+**Why shift more than the minimum?** The renovated peak is 450 kW thermal. At COP 2, 200 kW electric leaves 50 kW × 4 h for the small tank. Limiting the pump to 150 kW instead leaves 150 kW × 4 h. To deliver 600 kWh at 90% efficiency, charge 666.67 kWh thermal at COP 3. That costs 222.22 kWh electric instead of 300 at COP 2. At constant COP 2 the same shift **adds** 33.33 kWh electric. Savings require charging COP × cycle efficiency above displaced COP, absent other losses or auxiliary changes. Prices and emissions need separate inputs.
+
+`heat_hours` serves current heat before charging. Direct heat and charging share both output and electrical limits. A running auxiliary consumes feeder capacity outside COP. `Tank` holds deliverable heat, debits cycle losses once on entry and uses [thermal_hour](flexibility.py) for hourly standing losses and temperature compatibility. Charge rate is input; discharge rate is useful output. Tanks start and finish empty here, with zero standing losses and otherwise lossless cycles unless noted. Carry closing inventory to the next period. The schedule assumes the heater can reach the specified tank temperature at the supplied COP; no additional temperature lift, tank pump load or automatic optimisation is modelled.
+
+**District alternative.** In `district_hour`, a 600 kW thermal source retains 100 internally. Hot mains carrying 500 kW lose 10%, delivering 450 kW. Increasing internal reuse to 200 leaves a 90 kWh shortfall in one hour. At 40°C available against 45°C required, or with a closed factory, none is usable without another source or temperature lift. Chilled mains cannot substitute. A recovered source needs an exchanger; other district sources need not. This separate heat balance does not estimate upstream fuel, pumping, emissions, simultaneous local backup or costs. Reconcile exported heat with industry before combining accounts.
+
+### 4D.4c · Cooling, extreme heat and indoor safety
+
+[B9, B12 and B14–B16](../missing/heating-cooling.md) add 19 relationships and four definitions: `earth.cooling-ready`, `earth.cold-equipment`, `earth.refuge-team` and `earth.temperature-log`. At 4D.4c the catalogue had 405 definitions, 920 citations and 166 relationships touching 141 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_cooling.py -v` for the [acceptance cases](test_cooling.py).
+
+**Replay the [community outage](#4d3c--grid-forming-support-microgrids-and-reliability).** The [reliability pilot](reliability.py) now reports `critical_served_kwh` by service. Use the same battery and priority allocation for all comparisons. The refuge receives up to 2 kWh electric per hour and refrigeration 1; both receive zero in hours 41–48. These are separate allocations. This one-way replay does not return unused electricity to the battery, reschedule other services or draw the power twice. It compares designs under identical allocations, not optimised dispatch.
+
+**Illustrative heatwave.** Each day has eight hours at 40°C, then sixteen at 32°C. Start the continuously occupied refuge at 25°C, also its cooling target. Assume 1 kW internal gains, 3 kW transmitted daylight gain before shading, 30 L/s of background ventilation, COP 3 and 6 kW maximum sensible cooling. Use the [original and renovated envelopes](#4d4a--building-fabric-and-ventilation) without heat recovery. Effective heat capacity is 3 kWh/K unless doubled. Shading blocks 80% of window gains. All cases start the interruption at 25°C. Count hourly **closing** temperatures above a scenario marker of 30°C, not exact elapsed exposure or a health verdict.
+
+| Refuge | End of hour 48 | Peak over 72 hours | Hour endings above 30°C |
+|---|---:|---:|---|
+| Original | 30.69°C | 32.15°C | 47–57 (11) |
+| Original + shade | 30.69°C | 30.69°C | 47–49 (3) |
+| Renovated | 30.16°C | 30.59°C | 48–56 (9) |
+| Renovated + shade | 30.16°C | 30.16°C | 48 (1) |
+| Renovated + shade + 6 kWh/K | 27.97°C | 27.97°C | None |
+
+**Restoration is not recovery.** Shade makes no difference during these eight dark hours. At hour 49 the unshaded original room gains roughly 0.3 × (40 − 30.69) + 3 + 1 = 6.79 kW initially, more than its 6 kW cooling output. It peaks at the end of hour 56. Shade removes 2.4 kW of daytime gain and brings the original room down to 27.74°C by then. The comparison isolates window shade, not the street shade that may help people reach a refuge. Staffing, reachability and temperature are separate checks. Extra ventilation is allowed only when outdoor air is cooler at the start of the hour and flagged clean; smoke blocks this option, not baseline heat exchange.
+
+**Cold room.** Start and target 4°C, conductance 40 W/K, capacity 1.5 kWh/K, COP 2, maximum cooling 2 kW, no solar or internal gains. Closing temperature peaks at 9.38°C in hour 48 and exceeds the illustrative 8°C marker at hours 46–50. Log the excursion beyond power restoration; do not infer product spoilage, medicine viability or regulatory compliance. The graph links commissioning and refrigerant recovery to the common C9 bank; no refrigerant emissions are calculated here.
+
+**Model boundary.** [cooling.py](cooling.py) integrates the single-zone balance `C dT/dt = H (outdoor − indoor) + gains − cooling` exactly for constant hourly inputs. `H` comes from `design_load` converted to kW/K. Cooling is capped by useful output, electricity × COP and need at the target; metered district cooling takes priority under the same output cap. Carry the closing temperature forward. This is a dry sensible model, not a humidity, air-quality, radiant exposure or health model. The separate `district_cooling` balance checks chilled mains, customer temperature, plant output and network losses, then draws from precharged local storage via `thermal_hour(cooling=True)`. Debit upstream charging separately and carry residual stock. Plant electricity, water, heat rejection, travel and occupant behaviour are not simulated.
+
+### 4D.5a · Everyday access
+
+[T1–T8](../missing/everyday-access.md) add 26 relationships and five definitions: `earth.local-appointments`, `earth.walk-wheel`, `earth.cycle-travel`, `earth.bus-fleet` and `earth.rail-operations`. At 4D.5a the catalogue had 410 definitions, 925 citations and 192 relationships touching 162 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_access.py -v` for the [acceptance cases](test_access.py).
+
+**Count people, not departures.** [audit_day](access.py) takes a fixed timetable keyed by leg ID and one request per resident for a single purpose. Each option lists outward and return legs. Check endpoints, connections, transfer time, confirmed appointment, entrance and route accessibility, fares for the party, and seats in both directions. Travel budgets include waiting: first departure to appointment start, then appointment end to arrival home. Only a complete option reserves seats. A carer uses a seat and contributes passenger distance but does not create a second appointment. Refusals retain resident IDs and the first barrier per option. Bookings are feasible plans, not evidence of attendance.
+
+**Reproduce the [120-appointment decision](../missing/mobility.md#worked-decision--120-appointments-one-day).** All residents can make the return journey within 30 minutes each way. Distances are 8 km each way to the centre or 2 km locally. Electric cars draw 0.20 kWh per vehicle-km and buses 1.20 at the meter, including charging losses. Inputs are illustrative. The last two columns show the flat draw to replenish the same energy.
+
+| Plan for 120 visits | Passenger-km | Electric vehicle-km | Meter kWh | 2 h kW | 8 h kW |
+|---|---:|---:|---:|---:|---:|
+| Distant, solo cars | 1,920 | 1,920 | 384 | 192 | 48 |
+| Distant, two per car | 1,920 | 960 | 192 | 96 | 24 |
+| Distant, buses carrying 20 | 1,920 | 96 | 115.2 | 57.6 | 14.4 |
+| Local, solo cars | 480 | 480 | 96 | 48 | 12 |
+| Local, 90 walk or wheel unpowered, 30 solo cars | 480 | 120 | 24 | 12 | 3 |
+
+A six-rider bus ties a solo car per passenger-km here. Add 24 empty vehicle-km to the 20-rider bus plan and the meter rises to 144 kWh. Switching one rider to a cycle does not cancel a scheduled bus. The local clinic needs its own staff, facilities and suitable care; this comparison cannot establish lifecycle costs or emissions.
+
+**Test the last bus.** Six scheduled bus round trips still draw 115.2 kWh when the last return leaves ten minutes earlier, before 20 appointments finish. Only 100 residents have feasible plans; both legs of the final run are empty under advance booking. Restoring the original departure serves all 120 without changing vehicle-km. Adding another round trip instead costs 19.2 kWh plus staffing. In a second test ten of the last twenty finish earlier. The early bus excludes ten late finishers, but the later bus exceeds the early group's waiting budget. Both plans serve 110; each excludes a different group. A through fare also cannot repair a missed transfer.
+
+**Boundary.** Regional fleet, crew and train-path capabilities gate scheduled operations. Individual vehicles, staff and path slots are assumed rostered, not dynamically scheduled. All specified vehicle legs that run count once even when empty; absent service is not an efficiency gain. Allocation follows request and option order, not a global optimum. Step-free flags represent the whole leg. A [refuge](#4d4c--cooling-extreme-heat-and-indoor-safety) can use the same access test without a second indoor cooling credit for street shade. The graph links these audits but does not generate routes or simulate land use.
+
+`flat_recharge` assumes a common window, sufficient plugs and starting charge. At 30 kW spare, only the mixed local plan fits two hours; only distant solo driving fails eight hours. This screens total energy, not availability at departure. Check individual vehicles, overlapping heating loads and feeder limits before promising service. Do not add charging losses to meter-side inputs twice.
+
+### 4D.5b · Electric fleets and charging
+
+[T9–T10](../missing/vehicles-freight.md) add 24 relationships and six definitions: `earth.road-battery`, `earth.charge-points`, `earth.bidirectional-site`, `earth.export-vehicles`, `earth.pack-reuse` and `earth.pack-recycling`. At 4D.5b the catalogue had 416 definitions, 931 citations and 216 relationships touching 173 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_vehicles.py -v` for the [acceptance cases](test_vehicles.py).
+
+**From meter to departure.** [run_depot](vehicles.py) schedules one grid-connected site in whole hours. `DepotHour.parked` lists compatible vehicles in queue order; `plugs` counts working bays. Each active session holds a bay for the hour, even if it finishes early. No automatic deadline optimisation or mid-hour swaps. Imports share headroom after other loads. Trips debit battery energy at departure, never meter energy. A vehicle cannot charge in its departure interval. A trip that would breach the reserve is refused without debit; `missed_kwh` reports the battery-side gap by ID. Specify subsequent availability explicitly. Weather, payload and detours affect the input duty, not a universal range penalty.
+
+**Six clinic buses.** Assign one [16 km round trip](#4d5a--everyday-access) to each bus. Replenishing 115.2 kWh in eight hours averages 14.4 kW, below the 30 kW connection. At 90% charging efficiency each 19.2 kWh meter allocation replaces 17.28 kWh of travel. Each pack starts with 5 kWh reserved and has room for one duty. These are invented usable inventory windows, not full commercial pack sizes.
+
+| Working bays | Time | Meter kWh | Ready at departure |
+|---|---:|---:|---:|
+| One at 10 kW | 8 h | 76.8 | 4/6 |
+| Two at 10 kW | 8 h | 115.2 | 6/6 |
+| One at 30 kW | 8 h | 115.2 | 6/6 |
+| Two at 10 kW | 2 h | 38.4 | 2/6 |
+
+One 10 kW bay can prepare the sixth bus for an early departure in two hours **only if prioritised** over the other requests in the test. The other vehicles still need later slots. Readiness is not a guarantee that a timetable or passenger connection works.
+
+**Heat and mobility on one feeder.** In a separate scenario, the 120 distant solo cars need 384 kWh at the meter. All are connected for the final four warm and four cold hours of the [100-home heating day](#4d4b--heat-pumps-district-heating-and-thermal-storage), on a 200 kW feeder after unrelated loads. Give each car a separate bay, the same initial reserve and one trip's worth of empty capacity. The per-car limits below are controlled hourly averages, not minimum physical charger currents. Both thermal stores are lossless here. Heating receives priority and delivers all requested heat.
+
+| Tank, kWh thermal | Heating kW, warm / cold | Per-car limit | Fleet kW, warm / cold | Meter kWh | Ready |
+|---|---:|---:|---:|---:|---:|
+| 600 | 85 / 150 | 0.4 kW | 48 / 48 | 384 | 120/120 |
+| 200 | 78.33 / 200 | 0.4 kW | 48 / 0 | 192 | 0/120 |
+| 200 | 78.33 / 200 | 0.8 kW | 96 / 0 | 384 | 120/120 |
+
+The larger tank keeps the combined peak at 198 kW. With the smaller tank, equal partial charges leave all cars short, not half the cars ready. Doubling the earlier rate finishes charging before the heating peak. This depends on the parking window and available bays; the examples do not establish a least-cost investment.
+
+**Vehicle export.** A compatible site, network access, export contract, vehicle capability and consent are separate checks. Use the smaller of contractual and physical export limits as input. Export hours do not charge; deferred demand is not export. Protect the pack reserve plus *all* trips still declared in the supplied horizon, without credit for speculative recharge. Include later commitments before authorising export. Of 30 kWh stored, 15 due for travel and 5 reserved leave 10 available. At 90% efficiency that delivers 9 kWh. In a separate refill test the same export needs 11.11 kWh imported at 90% charging efficiency. Total losses are 2.11 kWh. The pilot does not model tariffs, wear or island backup.
+
+**One ID, one destination.** Carry the returned registry forward, not an earlier snapshot. `retire_pack` requires zero remaining usable inventory. A tested workshop conversion replaces the road entry with an empty stationary `Battery` at its verified rating; recycling instead removes road eligibility without crediting recovered materials. Neither record can be retired from road service twice. [Stationary aggregation](flexibility.py) rejects mobile and recycling entries. Production, degradation, replacement economics and material yields remain outside this pilot.
+
+### 4D.5c · Freight, shipping and aviation
+
+[T11–T16](../missing/vehicles-freight.md) add 28 relationships and eight definitions: `earth.hub-handling`, `earth.delivery-audit`, `earth.rail-transfer`, `earth.berth-supply`, `earth.ferry-connection`, `earth.charge-ferries`, `earth.marine-fuel-ready` and `earth.transport-fuel`. At 4D.5c the catalogue had 424 definitions, 943 citations and 244 relationships touching 194 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_freight.py -v` for the [acceptance cases](test_freight.py). The [pilots](freight.py) are separate illustrative balances, not an optimised transport network or empirical performance estimates.
+
+**What reaches the receiver?** Dispatch 48 indivisible one-tonne units, each occupying 1 m³. Trucks have 60 m³ of space. Each travels 50 km loaded and returns 50 km empty. To isolate payload, assume a constant 90 kWh battery duty including auxiliaries, a 10 kWh opening reserve and one hour of charging at 100 kW per working bay, 90% efficiency, on a 400 kW feeder. Match the manifest by pack ID to [actual departures](vehicles.py). A failed departure consumes no route energy; late deliveries still consume it.
+
+| Payload | Working bays | Planned tonnes per truck | Vehicle-km | Meter kWh | On-time tonnes |
+|---|---:|---|---:|---:|---:|
+| 16 t | 3 | 16, 16, 16 | 300 | 300 | 48 |
+| 14 t | 4 | 14, 14, 14, 6 | 400 | 400 | 48 |
+| 14 t | 3 | 14, 14, 14, 6 | 300 | 300 | 42 |
+| 16 t | 0 | 16, 16, 16 | 0 | 0 | 0 |
+
+A heavier pack might reduce legal payload; the scenario supplies that change rather than deriving mass from capacity. At 5 m³ per unit, space limits both designs to twelve tonnes, so both need four trips. Two compatible eight-tonne orders can instead share one 16-tonne truck. Check deadlines, temperature and extra collection travel before claiming consolidation savings.
+
+**Chilled receipt.** In a separate four-truck wave, all 48 t travel. Only 12 t meet the six-hour deadline with a complete passing [cold-room trace](cooling.py). Another 12 t arrive 15 minutes late; 12 t experience an excursion and 12 t lack records. Report the latter 24 t as unverified, not automatically spoiled. Require at least one hourly reading per started hour, in order from dispatch. Count missed departures first, then lateness, then missing or failed checks. The fixed traction-plus-auxiliary budget already includes refrigeration; do not add its electricity twice.
+
+**Shared rail.** `rail_slots` allocates named open paths once in request order. An express and a freight train competing for 09:00 cannot both run. A second usable path permits both; a flood closure can block both. A freight terminal is not a train path. Supply staffed passenger operations and freight transfer capability separately. Path IDs represent prevalidated alternatives, not a signalling or timetable simulator. Include road legs and transfer delays in the delivery assessment.
+
+**Berth versus crossing.** Two ferries share 150 kW after unrelated uses. Hotel loads take 30 kW first. Each vessel starts at 50 kWh and needs 100 kWh for the crossing plus 20 kWh reserve. At 90% efficiency it needs 77.78 kWh from a 100 kW charger. One hour leaves 120 kWh for both: one sails and the other retains 88 kWh. At 90 minutes both sail. `turnaround` assumes a compatible bay per ferry and prioritises vessels in input order. Hotel power alone cannot replenish propulsion; a precharged ferry can still leave. Carry residual inventories forward.
+
+**Count actual sailings and flights.** Six departures three days apart need two ships at a six-day round-trip cycle. A nine-day cycle needs three. In a scaled fuel example, reducing fuel per sailing from 100 to 80 units cuts total from 600 to 480 at equal service. Keeping two ships gives 320 but misses two departures. For 180 travellers on two 100-seat flights, 60 verified alternatives leave fuel unchanged if both flights run. Removing one then excludes 20 people. With 80 alternatives, one flight suffices. Fuel per operated flight is held fixed here; no automatic credit for empty seats.
+
+**One qualified batch.** `allocate_fuel` assigns a single stock in demand order only to uses explicitly certified compatible. With 500 energy units available against 480 marine and 200 aviation, the first priority determines who faces the 180-unit gap. If only aviation qualifies, 300 stay unallocated. Residual demand is not automatically met. Do not assume fuels are interchangeable, deduct voyage fuel for hotel electricity, or credit the same upstream hydrogen twice. Link production to I15 later; emissions, non-CO₂ aviation effects, additional ships and crew costs remain separate.
+
+### 4D.6a · Material reuse and steel
+
+[I1–I6](../missing/industrial-materials.md) add 23 relationships and five definitions: `earth.refit-members`, `earth.sort-scrap`, `earth.reduction-plant`, `earth.hydrogen-iron` and `earth.steel-supply`. At 4D.6a the catalogue had 429 definitions, 950 citations and 267 relationships touching 213 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_steel.py -v` for the [acceptance cases](test_steel.py).
+
+**Start with structural service.** [steel_plan](steel.py) screens one order using the [public works assumptions](../missing/industry.md#worked-decision--steel-for-a-public-works-programme). Each input lot has one physical ID, route and qualification for this order. Supply only lots available now. Reuse certified members first, then melt only as much qualified scrap as needed. A rejected grade is not a process residue and may be useful elsewhere. Split remaining primary demand between hydrogen and conventional supply. A 200 t frame cannot also be fed to the furnace. Repair records alone do not provide a workshop; an ore electrolysis trial produces evidence, not commercial iron or a prerequisite for existing routes.
+
+**Compare equal service.** Illustrative factors per accepted tonne are 0.1 / 0.5 / 3.5 / 0.2 MWh and 0.05 / 0.1 / 0.2 / 2 t CO₂e excluding electricity, respectively, in the route order below. Electricity emissions are MWh × kg CO₂e/MWh ÷ 1,000. The hydrogen factor includes electrolysis and electric melting. Do not debit production electricity again.
+
+| Proposed tonnes: reuse / scrap / hydrogen / conventional | MWh | Other t CO₂e | Total t CO₂e at 50 kg/MWh | At 700 kg/MWh |
+|---|---:|---:|---:|---:|
+| 0 / 0 / 0 / 1,000 | 200 | 2,000 | 2,010 | 2,140 |
+| 200 / 450 / 0 / 350 | 315 | 755 | 770.75 | 975.5 |
+| 200 / 450 / 350 / 0 | 1,470 | 125 | 198.5 | 1,154 |
+| 200 / 180 / 620 / 0 | 2,280 | 152 | 266 | 1,748 |
+
+**Change only the last 350 tonnes.** Comparing rows two and three, the switch to electrolytic hydrogen saves 630 t CO₂e before electricity but needs another 1,155 MWh. It saves 572.25 t on the cleaner grid and adds 178.5 t on the other. The crossover near 545 kg CO₂e/MWh follows from these invented factors, not a general threshold. Comparing only against all-new steel would misattribute the benefits of reuse and sorting.
+
+**Check feasibility.** At 90% yield, 500 t of qualified input gives 450 t of scrap steel and 50 t of residues. If 300 t is unsuitable, 200 t gives 180 t and 20 t of residues. Primary demand rises to 620 t, leaving the fourth proposal 780 MWh short on a 1,500 MWh budget. Scrap and hydrogen steel share one arc furnace rated in accepted tonnes; the third proposal needs 800 t of slots, not two independent allocations. Conventional supply has its own limit. `hydrogen_t` is the primary product supported by remaining hydrogen and plant capacity, **not tonnes of hydrogen**.
+
+In a separate [hydrogen balance](flexibility.py), ammonia takes 75,000 of 525,000 kWh H₂. At an illustrative 1,500 kWh H₂ per tonne this leaves enough for 300 t of hydrogen steel. Another electricity user takes 100 MWh, leaving 1,400 MWh. The 350 t proposal now lacks hydrogen for 50 t and 70 MWh of electricity. Choosing 300 t hydrogen and 50 t conventional instead needs 1,305 MWh and fits. The trial does not automatically substitute, import or postpone production.
+
+**Boundary.** Results are requirements and projected emissions, not delivered product when `feasible` is false. Net capacities are supplied for one programme; no hourly power guarantees, cross-order stock mutations, metallurgical blending, detailed furnace chemistry, investment costs or full lifecycle comparisons. The graph covers repair and demonstration choices beyond the numerical steel fixture.
+
+### 4D.6b · Cement, concrete and nonferrous recovery
+
+[I7–I10](../missing/industrial-materials.md) add 24 relationships and seven definitions: `earth.clay-processing`, `earth.kiln-clinker`, `earth.concrete-service`, `earth.slag-evidence`, `earth.joint-clinker`, `earth.metal-refinery` and `earth.conductor-evidence`. The catalogue has 436 definitions, 957 citations and 291 relationships touching 227 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_materials.py -v` for the [acceptance cases](test_materials.py). The [materials pilot](materials.py) uses illustrative inputs, not plant forecasts.
+
+**Kiln chemistry.** [Pure carbonate decomposition](../missing/industry.md#a-separate-check--why-a-clean-kiln-still-emits) yields approximately 56 t lime and 44 t CO₂ per 100 t CaCO₃ decomposed. With 40 MWh of heat at 250 kg CO₂e/MWh, `kiln_balance` adds 10 t CO₂e. Zero-emission heat removes those ten, not the 44. No capture or later carbonation is credited. Do not apply the 44% factor to clinker, binder or concrete; actual decomposed carbonate must be supplied separately.
+
+**Compare the same structural service over 60 years.** `concrete_plan` multiplies volume by binder dose, clinker fraction and number of full placements. The initial placement counts; no replacement is ordered exactly at the end of the horizon. An exposure-qualified mix and a concrete design capability are required for a feasible plan. Substitute quantities are qualified supplies over the programme, not a permanent entitlement to by-products or a mandatory local clay plant.
+
+| Case | m³ per placement | Binder kg/m³ | Clinker share | Life | Placements | Total binder t | Total clinker t |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reference | 1,000 | 300 | 80% | 60 y | 1 | 300 | 240 |
+| Redesign | 900 | 270 | 60% | 60 y | 1 | 243 | 145.8 |
+| Shorter life | 900 | 270 | 60% | 30 y | 2 | 486 | 291.6 |
+
+The redesign reduces clinker by 39.25%, not 10% + 10% + 25%. With one full replacement it needs 21.5% more clinker than the reference. This is a sensitivity test, not a claim that lower-clinker binders have shorter lives. The single redesigned placement needs 97.2 t of non-clinker constituents. Supplying only 60 t leaves a 37.2 t shortfall; do not silently change the approved recipe.
+
+**Joint recovery with steel.** In the [steel order](#4d6a--material-reuse-and-steel), only 450 of 800 electric furnace product tonnes are scrap steel. `joint_clinker` requires a feasible proposal and an explicit quantity of completed compatible scrap heats, not spare furnace capacity. With 60 t clean paste available and an assumed 0.1 t flux allowance per tonne of completed scrap steel, use 45 t and leave 15 t. An illustrative 0.8 slag-to-paste ratio gives 36 t of tracked slag. Allocate 6 t to roads first. Processing the remaining 30 t at 0.1 MWh/t adds 3 MWh, not another steel heat. A 90% passing fraction supplies 27 t of clinker and leaves 3 t off grade. Without qualifying output the same furnace yields no clinker credit.
+
+Using those 27 t once reduces virgin clinker demand from 145.8 to **118.8 t**, within a 120 t limit. The pilot assumes one-for-one accepted replacement and separate approval of the concrete mix. The [demonstration research](https://doi.org/10.1038/s41586-024-07338-8) motivates the coupling, not the fixture ratios. Full slag chemistry, demolition yields, additional flux and upstream emissions are outside the balance.
+
+**Retired packs.** Pass the registry returned by [retire_pack](vehicles.py) into `recover_packs`. Only entries marked `recycling` may enter; carry the new `processed` registry forward. Whole packs compete for refinery capacity measured in tracked metal input, not battery kWh or gross casing mass. A 10 kg copper assay with 90% recovery and 80% of recovered material meeting grade gives 7.2 kg qualified, 1.8 kg off grade and 1 kg loss. A separate 20 kg aluminium stream at 80% recovery and full qualification gives 16 kg. Neither a road pack nor a second-life stationary battery supplies this metal while in service.
+
+**Conductor substitution.** Hold length, current profile and temperature fixed. For a candidate with 1.6 times the resistivity and 0.3 times the density, replacing a 100 kg conductor at the same section takes 30 kg but raises bulk losses from 1,000 to 1,600 kWh. Increasing section to 1.6 times restores the original losses at 48 kg. Joint tests must still pass. This is not cable sizing or approval: thermal ratings, mechanical limits, clearances and actual joint losses remain separate.
+
 ## Executable boundary
 
-[The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Other policies, research outputs and commissioning effects are descriptive, not an executable rules language. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.
+[The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Unsupported start consumption or non-regional reservations are rejected rather than silently ignored. Project `produces` edges must name commissioning, not start. Policies, research outputs and commissioning effects remain descriptive; the pilot does not mutate a region automatically. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.
 
 The one-hour calculation assumes an already commissioned array. Local use comes first. Exports cannot exceed either the physical feeder limit or the agreement. Backup requires the catalogue's site qualification. Battery discharge is limited by stored energy and discharge power; aggregation references existing battery IDs and cannot add physical capacity. `aggregate_spare_kw` reports unused battery capability when grid-connected, not guaranteed export through the feeder. No imports, charging, losses, tariff simulation or indoor temperature model. `unserved_by_site_kwh` means demand not met by on-site assets, not necessarily a grid outage.
 

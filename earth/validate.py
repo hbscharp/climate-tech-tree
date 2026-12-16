@@ -40,6 +40,7 @@ ENDPOINTS = {
     'reserves': (ACTIONS, {'capability'}),
     'consumes': (ACTIONS, {'capability'}),
     'produces': (ACTIONS, {'knowledge', 'capability', 'operation'}),
+    'retires': ({'project'}, {'capability'}),
     'improves': (CONDITIONS | ACTIONS, ACTIONS),
     'governs': ({'institution'}, ACTIONS),
     'measures': ({'operation'}, ACTIONS),
@@ -78,6 +79,10 @@ def validate(catalogue):
         action = edge.get('target') if verb in {'improves', 'governs', 'measures'} else start
         if action in kinds and (kinds[action] == 'operation') != (edge['phase'] == 'operate'):
             raise ValueError(f'{label}: wrong phase for {action}')
+        if verb == 'produces' and kinds[start] == 'project' and edge['phase'] != 'commission':
+            raise ValueError(f'{label}: project outputs require commissioning')
+        if verb == 'retires' and (edge['phase'] != 'commission' or edge['scope'] != 'site'):
+            raise ValueError(f'{label}: retirement requires site commissioning')
         if verb == 'alternative':
             routes = [frozenset(route) for route in edge['routes']]
             if len(set(routes)) != len(routes):
@@ -163,15 +168,17 @@ def validate_school(school, kinds):
         require_kind(key, CONDITIONS)
     for key in school['region']['capacity']:
         require_kind(key, {'capability'})
-    sites = set()
+    sites = {}
     for request in school['requests']:
         require_kind(request['project'], {'project'})
         if request['site'] in sites:
             raise ValueError(f"Duplicate request for {request['site']}")
-        sites.add(request['site'])
+        sites[request['site']] = request['project']
     base = school['commissioned']
     if base['site'] not in sites:
         raise ValueError('Commissioned site has no request')
+    if sites[base['site']] != 'earth.install-pv':
+        raise ValueError('School dispatch requires a rooftop PV request')
     for changes in [{}, *school['intervals'].values()]:
         state = base | changes
         for key in state['qualified']:
