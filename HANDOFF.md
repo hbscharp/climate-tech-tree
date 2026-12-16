@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.6d](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.7a — farming and soil systems.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.7e](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.8a — climate observations, carbon-cycle evidence and modelling.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 450 definitions, 973 provenance links and 342 relationships touching 261 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c and 23 in 4D.6d). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 212 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 481 definitions, 1,004 provenance links and 484 relationships touching 341 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d and 34 in 4D.7e). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 271 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -30,7 +30,17 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.6d checkpoint:** [industrial capture, shared infrastructure and conversion](earth/README.md#4d6d--industrial-capture-shared-infrastructure-and-conversion) completes I16–I18. `earth/transition.py` separates retained and verified process CO₂ from removal. Compare annual schedules at equal deliveries. Mill closure tests reuse heat, rail and clinker fixtures. Defer wider monitoring and liability to 4D.8.
 
-**Suggested 4D.7a:** review [farming and land](missing/farming.md) and [food and water](missing/food-water.md). Start with local trial evidence, soil cover and rotations. Connect nutrient budgets to limited ammonia deliveries from 4D.6c without equating fertiliser delivered with uptake. Track land and harvests over time; split F1–F8 further if needed. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.7a checkpoint:** [farming and soil systems](earth/README.md#4d7a--farming-and-soil-systems) covers F1–F5. `earth/farming.py` tests seed and moisture limits, planted-area fixation, approved recovery and separate N/P balances. Carry net closing stocks, not gross fixation. Apply each delivery only once.
+
+**4D.7b checkpoint:** [livestock, farm machinery and agrivoltaics](earth/README.md#4d7b--livestock-farm-machinery-and-agrivoltaics) completes F6–F8. `earth/farm_systems.py` separates feed from fuel and cover, routes collected P through recovery, and checks electrical duties and shared parcel output. A pump shift can increase completed work and total electricity. Count delivered solar once after curtailment.
+
+**4D.7c checkpoint:** [food security, preservation and affordable diets](earth/README.md#4d7c--food-security-preservation-and-affordable-diets) covers F9–F12. `earth/food.py` separates planting seed, expiring reserves, sequential losses, verified donations and household purchases. Adequate days depend on stock, affordability, travel, preparation and the nutrients actually eaten.
+
+**4D.7d checkpoint:** [freshwater accounting, irrigation and groundwater](earth/README.md#4d7d--freshwater-accounting-irrigation-and-groundwater) covers W1–W3. `earth/water.py` uses m³, not million m³. Carry `Stores` forward; distinguish usable supply from physical gauge flow, and verified recharge from gross transfers. Pumping uses only allocated pump energy. Check diversion and downstream service independently.
+
+**4D.7e checkpoint:** [safe supply, reuse and drought resilience](earth/README.md#4d7e--safe-supply-reuse-and-drought-resilience) completes W4–W8 and all 20 Stage 3E candidates. `earth/water_services.py` separates metered delivery from verified service, reuse from displaced freshwater, product storage from electricity and environmental flow from tank withdrawals. Carry actual spill, releases and service gaps into later assessments.
+
+**Suggested 4D.8a:** review [climate science and carbon management](missing/climate.md) and [C1–C4](missing/climate-evidence.md). Separate observations, carbon-cycle estimates, scenario ensembles and regional services. Test missing observations and compare matched regional planning decisions across scenarios, reusing water stress cases where appropriate. Preserve uncertainty and distinguish hazard attribution from forecasting. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
@@ -71,8 +81,13 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.6b | Cement, concrete and nonferrous recovery — complete |
 | 4D.6c | Industrial heat, hydrogen, ammonia and synthetic fuels — complete |
 | 4D.6d | Industrial carbon capture, infrastructure and conversion — complete |
-| 4D.7 | Agriculture, food security and freshwater allocation |
-| 4D.8 | Climate science and carbon management |
+| 4D.7a | Farming and soil systems — complete |
+| 4D.7b | Livestock, farm machinery and agrivoltaics — complete |
+| 4D.7c | Food security, distribution, preservation and nutrition — complete |
+| 4D.7d | Freshwater accounting, irrigation and allocation — complete |
+| 4D.7e | Treatment, reuse, desalination and drought resilience — complete |
+| 4D.8a | Climate observations, carbon-cycle evidence and modelling |
+| 4D.8 remaining | Emissions inventories, carbon budgets, non-CO₂ gases, removal and governance |
 | 4D.9 | Adaptation and ecosystems |
 | 4D.10 | Computing and fundamental science |
 | 4D.11 | Economics and institutions |

@@ -567,7 +567,7 @@ The second allocation returns 30 kWh electric at 50% reconversion efficiency. At
 
 ### 4D.6d · Industrial capture, shared infrastructure and conversion
 
-[I16–I18](../missing/industrial-energy.md) close the industrial branch with 23 relationships, five capabilities (`separator`, `carbon-link`, `injection-site`, `exchange-link`, `replacement-line`) and one operation (`replacement-output`), all under `earth.`. The catalogue now has 450 definitions, 973 citations and 342 relationships touching 261 definitions. [Transition scenarios](transition.py) and [tests](test_transition.py) use invented quantities, not forecasts. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_transition.py -v`.
+[I16–I18](../missing/industrial-energy.md) close the industrial branch with 23 relationships, five capabilities (`separator`, `carbon-link`, `injection-site`, `exchange-link`, `replacement-line`) and one operation (`replacement-output`), all under `earth.`. At 4D.6d the catalogue had 450 definitions, 973 citations and 342 relationships touching 261 definitions. [Transition scenarios](transition.py) and [tests](test_transition.py) use invented quantities, not forecasts. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_transition.py -v`.
 
 **Where did the carbon go?** Start with the [same kiln](materials.py) after choosing material demand and substitution. Decomposing 100 t of pure calcium carbonate produces 56 t lime and 44 t CO₂. Heat adds 10 t CO₂e outside the separator. At unchanged output:
 
@@ -598,6 +598,153 @@ The fixture checks installed assets for positive flows on one dedicated route. T
 | Year 5, no bridge | 4,000 | 0 | 2,000 | 4,800 |
 
 Compare emissions **at equal service**. The last row misses a third of orders. Imports restore deliveries but not two workforce-years of local work. At 100 wage units and 10 municipal units per local tonne, the full import bridge yields 400,000 in wages and 40,000 in receipts instead of 600,000 and 60,000. Public income support of 150,000 replaces 75% of lost wages, not production. During overlap, the new line serves orders first and the old line fills only the balance. Equal labour intensity is illustrative. Procurement, worker agreements and project commissioning are distinct; the graph does not automatically retire the old line.
+
+### 4D.7a · Farming and soil systems
+
+[F1–F5](../missing/farming.md) add 25 relationships and seven definitions under `earth.`: `seed-network`, `crop-planting`, `tree-belts`, `recovery-line`, `nutrient-line`, `nutrient-approval` and `nutrient-application`. At 4D.7a the catalogue had 457 definitions, 980 provenance citations and 367 relationships touching 280 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_farming.py -v` for the [seasonal cases](test_farming.py). [Farming](farming.py) uses invented comparisons, not yield predictions or agronomic advice.
+
+**A trial result is not a seed delivery.** Local evidence informs choice without being a universal gate on planting. The seed network supplements saved seed. In one 100 ha window, assume A yields 6 edible t/ha in a favourable year and 1 in drought; B yields 4 and 3 respectively. The stress here occurs after planting. Neither variety dominates in both seasons.
+
+| Plan | Favourable harvest | Drought harvest |
+|---|---:|---:|
+| 100 ha A | 600 t | 100 t |
+| 50 ha A, 50 ha B | 500 t | 200 t |
+| Same mixed plan, only 10 ha of B seed on time | — | 80 t |
+
+At 100 kg seed/ha, 1,000 kg of B covers just 10 ha. With no substitute before the deadline, 40 ha go unsown. Planting uses accessible, timely stocks, not samples. Rights, prices, multiplication delays and regional trial design remain descriptive. Compare the [field programme evidence](../missing/food-water.md) rather than assuming a universal yield response to management.
+
+**Competing uses of one field.** Reserve 10 ha for belts, leaving 90 ha of A. Starting with 80 mm of planting moisture, 20 mm of prior cover use leaves exactly the illustrative 60 mm sowing threshold (540 t at 6 t/ha); 25 mm leaves 55 mm, missing this window entirely. This is a deadline test, not a continuous crop-water response. No automatic erosion, carbon, pollination or pest benefit. Scouting can start without trees. Reuse this land boundary for F8 and count surviving trees separately from planted area.
+
+**Nitrogen and phosphorus are different accounts.** Masses below are kg of element except where marked NH₃. From [industrial supply](industry.py), 40 kg domestic NH₃ plus 10 imported cover competing requests of 40 for farms and 20 for ships. Farm priority permits applying 34 kg NH₃ (28 kg N using 14/17), leaving 6 kg NH₃ unused. Shipping priority leaves farms 30 kg NH₃: the same application fails. Delivery, application and harvest removal are separate.
+
+For each element, closing stock = opening + inputs − harvest exports − losses. The field surplus excludes losses; it is not the change in stock. In the one-hectare grain example, starting at 20 N, adding 28 and harvesting 36 gives a surplus of −8. Losses of 2 nitrate-N, 1.5 ammonia-N and 0.5 nitrous-oxide-N leave **8 N**. These are elemental masses, not gas masses or CO₂ equivalents. Factory emissions stay upstream.
+
+| Rotation on the same hectare | Opening N / P | Inputs N / P | Harvest N / P | Losses N / P | Closing N / P |
+|---|---:|---:|---:|---:|---:|
+| Pulse | 20 / 5 | 50 / 0 | 38 / 3 | 4 / 1 | 28 / 1 |
+| Grain | 28 / 1 | 28 / 8 | 36 / 8 | 4 / 1 | 16 / 0 |
+
+The pulse occupies a season and fixes 50 N, but leaves only **8 additional N**. Failed planting adds none. Grain then needs 8 P from recovery to balance the stated exports and losses. A separate 12 P source leaves 3 in residuals and loses 1, so 8 can be released. A delivery limit of 6 holds 2 at origin and makes this second season infeasible; failed approval holds all 8. Fixation cannot resolve a phosphorus deficit.
+
+These functions check supplied seasonal observations and proposed balances. They do not predict available soil fractions, fixation rates, harvest composition, future yields or changes in soil carbon. The caller carries closing stocks forward and allocates each delivery once; a shared multi-farm inventory and wastewater discharge ledger remain future work.
+
+### 4D.7b · Livestock, farm machinery and agrivoltaics
+
+[F6–F8](../missing/farming.md) add 28 relationships and five definitions under `earth.`: `feed-account`, `farm-drive`, `farm-service`, `parcel-review` and `array-clearance`. At 4D.7b the catalogue had 462 definitions, 985 citations and 395 relationships touching 296 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_farm_systems.py -v` for the [tests](test_farm_systems.py). The [three comparisons](farm_systems.py) use independent, invented scenarios, not universal livestock, machinery or crop performance factors.
+
+**Residues and drought reserves.** Allocate 100 t of usable dry residues once: 50 retained on soil, 30 fed and 20 sent for fuel. Of 90 t forage, protect 20 for drought. The remaining 70 plus 30 fed support 100 animals at 1 t each over the period. Increasing fuel to 30 while preserving cover needs 10 t of replacement feed at unchanged stocking. Separately, reducing forage to 70 t leaves feed for 80 animals unless 20 t are imported. Fuel allocation is not delivered energy; no harvest grain is implicitly included. Feed equivalence is stipulated, not a diet model.
+
+| Herd | Enteric kg CH₄/head | Enteric kg CH₄ | Storage kg CH₄ | Combined kg CH₄ |
+|---|---:|---:|---:|---:|
+| 100 animals | 20 | 2,000 | 100 | 2,100 |
+| 120 animals, 20 t imports | 18 | 2,160 | 120 | 2,280 |
+
+The larger herd has lower per-animal enteric emissions but higher absolute methane. These are supplied measurements for two sources only; no credit for recovered energy or assumed efficacy of a feed intervention. Zero collection gives no treatment input, not zero enteric emissions.
+
+**Manure to field.** Of 40 kg excreted P, 20 remain uncollected, 2 are lost during storage and 18 reach treatment. [Recovery](farming.py) leaves 4 in residuals, loses 2, holds 4 and delivers 8. Only that last quantity enters the field: opening 1 + delivery 8 − harvest 8 − runoff 1 = 0 kg P. Uncollected material is outside this transfer, not destroyed. Do not credit all excreted P to the receiving field. Feed composition, pasture deposition and whole-farm N cycling are not inferred.
+
+**Work before rain.** A 20 kW import connection serves a 10 kW pump and one 20 kW charger. The [pack](vehicles.py) holds 40 kWh, starts at its 4 kWh reserve and charges at 90% efficiency. The machine departs after two hours; each complete pass uses 18 battery kWh and covers 3 ha in one hour. Rain closes the field after hour four.
+
+| Pump hours | Pump kWh | Charger input kWh | Total grid kWh | Completed ha |
+|---|---:|---:|---:|---:|
+| 1–2 | 20 | 20 | 40 | 3 |
+| 3–4 | 20 | 40 | 60 | 6 |
+
+[Rescheduling](flexibility.py) preserves pump energy and requires consent for a change. Shifting is impossible if pumping must finish before departure. Extra electricity completes real work; this is not an energy saving. A smaller pack, slower charger or earlier rain can still prevent the second pass. `missed_ha` counts unused passes within the actual dry window. This connected electrical duty assumes compatible implements and charger, not a road licence or a water entitlement. Pumping volume, drawdown and return flows belong to 4D.7d.
+
+**One parcel, one meter.** Compare the same 100 ha with a seasonal harvest and a separate representative online hour. Crop responses are scenario inputs, not extrapolations from the [dryland study](https://doi.org/10.1038/s41893-019-0364-5). Assume sufficient seed and planting moisture. Dedicated PV supplies 100 available kW/ha; raised PV supplies 50. The [solar dispatch](pilot.py) serves 1,000 kW locally first.
+
+| Layout | Edible t | Available kWh | Delivered kWh with ample export | Delivered kWh with 2,500 kW export cap |
+|---|---:|---:|---:|---:|
+| 60 ha crop at 5 t/ha; 40 ha PV | 300 | 4,000 | 4,000 | 3,500 |
+| 100 ha shared at 4 t/ha | 400 | 5,000 | 5,000 | 3,500 |
+
+A shade-sensitive crop yielding 2 t/ha on the shared parcel produces only 200 t. After the export cap, the extra available power is curtailed rather than credited. Belts and dedicated PV exclude cropping; the shared footprint needs machinery clearance. The two crop lots must have distinct seed allocations. Commissioning uses G1 procurement routes and a regional crew; lease terms govern construction. Water depletion, habitat, lease distribution, hourly weather and whole-year economics are not calculated here.
+
+### 4D.7c · Food security, preservation and affordable diets
+
+[F9–F12](../missing/food-security.md) add 28 relationships and six definitions under `earth.`: `store-capacity`, `food-preservation`, `surplus-inspection`, `protein-processing`, `reserve-authority` and `food-purchase`. At 4D.7c the catalogue had 468 definitions, 991 citations and 423 relationships touching 312 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_food.py -v` for the [acceptance cases](test_food.py). The [food model](food.py) uses invented examples, not food safety standards, dietary advice or predictions of hunger.
+
+**Where does a larger harvest help?** The [Stage 3E comparison](../missing/food-water.md) now runs in kg. With no other withdrawals, 1,000 t × 80% storage survival × 90% distribution survival delivers 720 t. Raise storage survival to 90% and delivery reaches 810 t, matching 1,125 t through the old chain. Distribution losses rise from 80 to 90 t because more food gets that far. A storage project provides space, not stock. Dry storage does not require refrigeration.
+
+**Protect the next planting.** In a separate 150 kg case, set aside 20 seed, 15 feed, 5 fuel and 10 exports. Of 100 kg entering storage, 20 spoil and 20 go to reserve. The remaining 60 lose 6 in distribution, leaving 54 delivered. Only the reserve deposit enters `rotate`, never the seed. Each call handles one commodity at one location, sorted by earliest expiry. Stock expiring today is excluded; replenishment follows release. Carry the returned expiry map forward. Of 80 kg with 10 expired, a 60 kg request over a 45 kg route releases 45 and leaves 25. Without authorisation or a route the usable 70 stay in store. Route capacity here means confirmed delivery capacity, not contracted imports.
+
+**What can be donated?** An inspected 50 kg lot has 5 kg rejected before dispatch. Four 10 kg runs use the [depot](vehicles.py), [temperature log](cooling.py) and [freight checks](freight.py). One arrives verified and on time, one loses cooling, one arrives late and one cannot depart. Only 10 kg reach the recipient. Hold 20 pending review; 15 remain unassigned including the missed run. Neither rejected nor unverified food becomes automatic compost, feed or meals. The accepted 10 kg alone supply ten free household portions of greens in a separate menu test. This does not imply that future planting falls.
+
+**Enough food, unequal access.** Two households each request ten daily baskets of staple, pulses and greens. Stock covers twenty baskets. Food costs 5 units per day and preparation costs 1. The first household has 60 cash, the second 30. The first purchases ten days in every case below. The second household's results are:
+
+| Change from baseline | Adequate days out of 10 | Food support spent |
+|---|---:|---:|
+| No assistance | 5 | 0 |
+| 30 food support | 10 | 30 |
+| Same support, no return seat | 0 | 0 |
+| Same support, only 12 pulse portions across households | 2 | 10 |
+| Only 3 cash, 100 food support | 3 | 15 |
+
+Five complete baskets remain unsold at baseline. The [journey audit](access.py) tests a single shopping visit with a return trip. Food-only support cannot pay preparation costs or create a missing ingredient. Stock is shared in request order, not optimised or rationed for fairness. Inputs are preallocated household budgets, not a public funding model.
+
+**Adequacy after kitchen waste.** Compare prepared portions against three illustrative daily targets of 100 points each. A staple alone scores 100 energy, 40 protein and 20 on one micronutrient proxy. It can supply energy for ten days without meeting the full test on any day. The original basket scores 125/105/100. A substitute matching the pulse's protein gives 125/105/80; a second greens portion restores adequacy only if eaten. Discarded portions leave stock and remain waste, not another purchase opportunity. Zero adequate days does not mean zero consumption. The fixture scores proposed menus, not individual physiology, consumer choice, long-run feed displacement or automatic habitat restoration. No novel ingredient is required.
+
+### 4D.7d · Freshwater accounting, irrigation and groundwater
+
+[W1–W3](../missing/freshwater.md) add 27 relationships and six definitions under `earth.`: `gauge-network`, `water-observation`, `irrigation-system`, `well-access`, `aquifer-assessment` and `recharge-site`. At 4D.7d the catalogue had 474 definitions, 997 citations and 450 relationships touching 325 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_water.py -v` for the [tests](test_water.py). The [seasonal reach](water.py) uses m³. Comparisons are invented, not basin forecasts or recommended flow thresholds.
+
+**Whose water was saved?** The [Stage 3E basin](../missing/food-water.md) receives 150 million m³, with a diversion permit of 100 and a combined downstream service and environmental requirement of 80. All table entries are million m³. Return water reaches the gauge below the diversion. Only crop use and other evaporation count as depletion in this example.
+
+| Case | Diverted | Crop use | Other evaporation | Immediate usable return | Depletion | Usable at gauge | Shortfall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Existing | 100 | 60 | 10 | 30 | 70 | 80 | 0 |
+| Drip, unchanged area | 80 | 60 | 5 | 15 | 65 | 85 | 0 |
+| Drip, 20% more area | 96 | 72 | 6 | 18 | 78 | 72 | 8 |
+| Drip, half the return delayed | 80 | 60 | 5 | 7.5 | 65 | 77.5 | 2.5 |
+| Drip, 10 returned but unusable | 80 | 60 | 5 | 5 | 65 | 75 | 5 |
+
+The fixed-area retrofit diverts 20 less but returns 15 less: only 5 more is available downstream. Expansion passes the diversion cap while missing the flow target. This conditional mechanism is illustrated by [Upper Rio Grande modelling](https://doi.org/10.1073/pnas.0805554105), not a universal effect of drip irrigation. The physical balance audits actual diversions even when policy is breached; it reports permit excess separately from the service gap. Improving irrigation equipment is optional for scheduling.
+
+**Timing, quality and evidence.** Carry `closing` into the next season. Delayed returns arrive once below the intake; seepage instead enters pending subsurface storage. Degraded returns count in physical outflow, not in usable supply. In the last row the gauge still sees 85. Against that estimate, a reading of 84 with tolerance 1 is consistent, 87 is disputed, and a missing observation is distinct from a measured zero. None changes the physical flow. The gauge comparison does not resolve which estimate is correct.
+
+**Recharge is a transfer.** A request for 20 at a site capable of 10 receives only 5 in the fixed-area case, leaving 80 downstream. A failed source check or lack of surplus stops the diversion. Gross recharge cannot support pumping in the same season. If 3 subsequently reach recoverable storage and 1 leaves the recoverable system, 1 remains pending until resolved. Do not enter managed transfers again as natural recharge. The tests balance opening stores + upstream inflow + external natural recharge against closing stores + physical gauge outflow + depletion + nonrecoverable transfers. Groundwater baseflow enters the river upstream and leaves the aquifer once. For a [hydropower](generation.py) boundary, use actual downstream release including bypass and spill, not turbine volume plus that release.
+
+**Pumps and wells.** The [farm schedule](farm_systems.py) allocates 20 of 60 kWh to pumping. At 75% efficiency, lifting water through 30 m total head costs 0.109 kWh/m³, allowing about 183.5 m³. At 60 m, the same energy lifts about 91.7 m³. These are m³, not millions. Actual withdrawal is capped by the request, permit, active stock above the protected floor and pump energy. A binding cap can leave allocated energy unused; `pump_used_kwh` is not a second electrical load. Fixed crop demand must still fit actual supply. The well is an access capability, not a water source.
+
+For an idealised uniform unconfined aquifer, level change = active storage change / (area × specific yield). Losing 100,000 m³ over 1 km² at yield 0.10 implies a 1 m decline; at 0.20 it implies 0.5 m. [Well observations](https://doi.org/10.1038/s41586-023-06879-8) alone do not give a regional volume. Baseflow, aquifer properties, lift, return quality, travel times and verified arrivals are scenario inputs. No automatic stream capture, salinity transport, subsidence, crop response or multi-user allocation optimiser is implied.
+
+### 4D.7e · Safe supply, reuse and drought resilience
+
+[W4–W8](../missing/freshwater.md) complete Stage 4D.7. The 34 relationships and seven definitions (`distribution-mains`, `gravity-head`, `reuse-link`, `desalination-plant`, `rain-store`, `rain-harvest` and `supply-evidence`, all under `earth.`) bring the catalogue to 481 definitions, 1,004 citations and 484 relationships touching 341 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_water_services.py -v` for the [tests](test_water_services.py). The [service fixtures](water_services.py) use independent invented examples in m³, not engineering specifications or health standards.
+
+**What reaches households?** A connected district requests 90. Supply is 120 but treatment is limited to 100. At 20% leakage, 80 arrive. With 10 unbilled, the utility records 70 billed, not 30 physically lost. Correcting billing leaves a service gap of 10; reducing leakage to 10% closes it. Failed quality or pressure verification leaves physical delivery in the balance but credits no verified service for that interval. An outage can reduce treatment capacity to zero. Gravity supply and backup can help but do not certify quality. Track leak destinations separately before claiming basin savings. Affordability and individual household coverage are not inferred from district totals.
+
+**Whose supply was reused?** A city outside the [modelled reach](water.py) supplies 50 collected, of which 10 remain in residuals. The compliant discharge enters above the farm intake. The river brings another 100 and the downstream minimum is 80. Assume full consumption at both end uses, no second return.
+
+| Case | Reused | Returned to river | Fresh withdrawal | Downstream | Shortfall |
+|---|---:|---:|---:|---:|---:|
+| Treat and discharge | 0 | 40 | 60 | 80 | 0 |
+| Replace existing withdrawal | 30 | 10 | 30 | 80 | 0 |
+| Serve additional demand | 30 | 10 | 60 | 50 | 30 |
+
+The first reuse plan cuts fresh withdrawals but frees no extra downstream water. The second reduces downstream flow. Never add the city's full discharge to a gauge already containing the return. Reuse and discharge approvals are independent. Noncompliant remaining water stays held, not automatically discharged. Nutrient recovery needs a separate elemental balance under F5.
+
+**Store water, not electricity.** After [prior electric loads](storage.py), allocate 80, 80, 0 and 0 kWh over four hours. Demand is 10 m³ each hour. The plant can supply 20 m³/h at 4 kWh/m³, subject to 50 m³/h intake, 40% recovery and 30 m³/h concentrate disposal. It throttles when demand and free storage are both exhausted. Count actual use against the otherwise curtailed electricity once.
+
+| Initially empty product tank | Electricity used | Product supplied | Unmet demand |
+|---|---:|---:|---:|
+| 0 | 80 kWh | 20 | 20 |
+| 10 | 120 kWh | 30 | 10 |
+| 20 | 160 kWh | 40 | 0 |
+
+With 20 capacity the closing stocks are 10, 20, 10 and 0. Intake totals 100, yielding 40 product and 60 concentrate. Moving both powered hours to the end misses the first 20 of demand and leaves 20 stored. Starting with 20 instead serves all four hours and restores the opening stock. Product is not tap delivery: 10 entering a network with 20% leakage delivers 8. The model assumes flexible operation and a fixed energy intensity; conveyance, brine chemistry, ecological impacts and tariffs require local assessment. See the [desalination review](https://doi.org/10.1126/science.1200488) and [brine assessment](https://doi.org/10.1016/j.scitotenv.2018.12.076).
+
+**Drought reserve or flood space?** Compare two alternative weather sequences from each opening stock in a 100 m³ catchment tank. A storm brings 40 before any release. The separate drought has two rainless periods, each losing 5 to evaporation before a 40 essential claim.
+
+| Opening stock | Storm spill | First dry period closing | Second dry period shortfall |
+|---|---:|---:|---:|
+| 100 | 40 | 55 | 0 |
+| 60 | 0 | 15 | 30 |
+
+The 40 difference in starting stock is not free water. Track prior releases if comparing actual operating policies. Spill is runoff, not a flood damage estimate. Bypass and spill both reach the same-period environmental gauge before additional releases: 15 bypass + 15 spill require only 5 more to meet a target of 35. Neither can also be withdrawn from the tank.
+
+**Who bears scarcity?** With 60 stored and no inflow, environmental, essential and farm claims of 30, 40 and 20 exceed supply by 30. Serving them in that order gives gaps of 0, 10 and 20. Serving essential and farm claims first leaves the full 30 environmental gap. The caller specifies priority; these comparisons do not recommend a policy. Essential releases are source allocations, not verified potable deliveries. Pass actual flow records to ecosystem assessments; the fixture does not infer habitat condition, compensation or wider economic effects.
 
 ## Executable boundary
 

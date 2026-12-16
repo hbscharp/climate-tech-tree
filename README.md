@@ -296,6 +296,16 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.6c · Industrial heat, hydrogen and synthesis](earth/README.md#4d6c--industrial-heat-hydrogen-and-synthesis) complete.** This brought the catalogue to 444 definitions and 319 relationships. The [industry tests](earth/test_industry.py) connect factory heat recovery to district heating, share one hydrogen stock across four uses and track carbon through fuel combustion.
 
-**[4D.6d · Industrial capture, shared infrastructure and conversion](earth/README.md#4d6d--industrial-capture-shared-infrastructure-and-conversion) complete.** The catalogue now has 450 definitions and 342 relationships. [Transition tests](earth/test_transition.py) distinguish verified storage from atmospheric removal, trace a mill closure across three services and compare bridging options for delayed commissioning.
+**[4D.6d · Industrial capture, shared infrastructure and conversion](earth/README.md#4d6d--industrial-capture-shared-infrastructure-and-conversion) complete.** This brought the catalogue to 450 definitions and 342 relationships. [Transition tests](earth/test_transition.py) distinguish verified storage from atmospheric removal, trace a mill closure across three services and compare bridging options for delayed commissioning.
 
-**Next: 4D.7a — farming and soil systems.** Start with [farming and land](missing/farming.md), including locally tested crops, rotations and nutrient budgets. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.7a · Farming and soil systems](earth/README.md#4d7a--farming-and-soil-systems) complete.** This brought the catalogue to 457 definitions and 367 relationships. [Farming tests](earth/test_farming.py) compare seed portfolios under drought, planting moisture after cover crops and nitrogen and phosphorus balances across a rotation.
+
+**[4D.7b · Livestock, farm machinery and agrivoltaics](earth/README.md#4d7b--livestock-farm-machinery-and-agrivoltaics) complete.** This brought the catalogue to 462 definitions and 395 relationships. [Farm systems tests](earth/test_farm_systems.py) reconcile residue uses and manure phosphorus, schedule charging before rain and compare crop and solar output on equal land.
+
+**[4D.7c · Food security, preservation and affordable diets](earth/README.md#4d7c--food-security-preservation-and-affordable-diets) complete.** This brought the catalogue to 468 definitions and 423 relationships. [Food tests](earth/test_food.py) trace storage losses, verified donations and reserve releases, then compare dietary adequacy across household budgets and shopping routes.
+
+**[4D.7d · Freshwater accounting, irrigation and groundwater](earth/README.md#4d7d--freshwater-accounting-irrigation-and-groundwater) complete.** This brought the catalogue to 474 definitions and 450 relationships. [Water tests](earth/test_water.py) distinguish diversion from depletion, track delayed and degraded returns, and constrain pumping and managed recharge.
+
+**[4D.7e · Safe supply, reuse and drought resilience](earth/README.md#4d7e--safe-supply-reuse-and-drought-resilience) completes 4D.7.** The catalogue now has 481 definitions and 484 relationships. [Water service tests](earth/test_water_services.py) compare household delivery, downstream effects of reuse, desalination during power interruptions, storm capacity and drought priorities.
+
+**Next: 4D.8a — climate observations, carbon-cycle evidence and modelling.** Start with [C1–C4](missing/climate-evidence.md), separating measurements, scenarios and regional decisions. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
