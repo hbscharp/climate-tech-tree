@@ -69,4 +69,5 @@ def field_budget(ammonia, crop, *, opening_n, opening_p, applied_nh3, recovered_
         raise ValueError('Harvest and losses exceed available N or P')
     return dict(unused_nh3=delivered - applied_nh3, fertiliser_n=fertiliser_n,
                 surplus_n=inputs_n - harvest_n, surplus_p=recovered_p - harvest_p,
+                nitrate_n=nitrate_n, ammonia_n=ammonia_n, nitrous_n=nitrous_n,
                 loss_n=loss_n, closing_n=max(0, closing_n), closing_p=max(0, closing_p))

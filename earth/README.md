@@ -746,6 +746,154 @@ The 40 difference in starting stock is not free water. Track prior releases if c
 
 **Who bears scarcity?** With 60 stored and no inflow, environmental, essential and farm claims of 30, 40 and 20 exceed supply by 30. Serving them in that order gives gaps of 0, 10 and 20. Serving essential and farm claims first leaves the full 30 environmental gap. The caller specifies priority; these comparisons do not recommend a policy. Essential releases are source allocations, not verified potable deliveries. Pass actual flow records to ecosystem assessments; the fixture does not infer habitat condition, compensation or wider economic effects.
 
+### 4D.8a · Climate observations, carbon balance and regional decisions
+
+[C1–C4](../missing/climate-evidence.md) add 29 relationships and six definitions under `earth.`: `station-coverage`, `flux-observations`, `scenario-runs`, `model-evidence`, `event-attribution` and `regional-outlook`. At 4D.8a the catalogue had 487 definitions, 1,010 provenance citations and 513 relationships touching 365 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_climate.py -v` for the [tests](test_climate.py). The [evidence fixtures](climate.py) evaluate supplied data, not a coupled climate simulation. Except for the published carbon balance, the numerical experiments below are invented.
+
+**Continuity and coverage.** Commissioning a station extends coverage, not its history. `anomalies` compares four equally weighted, already calibrated seasonal means per year. Two reference years averaging 10 and 12 °C give an 11 °C baseline. The next years average 12 and 14 °C: annual anomalies +1 and +3 °C, period anomaly +2 °C. Using just the warmer reference year changes the period anomaly to +1 °C without changing any observations. Record the reference period with comparisons. A missing season suppresses that year's anomaly and the requested period mean; a gap in the reference suppresses all dependent anomalies. This conservative rule avoids silent changes of sample. It is not spatial infilling, instrument homogenisation or a threshold for climate policy. See [annual versus sustained warming](../missing/climate.md).
+
+**An annual balance is not a remaining allowance.** The [Global Carbon Budget 2024](https://doi.org/10.5194/essd-17-965-2025) example for 2023 uses rounded GtC/year, not GtCO₂ or CO₂-equivalent. Inputs are 10.1 ± 0.5 fossil and industrial (including cement carbonation) plus 1.0 ± 0.7 net land use. Atmospheric growth is 5.9 ± 0.2, ocean uptake 2.9 ± 0.4 and land uptake 2.3 ± 1.0. The displayed residual is zero at this precision and 5.9 / 11.1 ≈ 53.2% remained airborne. Retain reported one-sigma uncertainties individually; the fixture assumes no error covariance model. This fraction is not fixed for future years.
+
+Revising only land uptake to 1.3 leaves a +1.0 GtC/year unexplained residual. Never change measured atmospheric growth to close the balance. In a different stress case, land becomes a net source (uptake −0.2) and atmospheric growth reaches 8.4, closing the balance again. Neither natural uptake nor a residual is a project removal. Do not debit natural sinks a second time in C6.
+
+**Check the assumptions as well as the fit.** `evaluate_runs` compares archived anomalies in the same units and reference frame. Keep the model version and forcing label together. Every run must cover all observed evaluation years. With observations +1, missing, +2 °C and the higher pathway realised:
+
+| Version and forcing | Predictions on observed years | Mean bias | Mean absolute error |
+|---|---|---:|---:|
+| A, lower | 1, 2 | 0 | 0 |
+| A, higher | 2, 3 | +1 | 1 |
+| B, higher | 0.75, 2.25 | 0 | 0.25 |
+
+A's perfect match uses the wrong forcing. B's zero bias hides offsetting errors. Forcing labels are supplied, not inferred from which run scored best. This small diagnostic is motivated by [historical projection evaluation](https://doi.org/10.1029/2019GL085378); it does not estimate model independence, uncertainty intervals or transferable regional skill.
+
+**Attribution is not an alert.** For the same regional temperature metric, window and ≥38 °C threshold, 20/100 factual members versus 10/200 counterfactual members imply sample frequencies of 20% and 5%, a difference of 15 percentage points and a ratio of 4. A zero counterfactual count leaves the ratio unestimated, not proof of impossibility. This descriptive comparison presumes defensible counterpart ensembles. It neither predicts the date of a heatwave nor sets the probability of a water scenario. Attribution produces evidence; a warning service needs separate operational skill and response authority.
+
+**Replay a regional decision.** Start every plan with the same full 100 m³ [catchment tank](water_services.py). Account for a deliberate pre-release separately from uncontrolled spill. Each period then receives runoff, loses up to 5 m³ to evaporation and faces 40 m³ of essential demand. Compare identical plans on identical two-period sequences, without assigning scenario weights.
+
+| Pre-release m³ | Early storm (40, 0): spill | Dry (0, 0): unmet | Late storm (0, 40): closing stock |
+|---:|---:|---:|---:|
+| 0 | 40 | 0 | 50 |
+| 10 | 30 | 0 | 40 |
+| 40 | 0 | 30 | 10 |
+
+A 10 m³ release exhausts the dry-case margin. The two storm sequences have identical total runoff but different timing. Five hours of warning for a six-hour action, or no authorisation, leaves the hold policy unchanged. Report bypass separately for runoff beyond capture capacity. Pre-release itself goes downstream: reducing spill is not proof of avoided flood damage. Forecast generation, release safety, costs, affected populations and emergency response remain outside this comparison.
+
+### 4D.8b · Emissions inventories and cumulative carbon budgets
+
+[C5–C6](../missing/climate-evidence.md) add 26 relationships and six definitions under `earth.`: `source-register`, `footprint-allocation`, `inventory-evidence`, `budget-estimate`, `budget-allocation` and `budget-ledger`. At 4D.8b the catalogue had 493 definitions, 1,016 provenance citations and 539 relationships touching 379 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_emissions.py -v` for the [tests](test_emissions.py). The [accounting fixtures](emissions.py) use invented tonnes, not estimates of Earth's remaining budget. See the [Stage 3F distinctions](../missing/climate.md) and [ETS reading guide](../missing/ets-climate.md).
+
+**One physical source, two views.** Port generates electricity emitting 20 t CO₂. Half serves Port demand and half is embodied in Town's final purchases. Town buys all output of a mill emitting 30 and a kiln releasing [44 from carbonate](materials.py), plus local assembly emitting 6. Hold quantities fixed; the toy boundary excludes additional transport. Each source and gas occurs once per reporting year. The caller supplies final-demand shares after tracing intermediates; a buyer must not post the generator's emissions again.
+
+| Supply of Town's goods | Town territorial | Port territorial | Town consumption | Port consumption | World t CO₂ |
+|---|---:|---:|---:|---:|---:|
+| Mill and kiln in Town | 80 | 20 | 90 | 10 | 100 |
+| Both moved to Port | 6 | 94 | 90 | 10 | 100 |
+| Port mill emits 10 instead | 6 | 74 | 70 | 10 | 80 |
+| Port mill emits 50 instead | 6 | 114 | 110 | 10 | 120 |
+
+Town's territorial reduction alone cannot distinguish cleaner production from leakage. Each pair of regional accounts reconciles to the world total; never sum across views. An unknown registered source is flagged, not assumed zero. Coverage still depends on the source register. Direct tonnes of CO₂, CH₄ and N₂O remain separate. This fixture rejects CO₂-equivalent inputs and does not infer trade shares, estimate uncertainty or verify removals itself.
+
+**Two clocks.** Inventory year identifies when emissions happened; vintage identifies the report used. Start 2030 with a conditional estimate of 125 t CO₂. Annual inventories of 10 and 8 leave 107 at the start of 2032. A revised estimate of 100 for that date means **18 spent and −7 revision**, not 25 emitted. The extra 3 t CH₄ each year are not CO₂ debits. Restating the first year as 11 replaces the prior report rather than adding it. Changing the warming limit, likelihood or non-CO₂ pathway is a different comparison, not a like-for-like revision. Regional shares are negotiated, not inferred from the scientific estimate.
+
+Use one complete CO₂ report per elapsed year. Gross emissions and externally verified atmospheric removals remain visible. Book subsequent releases in the year they occur. Never add avoided emissions as negative flows, subtract autonomous land or ocean uptake again, or post a projected removal to the historical ledger. See 4D.8d–e for removal qualification and liabilities.
+
+**Same target, different cumulative emissions.** Integrate net rates linearly between milestones, not as inclusive calendar-year totals. From the same 125 t starting balance:
+
+| Path | 2030 t/yr | 2040 t/yr | 2050 t/yr | Cumulative t | Remaining t | Years above budget through 2050 |
+|---|---:|---:|---:|---:|---:|---:|
+| Early cuts | 10 | 5 | 0 | 100 | 25 | 0 |
+| Delayed cuts | 10 | 10 | 0 | 150 | −25 | 7.07 |
+
+A separate stress case changes net emissions from +10 to −10 t/yr over 2030–2040 against 16 t remaining. The decade nets to zero, but cumulative emissions peak at 25 in 2035. The path exceeds the allowance by up to 9 t and stays above it for six years, between 2032 and 2038. Check turning points between milestones. These are conditional **budget** exceedances, not predictions of temperature overshoot, reversibility or removal feasibility.
+
+### 4D.8c · Methane, nitrous oxide and refrigerants
+
+[C7–C9](../missing/climate-evidence.md) add 25 relationships and six definitions under `earth.`: `methane-crew`, `methane-followup`, `nitrous-equipment`, `nitrous-treatment`, `refrigerant-recovery` and `refrigerant-disposal`. At 4D.8c the catalogue had 499 definitions, 1,022 provenance citations and 564 relationships touching 388 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_gases.py -v` for the [acceptance cases](test_gases.py). [Gas comparisons](gases.py) use invented scenarios, not measured facility performance or recommended intervention thresholds.
+
+**Detection is not repair.** A single source emits 100 kg CH₄/day for five days unless repaired. Coverage every day and coverage only on day three both give 500 kg without intervention. Local confirmation on day three and completion at the end of day four give 400 kg, with follow-up pending. Local inspection and repair on day one give 100 kg even without a satellite pass. A qualified crew is required for repairs. Timing is supplied, not optimised.
+
+In another case a 50 kg/day release is repaired on day one. A 20 kg/day recurrence on day three falls below the illustrative 50 kg/day survey threshold. A day-four inspection finds it and a second repair closes it; day five checks clear. Total: 50 + 20 + 20 = 90 kg. No coverage (`None`), covered but not detected (`False`) and a local zero are different observations. The fixture knows actual releases; an incomplete survey alone cannot establish that mass. See the [satellite assessment](https://doi.org/10.1126/science.abj4351). In C5, add the [herd](farm_systems.py) enteric and storage sources separately, never their combined total as well.
+
+**What happened to the nitrogen?** The [field balance](farming.py) reports distinct losses in kg of N. Multiply only N₂O-N by 44/28 to obtain gas mass. This is a reporting conversion, not a second withdrawal from soil. All three examples stipulate the same 2 t grain harvest, 36 kg N exported, 28 kg fertiliser N, 20 kg opening N and 1.5 kg ammonia-N loss.
+
+| Case | N₂O-N kg | N₂O kg | Nitrate-N kg | Closing N kg |
+|---|---:|---:|---:|---:|
+| Baseline | 0.50 | 0.786 | 2 | 8 |
+| Both losses reduced | 0.25 | 0.393 | 1 | 9.25 |
+| More leaching | 0.25 | 0.393 | 3 | 7.25 |
+
+Halving N₂O does not guarantee lower total N losses. Separately, a factory generates 10 kg N₂O; 8 pass through controls and 1 of those remains. Add the 2 bypassed to get 3 emitted and 7 abated. No field benefit follows from installing industrial controls or changing upstream hydrogen. The [global N₂O assessment](https://doi.org/10.1038/s41586-020-2780-0) provides source context; this fixture does not predict yields or soil chemistry.
+
+**Recovery is a change in custody.** Follow one [B15](../missing/heating-cooling.md) fleet with 100 kg HFC-134a in Port. It leaks 5, retires equipment containing 60 and recovers 54. Port emits 11, not 65. Town inherits 35 installed and 54 held, with no destruction credit. In Town, 2 leak, 10 are reused from held stock, 5 imported and installed, and 30 verified destroyed. Closing stocks: 48 installed and 14 held. The two-period check is 100 + 5 = 48 + 14 + 11 + 2 + 30. Each transfer moves the entire closing bank; carry it forward once, without also keeping it in the exporting region. The caller supplies verified destruction and tracks the matching origin of imports. Recovery and reuse require service capability; custody rules and verification institutions remain descriptive. No assumption about maintained cooling service or electricity savings follows from gas recovery.
+
+**Separate gas ledgers.** Convert kg to tonnes once at the [inventory](emissions.py) boundary. The combined test reports 10 t CO₂, 2.2 t CH₄, about 0.003786 t N₂O, 0.002 t HFC-32 and 0.005 t HFC-134a. Only the 10 t CO₂ debit the 125 t CO₂ allowance. Other gases still affect climate and the assumptions behind that allowance. A separate `pulse_remaining` experiment uses `mass × exp(−years / lifetime)` for an isolated excess pulse. Illustrative 10- and 100-year e-folding times leave 36.8 and 90.5 kg of 100 after ten years. These are supplied sensitivity parameters, not calibrated lifetimes, relative warming effects, CO₂-equivalent factors or a CO₂ decay law.
+
+### 4D.8d · Ecosystem carbon, soils and biomass
+
+[C10–C13](../missing/carbon-removal.md) add 31 relationships and six definitions under `earth.`: `land-baseline`, `peat-control`, `char-works`, `char-line`, `char-evidence` and `biomass-origin`. At this checkpoint the catalogue had 505 definitions, 1,028 provenance citations and 595 relationships touching 403 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_land.py -v` for the [tests](test_land.py). The [land fixtures](land.py) use invented carbon flows, not estimates of project performance or automatic credits.
+
+**Three questions at one horizon.** Positive atmospheric CO₂ means emissions, negative means drawdown. Compare the project, including displaced emissions, with the same land without it. Benefit = baseline minus actual, which can be negative. Reducing a positive baseline to zero avoids a release. Only the part below both zero and the baseline is additional physical drawdown. Neither proves permanence or eligibility for a claim. Stocks use tonnes of elemental carbon (t C), converted to CO₂ by 44/12 where oxidation or uptake is assumed. Do not add a stock change to its corresponding atmospheric flow.
+
+**Standing carbon is not a new removal.** Protecting a stand that would lose 12 t C avoids 44 t CO₂; an unchanged stock draws down zero. In a separate growth case, start with 100 live and 20 soil t C. Supply net live gains of 6, 2 and 0, and potential new soil inputs of 3 each period capped at 24 soil t C. Actual combined gains are 9, 3 and 0. The 12 t C accumulated represent 44 t CO₂, but the comparison site gains 3 t C (11 t CO₂) and displacement emits 2 t CO₂. Additional drawdown is 31 t CO₂. Growth and soil inputs are separate net atmospheric flows, not litter transferred twice.
+
+A later fire kills 20 t C of live growth, burning 6 and transferring 14 to dead wood. Only 22 t CO₂ are emitted immediately. In the next period, 10 t C of dead wood decay and 2 t C of soil carbon are lost, emitting another 44 t CO₂. Four t C remain in dead wood. Carry each closing pool forward. This simple oxidation case excludes other fire gases. Share land observations with habitat work; neither biodiversity nor water effects follow from carbon mass alone.
+
+**Rewetting peat.** Compare drained oxidation of 10 t C with 2 after rewetting and no new accumulation. CO₂ emissions fall from 36.67 to 7.33 t, avoiding 29.33 t without net removal. CH₄ rises separately from 10 to 60 kg. In a second case 2 t C accumulate against 1 oxidised: 3.67 t CO₂ net drawdown in addition to avoiding the 36.67 baseline. Methane here comes from a separate recent-carbon pool, not the peat CO₂ account. The model does not rank warming impacts by adding gas masses. See [Günther et al.](https://doi.org/10.1038/s41467-020-15499-z); actual hydrology, fire risk and gas trajectories are site-specific.
+
+**One residue allocation.** From 100 dry tonnes, the [farm](farm_systems.py) retains 50 for cover, feeds 30 and commits 10 to other fuel. The remaining 10 may go to char, bioenergy or a split, never both in full. A 95 t harvest leaves only 5. For char, 10 t at 50% carbon give 5 t C input. Four tonnes of product at 80% C with 75% remaining at the comparison horizon retain 2.4 t C. If 1.5 t C would otherwise persist, the advantage after 1 t CO₂ of supply emissions is (2.4 − 1.5) × 44/12 − 1 = **2.3 t CO₂**. If the alternative retains 3 t C, the project is worse by 3.2 t CO₂. This boundary starts with already-grown residues: slower release is not fresh uptake. No coproduct or second soil credit. See [Woolf et al.](https://doi.org/10.1038/ncomms1053).
+
+**Bioenergy with storage.** Start before harvesting 12 t C of standing biomass. Combustion generates 44 t CO₂. The [same physical storage route as the kiln](transition.py) separates accounting by origin: 40 separated, 38 shipped and received, 37 injected, 1 subsequently released, 36 retained and 34 verified. The 8 returned to air already include all losses. Add 4 t CO₂ for the supply chain, including capture. No displacement credit for energy. The following are cumulative comparisons from the same opening, not flows to sum:
+
+| Horizon | Actual net t CO₂ | Unharvested baseline t CO₂ | Benefit t CO₂ | Additional drawdown t CO₂ |
+|---|---:|---:|---:|---:|
+| Before regrowth | +12 | 0 | −12 | 0 |
+| 12 t C regrown; baseline grows 3 | −32 | −11 | 21 | 21 |
+| Same regrowth; baseline grows 10 | −32 | −36.67 | −4.67 | 0 |
+
+The second row is 44 − 36 + 4 − 44 = −32. The retained 36 are withheld from emissions, not a second uptake. Without capture, even full regrowth leaves the 4 t supply emissions. Do not also post regrowth through the landscape account. Physical retention differs from verified mass; no scenario here issues a removal certificate. The caller supplies traceable harvests, persistence, regrowth and lifecycle emissions. Conversion efficiency, changing land use, alternative energy supply and long-term liability need separate assessment.
+
+### 4D.8e · Engineered removal, storage and liability
+
+[C14–C17](../missing/carbon-removal.md) add 23 relationships and six definitions: `air-works`, `air-contactor`, `mineral-binding`, `storage-watch`, `removal-registry` and `storage-custody` under `earth.`. At this checkpoint the catalogue had 511 definitions, 1,034 provenance citations and 618 relationships touching 413 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_removal.py -v` for the [acceptance tests](test_removal.py). The [fixtures](removal.py) use invented tonnes of CO₂, not CO₂-equivalent or technology performance forecasts.
+
+**What reaches storage?** `extract` limits one commissioned design by electricity, heat, water, sorbent, nameplate and accepted destinations. Fuel demand takes priority and returns its carbon this period. Only the remainder enters the hub. Supply emissions scale with actual extraction, not installed capacity. `hub` takes already separated streams in priority order. Each call to [storage_route](transition.py) spends transport on shipped mass and both injection throughput and geological space on injected mass. Unaccepted gas vents; there is no buffer. Carry closing space into the next period, resetting only annual throughput. A later leak does not restore space.
+
+With three 40 t streams and 60 t injection capacity, the first gets 40, the second 20 and the last zero. Reversing priority changes who gets storage. A transport bottleneck vents the excess at source rather than destination. Preserve each stream’s incurred supply emissions and bring biogenic results back to the land comparison above **instead of** routing them twice. Injection alone establishes neither regrowth nor additionality.
+
+**[Cement district](../missing/climate.md), equal construction service:**
+
+| Portfolio | Process generated | Industrial retained | Air retained | Added supply | Net to atmosphere |
+|---|---:|---:|---:|---:|---:|
+| Reference | 1,000 | 0 | 0 | 0 | 1,000 |
+| Less clinker | 700 | 0 | 0 | 0 | 700 |
+| Plus kiln capture | 700 | 590 | 0 | 40 | 150 |
+| Plus air capture | 700 | 590 | 190 | 80 | 0 |
+| Same equipment, dirtier air-capture supply | 700 | 590 | 190 | 240 | 160 |
+
+The balanced case checks two ways: 700 + 80 − 780 = 0, or 100 stack + 10 kiln losses + 10 air losses + 80 supply − 200 extracted = 0. Relative to the reference, 850 avoided before air capture and 150 net removed explain the difference. The 780 stored is a physical stock, not another deduction. With dirty supply, air capture adds 200 − 190 = 10 instead. Report either gross retained atmospheric CO₂ and separate burdens or their net effect, never both.
+
+**Minerals:** a trial yields evidence even if the result is unfavourable. Of 100 t potential, 20 react, 15 remain stable and 12 are independently verified at the chosen horizon. Grinding, freight and monitoring emit 6. Atmospheric feed gives 9 physical net drawdown but at most 6 claimable; industrial feed gives no removal. Contamination blocks verification without erasing the physical stock. Site evidence and lifecycle burdens are inputs, not predictions of rock kinetics.
+
+**Who remains responsible?** `Registry` accepts an externally audited lot once per project, origin, year and pool. It limits issuance to verified air retention less supply emissions. Unissued eligible mass can absorb a claim shortfall; losses reduce verified stock first in this conservative scenario. Retirement prevents reuse but does not extinguish liability. In 2050 the district retires 150. The operator fails in 2079. In 2080 a leak emits 60, leaving 720 stored and 60 to replace. A reserve funds 10 of 25 repair cost units, not one tonne of replacement. A trust takes custody in 2081. Record +60 in 2080 even without an owner; do not rewrite 2050 or post replacement debt as another emission. The fixture records obligations, not an automatic purchase or an inventory update.
+
+### 4D.8f · Climate intervention research and governance
+
+[C18](../missing/carbon-removal.md#c18--solar-radiation-modification-research-and-governance) completes the climate branch. Four new definitions (`earth.research-hearing`, `earth.study-mandate`, `earth.intervention-evidence`, `earth.intervention-review`) and 18 relationships bring the catalogue to 515 definitions, 1,038 provenance citations and 636 relationships touching 419 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_intervention.py -v` for the [tests](test_intervention.py). See the National Academies’ [Reflecting Sunlight](https://doi.org/10.17226/25762) for research governance context, not the numerical assumptions below.
+
+**What can the council authorise?** Only a model comparison. [Review](intervention.py) checks global modelling capability, oversight, a limited mandate and independent review, plus decision rights in **each** affected region. Having institutions does not establish that a particular study was authorised, disclosed and independently reviewed. In this illustrative unanimity rule, silence leaves the round pending, a request to revise reopens negotiation and refusal ends the proposal. A stop request overrides assent. The caller identifies affected regions and must repeat review each round; the fixture does not settle who legitimately represents them. Stopping research is not the same event as abrupt termination inside a hypothetical model run.
+
+**Matched scenarios, 2070–75.** Invented coastal examples under one emissions path, not forecasts. Observation and model evaluation from 4D.8a can inform a comparison, but a projected anomaly is not an observation. Supply both dates for every region. Continuation and termination must begin from the same state; the no-intervention reference has its own history.
+
+| Case | Temperature anomaly, °C | Five-year change, °C | Delta seasonal rain in 2075 | Islands seasonal rain in 2075 |
+|---|---:|---:|---:|---:|
+| No intervention | 2.3 → 2.4 | +0.1 | 500 mm | 500 mm |
+| Continued | 1.6 → 1.7 | +0.1 | 420 mm | 530 mm |
+| Abrupt termination | 1.6 → 2.2 | +0.6 | 490 mm | 490 mm |
+
+Continuation ends 0.7 °C cooler than the reference in both regions, yet rainfall differs by −80 and +30 mm. Neither sign alone measures harm. Relative sea level still rises 3 cm and surface pH falls 0.02 in the continuation case. Termination ends **below** the reference temperature but warms six times as fast over these five years. The reported 1.2 °C per decade is a rescaled interval slope, not a ten-year prediction. The 0.5 °C gap between termination and continuation illustrates dependence on continued cooling.
+
+The fixture compares supplied snapshots, not forcing physics or probabilities. It awards no removal, budget adjustment, deployment capability or victory. No action outside C18 requires this branch. A separate [budget pathway](emissions.py) after refusal declines linearly from 100 to zero t CO₂/year in five years, spending 250 t without intervention. This checks optionality, not full game reachability (4G).
+
 ## Executable boundary
 
 [The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Unsupported start consumption or non-regional reservations are rejected rather than silently ignored. Project `produces` edges must name commissioning, not start. Policies, research outputs and commissioning effects remain descriptive; the pilot does not mutate a region automatically. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.

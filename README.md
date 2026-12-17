@@ -306,6 +306,18 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.7d · Freshwater accounting, irrigation and groundwater](earth/README.md#4d7d--freshwater-accounting-irrigation-and-groundwater) complete.** This brought the catalogue to 474 definitions and 450 relationships. [Water tests](earth/test_water.py) distinguish diversion from depletion, track delayed and degraded returns, and constrain pumping and managed recharge.
 
-**[4D.7e · Safe supply, reuse and drought resilience](earth/README.md#4d7e--safe-supply-reuse-and-drought-resilience) completes 4D.7.** The catalogue now has 481 definitions and 484 relationships. [Water service tests](earth/test_water_services.py) compare household delivery, downstream effects of reuse, desalination during power interruptions, storm capacity and drought priorities.
+**[4D.7e · Safe supply, reuse and drought resilience](earth/README.md#4d7e--safe-supply-reuse-and-drought-resilience) completes 4D.7.** This brought the catalogue to 481 definitions and 484 relationships. [Water service tests](earth/test_water_services.py) compare household delivery, downstream effects of reuse, desalination during power interruptions, storm capacity and drought priorities.
 
-**Next: 4D.8a — climate observations, carbon-cycle evidence and modelling.** Start with [C1–C4](missing/climate-evidence.md), separating measurements, scenarios and regional decisions. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.8a · Climate observations, carbon balance and regional decisions](earth/README.md#4d8a--climate-observations-carbon-balance-and-regional-decisions) complete.** This brought the catalogue to 487 definitions and 513 relationships. [Climate tests](earth/test_climate.py) cover gaps in observations, the 2023 global carbon balance, archived projections, attribution and water decisions under uncertain rainfall.
+
+**[4D.8b · Emissions inventories and cumulative carbon budgets](earth/README.md#4d8b--emissions-inventories-and-cumulative-carbon-budgets) complete.** This brought the catalogue to 493 definitions and 539 relationships. [Emissions tests](earth/test_emissions.py) compare outsourced production, dated budget revisions and cumulative emissions on paths reaching net zero in the same year.
+
+**[4D.8c · Methane, nitrous oxide and refrigerants](earth/README.md#4d8c--methane-nitrous-oxide-and-refrigerants) complete.** This brought the catalogue to 499 definitions and 564 relationships. [Gas tests](earth/test_gases.py) distinguish detection from repair, compare field and industrial N₂O, and follow recovered refrigerants across borders without double counting releases.
+
+**[4D.8d · Ecosystem carbon, soils and biomass](earth/README.md#4d8d--ecosystem-carbon-soils-and-biomass) complete.** This brought the catalogue to 505 definitions and 595 relationships. [Land tests](earth/test_land.py) distinguish avoided losses from additional uptake, track fire and decay, and compare char and bioenergy with alternative land uses.
+
+**[4D.8e · Engineered removal, storage and liability](earth/README.md#4d8e--engineered-removal-storage-and-liability) complete.** This brought the catalogue to 511 definitions and 618 relationships. [Removal tests](earth/test_removal.py) reproduce the cement district, compare mineral evidence with theoretical capacity, share constrained storage and track a release after insolvency.
+
+**[4D.8f · Climate intervention research and governance](earth/README.md#4d8f--climate-intervention-research-and-governance) complete.** This closes 4D.8 (C1–C18) at 515 definitions and 636 relationships. [Research tests](earth/test_intervention.py) compare regional rainfall and termination risk, require affected-region consent and preserve a path without intervention.
+
+**Next: 4D.9a — warnings and anticipatory assistance.** Start [adaptation and ecosystems](missing/adaptation.md) by tracing forecasts to usable help. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).

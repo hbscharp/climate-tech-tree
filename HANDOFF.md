@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.7e](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.8a — climate observations, carbon-cycle evidence and modelling.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.8f](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.9a — warnings and anticipatory assistance.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 481 definitions, 1,004 provenance links and 484 relationships touching 341 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d and 34 in 4D.7e). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 271 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 515 definitions, 1,038 provenance links and 636 relationships touching 419 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e and 18 in 4D.8f). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 339 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -40,7 +40,19 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.7e checkpoint:** [safe supply, reuse and drought resilience](earth/README.md#4d7e--safe-supply-reuse-and-drought-resilience) completes W4–W8 and all 20 Stage 3E candidates. `earth/water_services.py` separates metered delivery from verified service, reuse from displaced freshwater, product storage from electricity and environmental flow from tank withdrawals. Carry actual spill, releases and service gaps into later assessments.
 
-**Suggested 4D.8a:** review [climate science and carbon management](missing/climate.md) and [C1–C4](missing/climate-evidence.md). Separate observations, carbon-cycle estimates, scenario ensembles and regional services. Test missing observations and compare matched regional planning decisions across scenarios, reusing water stress cases where appropriate. Preserve uncertainty and distinguish hazard attribution from forecasting. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.8a checkpoint:** [climate observations, carbon balance and regional decisions](earth/README.md#4d8a--climate-observations-carbon-balance-and-regional-decisions) covers C1–C4. `earth/climate.py` separates coverage from weather, annual GtC flows from allowances, and forcing mismatch from model error. Attribution frequencies are not operational forecasts or scenario weights. Water replays use equal opening stocks and explicit pre-releases.
+
+**4D.8b checkpoint:** [inventories and cumulative budgets](earth/README.md#4d8b--emissions-inventories-and-cumulative-carbon-budgets) covers C5–C6. `earth/emissions.py` allocates direct source tonnes once, distinguishes report vintages and integrates linear rates including temporary budget exceedances. Only complete net anthropogenic CO₂ inventories roll the ledger forward. Natural sinks, CO₂-equivalent and projected removals are not extra credits or debits.
+
+**4D.8c checkpoint:** [methane, nitrous oxide and refrigerants](earth/README.md#4d8c--methane-nitrous-oxide-and-refrigerants) covers C7–C9. `earth/gases.py` separates survey coverage, confirmation and completed repair, converts field N₂O-N by 44/28 and carries a named refrigerant bank through changes of custody. Record actual releases in tonnes per gas via `earth/emissions.py`; do not post recovery or lifetime decay as a CO₂ credit.
+
+**4D.8d checkpoint:** [ecosystem carbon, soils and biomass](earth/README.md#4d8d--ecosystem-carbon-soils-and-biomass) covers C10–C13. `earth/land.py` compares physical drawdown with alternative stock changes, routes residue surplus once and keeps CH₄ distinct. `earth/transition.py` now shares `storage_route` across kiln and biomass; do not count regrowth twice or treat storage as automatic certified removal.
+
+**4D.8e checkpoint:** [engineered removal, storage and liability](earth/README.md#4d8e--engineered-removal-storage-and-liability) covers C14–C17. `earth/removal.py` shares a hub across origins, separates mineral and air retention from eligible claims and tracks custody after retirement. The [cement district](missing/climate.md) balances in 2050 but books a 60 t release in 2080 despite insolvency. Never count stored industrial carbon as removal or repair funding as replacement.
+
+**4D.8f checkpoint:** [climate intervention research and governance](earth/README.md#4d8f--climate-intervention-research-and-governance) closes 4D.8 (C1–C18). `earth/intervention.py` compares matched regional snapshots only after review. Research can be refused or halted. No deployment, carbon credit or requirement for other actions. A research halt is distinct from modelled termination.
+
+**Suggested 4D.9a:** begin [adaptation and ecosystems](missing/adaptation.md) with [A1](missing/adaptation-services.md). Connect C4 forecast lead times to delegated spending authority, accessible warnings and usable assistance. Compare earlier triggers with missed events, false alarms, lost wages and people not reached. Keep evacuation and safe arrival distinct for A2. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
@@ -86,8 +98,12 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.7c | Food security, distribution, preservation and nutrition — complete |
 | 4D.7d | Freshwater accounting, irrigation and allocation — complete |
 | 4D.7e | Treatment, reuse, desalination and drought resilience — complete |
-| 4D.8a | Climate observations, carbon-cycle evidence and modelling |
-| 4D.8 remaining | Emissions inventories, carbon budgets, non-CO₂ gases, removal and governance |
+| 4D.8a | Climate observations, carbon-cycle evidence and modelling — complete |
+| 4D.8b | Emissions inventories and cumulative carbon budgets — complete |
+| 4D.8c | Methane, nitrous oxide and fluorinated gases — complete |
+| 4D.8d | Ecosystem carbon removal, soil carbon and biomass pathways — complete |
+| 4D.8e | Engineered removal, geological storage, verification and reversal — complete |
+| 4D.8f | Climate intervention research and governance — complete |
 | 4D.9 | Adaptation and ecosystems |
 | 4D.10 | Computing and fundamental science |
 | 4D.11 | Economics and institutions |

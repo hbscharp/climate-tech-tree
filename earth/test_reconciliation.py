@@ -141,7 +141,11 @@ class ReconciliationTests(unittest.TestCase):
         kinds = {item['id']: item['kind'] for item in self.catalogue['definitions']}
         self.assertEqual({key: kinds[key] for key in targets['candidate:C18']},
                          {'earth.solar-intervention-study': 'project',
-                          'earth.research-oversight': 'institution'})
+                          'earth.research-oversight': 'institution',
+                          'earth.research-hearing': 'operation',
+                          'earth.study-mandate': 'institution',
+                          'earth.intervention-evidence': 'knowledge',
+                          'earth.intervention-review': 'operation'})
 
     def test_forecasts_and_outreach_are_distinct_from_safe_arrival(self):
         targets, _ = reconcile(self.catalogue, self.ledger)
