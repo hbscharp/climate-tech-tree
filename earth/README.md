@@ -894,6 +894,199 @@ Continuation ends 0.7 °C cooler than the reference in both regions, yet rainfal
 
 The fixture compares supplied snapshots, not forcing physics or probabilities. It awards no removal, budget adjustment, deployment capability or victory. No action outside C18 requires this branch. A separate [budget pathway](emissions.py) after refusal declines linearly from 100 to zero t CO₂/year in five years, spending 250 t without intervention. This checks optionality, not full game reachability (4G).
 
+### 4D.9a · Warnings and anticipatory assistance
+
+[A1](../missing/adaptation-services.md#a1--warnings-and-anticipatory-assistance) adds `warning-drill`, `warning-evidence`, `aid-release`, `response-audit` and `response-evidence` under `earth.` and 21 relationships. At this checkpoint the catalogue had 520 definitions, 1,043 provenance citations and 657 relationships touching 428 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_alerts.py -v` for the [tests](test_alerts.py).
+
+**Forecast to usable help.** The [replay](alerts.py) takes dated local probabilities from a C4 scenario in minutes before a common deadline. The first forecast at or above the threshold triggers once. Later updates cannot undo incurred costs. The observed outcome labels a missed event or false alarm only after the decision. A triggered event can still leave everyone without timely help. See [Probability Mechanics](../retrospective/probability-mechanics.md) and [Doctrine: Initiative](../retrospective/doctrine-initiative.md) for the design rationale.
+
+Group residents by accessible channels and needs, without overlap. Only operational channels appear in the delay table. Count the earliest accessible contact once. Notification and spending approval run in parallel. With regional `response-trigger` authority, **help lead = trigger lead − max(contact delay, approval delay) − delivery delay**. A warning can still arrive without spending authority. A missing collection route or delivery after the deadline spends nothing in this anticipatory programme. Allocate whole grants in declared group order, not by arrival time. A grant delivered by the deadline costs money even if too late for the recipient to act. Carry the unspent balance to the next event.
+
+**Illustrative [riverside district](../missing/adaptation.md).** Reuse 400 ordinary and 80 supported residents, not the fleet. Text reaches 360 and 60 respectively after 10 minutes. Visits can reach all after 30. Approval takes 20 minutes, then delivery takes 20 ordinary or 40 supported. Required action time is 60 or 120 minutes respectively. Prioritise supported residents, then ordinary, with text recipients first within each group. Each grant costs 10 units. These invented delays and thresholds are not emergency guidance.
+
+| Forecast choice and coverage | Trigger lead | Reached | Paid | Timely | Unmet if flood occurs |
+|---|---:|---:|---:|---:|---:|
+| 40% threshold, text only | 210 min | 420 | 420 | 420 | 60 |
+| 40%, text and visits | 210 min | 480 | 480 | 480 | 0 |
+| 80%, text and visits | 120 min | 480 | 480 | 400 | 80 |
+| 40%, no spending authority | 210 min | 480 | 0 | 0 | 480 |
+
+Waiting for 80% leaves supported residents 60 minutes after text or 50 after a visit, below the 120 needed. The payment count hides the gap. These are **not** safe arrivals. A2 must account separately for actual readiness, mobilisation, transport and shelter. Do not subtract the same delay twice.
+
+**Two events, one 6,000-unit envelope.** First the forecast falls from 40% to 10% and no flood occurs. Then it rises from 40% to 80% and flooding occurs. With both channels, the 40% policy spends 4,800 on the false alarm and leaves only 120 grants for the flood. Assume each reached resident loses two wage units to a precautionary closure: 960 on the false alarm alone, separate from public spending. The 80% policy avoids that closure and funds 480 grants on the flood, 400 timely. Early action helps more people in the single flood but fewer in this sequence. This is a stress test, not an optimal threshold, a forecast calibration study or a model of trust.
+
+### 4D.9b · Accessible evacuation and temporary shelter
+
+[A2](../missing/adaptation-services.md#a2--accessible-evacuation-and-temporary-shelter) adds `evacuation-drill`, `evacuation-evidence`, `shelter-fit`, `reception-site` and `arrival-audit` under `earth.` and 20 relationships. At this checkpoint the catalogue had 525 definitions, 1,048 provenance citations and 677 relationships touching 435 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_evacuation.py -v` for the [acceptance tests](test_evacuation.py). All numbers are invented scenarios, not emergency guidance.
+
+**One corridor, one reception site.** [Evacuation](evacuation.py) shares `accessible-fleet` with [T6](../missing/everyday-access.md#t6--accessible-rural-and-demand-responsive-services). Supply one roster with distinct trained drivers and vehicle IDs. `ordinary_duty` removes vehicles retained for regular work for the entire window. The [visit audit](access.py) takes scheduled legs, not vehicle IDs: callers must build those schedules from the retained roster, not run both models against the whole fleet. Use one call for groups sharing this corridor and shelter. No automatic cross-scenario reservations.
+
+**[Worked flood](../missing/adaptation.md).** Of 480 residents, 80 require supported boarding. Limited outreach reaches 360 ordinary and 60 supported residents; the others have no ready time. Here everyone reached is ready at the start. Mobilisation takes 30 minutes. Four 20-place vehicles each have two supported places, or four after adaptation. Every 30-minute cycle includes loading, travel, admission and turnaround. Count only cycles completed by closure. At each departure, board ready supported residents first, then use spare places for ordinary residents. Within each class use input order, not an optimised route.
+
+| Case | Complete cycles | Ordinary admitted | Supported admitted | Still exposed |
+|---|---:|---:|---:|---:|
+| 120 minutes, limited outreach | 3 | 216 | 24 | 240 |
+| 210 minutes, limited outreach | 6 | 360 | 48 | 72 |
+| 210 minutes, full outreach | 6 | 400 | 48 | 32 |
+| 210 minutes, adapted fleet only | 6 | 360 | 60 | 60 |
+| 210 minutes, both improvements | 6 | 400 | 80 | 0 |
+| Both, road closes 30 minutes earlier | 5 | 320 | 80 | 80 |
+
+**Where are the limits?** With both improvements, retaining one vehicle for ordinary duties leaves 360 admissions, including 72 supported. If every supported resident instead needs an extra carer from outside the 480, each pair must fit in the same vehicle and occupy two shelter places. All four vehicles then admit 400 residents plus 80 carers. Equipment clearance is already deducted from stated seating. Count each resident once; remaining exposure is not a fatality estimate.
+
+**Reception is a stock, not a per-trip allowance.** Pre-confirm places before dispatch. Use the minimum of physical, staffed, water, sanitation and power capacities, each expressed in people for the same stay, net of existing commitments. Accessible places with care and medicines are a subset. With 50 such places, 30 supported residents remain exposed even with 30 ordinary vacancies. The model assumes successful admission on every completed reserved trip. Road networks, changing site conditions, days displaced, reunification and voluntary return are not simulated.
+
+**Delay from A1.** In a separate test, use a 210-minute trigger, text for all, a 20-minute approval and delivery delays of 20 and 40 minutes. Everyone needs a grant but no further preparation. Readiness is elapsed time `trigger_lead_min − help_lead_min`, not time remaining. Neither group can board at minute 30. Both can board at minute 60, leaving five loads: 480 timely grants but only 400 resident arrivals. For partial disbursement split groups by actual readiness; do not assign a paid recipient’s time to the whole group.
+
+### 4D.9c · Heat-health services and worker protection
+
+[A3](../missing/adaptation-services.md#a3--heat-health-services-and-worker-protection) adds `heat-survey`, `heat-evidence`, `shift-plan`, `paid-recovery` and `heat-audit` under `earth.` and 22 relationships. At this checkpoint the catalogue had 530 definitions, 1,053 provenance citations and 699 relationships touching 443 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_heat.py -v` for the [tests](test_heat.py). [Heat scenarios](heat.py) use invented inputs, not clinical limits, employment guidance or predictions of illness or mortality.
+
+**One worker, four rostered hours.** Compare the same worker across six hours at 15 wage units/hour. Local assessments flag only the final two hours for work and none for rest. Supply work and recovery flags separately, accounting for humidity, exertion and actual rest conditions outside this fixture. Off-duty hours are outside the workplace account. Lost wages refer to unpaid rostered rest, not off-duty time.
+
+| Schedule | Hours worked | Flagged work hours | Recovery pay | Earnings | Lost wages |
+|---|---:|---:|---:|---:|---:|
+| Work last four hours | 4 | 2 | 0 | 60 | 0 |
+| Work first four hours | 4 | 0 | 0 | 60 | 0 |
+| Work two, rest last two unpaid | 2 | 0 | 0 | 30 | 30 |
+| Work two, rest last two paid | 2 | 0 | 30 | 60 | 0 |
+
+The paid case requires `heat-protection` and assumes payment in full. Compensation replaces income, not completed work. If the recovery space also overheats, both rest hours remain exposed. If the entire day is flagged, an earlier shift still leaves four flagged work hours. Do not infer a universal safe hour or labour productivity from this comparison.
+
+**Evening refuge, 18:00–22:00.** The [trip audit](access.py) can optionally reserve places at one shared event alongside both legs. The whole party, including carers, must fit the minimum staffed capacity over the visit. A rejected party takes neither seats nor places. Use distinct residents in request order; count carers in capacity, but only named residents in exposure totals. Anyone not reached, without a viable trip or unable to book the entire window stays home. Home exposure and care interruptions are explicit hourly inputs. No partial visits, trip exposure or mid-visit relocations are simulated.
+
+The [room calculation](cooling.py) uses an isolated test zone starting at 26 °C, thermal mass 1 kWh/K, 2 kW internal gains, COP 2, 6 kW thermal output and an illustrative 29 °C limit. Cooling allocations of 1, 0, 0 and 3 kWh give hourly closing temperatures **26, 28, 30, 26 °C**. Compare one resident needing a powered aid:
+
+| Case | Flagged hours | Interrupted care hours |
+|---|---:|---:|
+| No viable return journey; remains home | 4 | 2 |
+| Admitted, two-hour cooling outage, aid backed up | 1 | 0 |
+| Admitted, continuous cooling, aid offline for two hours | 0 | 2 |
+
+These are end-of-hour checks, not continuous exposure measurements. `care_power` states whether all required aids can function; callers must allocate their power separately from cooling. The room load is supplied, not recomputed from attendance. Neither air quality nor smoke protection follows from a temperature result. See the [guided exercise](../SCENARIOS.md#evening-refuge-what-did-the-backup-protect).
+
+### 4D.9d · Wildfire and smoke protection
+
+[A4–A5](../missing/adaptation-services.md#a4--wildfire-landscape-and-settlement-resilience) add `fire-evidence`, `fire-ready`, `fire-audit`, `filter-fit`, `particle-cleaner` and `smoke-monitor` under `earth.` and 23 relationships. At this checkpoint the catalogue had 536 definitions, 1,059 provenance citations and 722 relationships touching 453 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_fire.py -v` for the [tests](test_fire.py). All values are invented scenario inputs, not fire forecasts, health thresholds or filter specifications. [ETS #102 and #115](../missing/ets-adaptation.md) motivate testing local differences, not transferring performance estimates between regions.
+
+**Fire season.** [The fixture](fire.py) uses two supplied event footprints for one maintenance unit. Four overdue crew-days plus six newly due require ten days. Six delivered leave four outstanding; ten clear the backlog. Carry outstanding work, recovering area and closing carbon pools forward. The all-or-nothing maintenance threshold is a scenario assumption, not a universal effect on fire behaviour.
+
+| Conditions with two retrofits among six homes | Exposed | Still vulnerable | Vegetation killed, t C | Burned, t C |
+|---|---:|---:|---:|---:|
+| Overdue | 5 | 5 | 24 | 15 |
+| Maintained | 3 | 2 | 12 | 6 |
+| Maintained, extreme event | 6 | 6 | 40 | 25 |
+
+A retrofit changes vulnerability only within its design bounds. It does not move the house or change vegetation losses. No damage or deaths are inferred. On 50 ha, 15 recovering minus 5 recovered plus 8 disturbed minus 3 disturbed again leaves **15 ha** recovering. Area alone does not establish ecological quality. The maintained fire passes 12 t C mortality, including 6 t C combustion, to [C10](land.py) once. That posts 22 t CO₂ now; 6 t C enter dead wood. Decay of 3 t C later emits 11 t CO₂. Do not post fire losses again. Downwind particles are a separate input, not a conversion from local carbon losses.
+
+**Shared hall.** Reuse [A3 booking and cooling](heat.py) once. The two places accommodate two people, including any carers, not two cooling users plus two smoke users. Refuge bookings take priority; count only regular activity that no longer fits as displaced person-hours. Residents without a viable return trip do not receive refuge hours. The A3 heat and care accounts still count named residents, not accompanying carers.
+
+The test room holds 360 m³ with 25 L/s of supplied outdoor air (90 m³/h), no leakage and no optional window purge. For a well-mixed room with outdoor exchange Q, recirculating particle clean-air delivery D and volume V, the concentration approaches `outside × Q / (Q + D)` with the remaining difference multiplied each hour by `exp(−(Q + D) / V)`. With both flows zero the concentration persists. Outdoor air is assumed maintained separately; no indoor sources, deposition, smoke gases or humidity model. Filter loading uses full operating hours, not a prediction of media life. Carry remaining hours and replacements into the next window.
+
+At outdoor PM 80 µg/m³, initial indoor 20 and D = 270 m³/h, continuous operation holds 20. The illustrative comparison limit is 25. The cleaner takes 0.5 kWh per running hour before cooling and adds its heat indoors. Unpowered hours do not consume filters. One remaining hour and one three-hour spare cover four hours. With 1.5 kWh available each hour, all eight occupant-hours meet both limits; without the spare only two do.
+
+**Staggered failures.** Start at 26 °C indoors and outdoors, with 1.5 kW other gains, 1 kWh/K thermal mass, COP 2 and a 27 °C comparison limit. Request filtration only from hour two. These are end-of-hour checks, not continuous safety guarantees.
+
+| Hour | Shared electricity offer, kWh | PM within limit | Temperature within limit | Joint occupant-hours |
+|---|---:|---|---|---:|
+| 1 | 1.5 | No | Yes | 0 |
+| 2 | 0.5 | Yes | No | 0 |
+| 3 | 2.5 | Yes | Yes | 2 |
+| 4 | 1.5 | Yes | Yes | 2 |
+
+Both services pass three checks, but only **four of eight occupant-hours** meet both limits. See the [guided exercise](../SCENARIOS.md#smoke-and-heat-when-did-both-services-work).
+
+### 4D.9e · Urban drainage and river flooding
+
+[A6–A7](../missing/adaptation-services.md#a6--urban-drainage-and-floodable-public-space) add six definitions (`storm-outlet`, `storm-drainage`, `river-defence-line`, `defence-service`, `connected-plain`, `floodplain-storage` under `earth.`) and 26 relationships. At this checkpoint the catalogue had 542 definitions, 1,065 provenance citations and 748 relationships touching 465 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_flood.py -v` for the [tests](test_flood.py). The [hourly model](flood.py) uses invented volumes, not hydraulic design data.
+
+**Two towns, one bridge.** In hour one the upper district receives 120 m³ of runoff and the lower tributary adds 40 m³. No further rain falls for two hours. With no infiltration, both towns must account for all 160 m³. The lower channel normally conveys 100 m³ per hour. Compare hourly bridge volumes, water ponded in each town at the end of hour one, and the flows passed on beyond the lower town. All table volumes are m³.
+
+| Plan | Bridge, hours 1–3 | Upper streets | Lower town | Onward, hours 1–3 |
+|---|---|---:|---:|---|
+| Existing drain, 60 m³/h | 60, 60, 0 | 60 | 0 | 100, 60, 0 |
+| Faster drain, 120 m³/h | 120, 0, 0 | 0 | 60 | 100, 60, 0 |
+| Faster drain + upstream detention | 60, 30, 30 | 0 | 0 | 100, 30, 30 |
+| Faster drain + connected lower floodplain | 120, 0, 0 | 0 | 0 | 100, 30, 30 |
+| Faster drain + 40 m³/h defended margin | 120, 0, 0 | 0 | 20 | 140, 20, 0 |
+
+The two storage plans each intentionally hold 60 m³ in hour one, in different places. Equal onward flows do not imply equal land costs. The defence reduces local overtopping by passing a higher peak onward. Move the tributary pulse to hour two and the unprotected fast-drain case overtops by 20 instead of 60 m³ despite identical totals.
+
+**Upper town.** Infiltration is limited by hourly intake and remaining soil space. No soil recovery or aquifer credit is assumed during the storm. [W7 catchment storage](water_services.py) captures from the remainder; route bypass and spill once. Retain street water between hours. Street drainage takes priority over detention releases through the same partly obstructed outlet. Only opening storage can be released, after capture. With 60 m³ storage, 60 m³/h intake and 30 m³/h release, two consecutive 120 m³ pulses discharge 60, 120, 30 m³ in three hours and leave 30 m³ stored. A tank already full before the first storm captures nothing then.
+
+**Lower town.** A land reservation gates the reconnection project but does not supply its commissioned capability. Water above conveyance first enters a connected floodplain up to both inlet and free-volume limits. Remaining excess ponds in town. Town water drains before floodplain return through spare channel capacity. Carry both stocks into the next interval. No automatic [E5 habitat recovery](../missing/ecosystems.md#e5--river-reconnection-and-wetland-recovery) follows. A uniform 200 m² ponding area holding 80, 40, 0 m³ gives 0.4, 0.2, 0 m closing depths: two hours strictly above a 0.1 m floor and one above 0.2 m. These are exposure indicators, not damage estimates.
+
+**Composition check.** `river` takes one upstream `Hydrograph`, supplied or returned by `drainage`, plus a distinct local contribution. Match gauge, starting hour and hourly bins. Stable catchment IDs prevent counting the same source twice even after copying. Identical fixed and linked bridge records give identical downstream results. This adjacent-reach example has no travel lag, backwater, water-quality calculation or breach model. The caller must supply non-overlapping catchments and consistent time references. See [Two towns, one river](../SCENARIOS.md#two-towns-one-river).
+
+### 4D.9f · Coastal protection and adaptive pathways
+
+[A8](../missing/adaptation-services.md#a8--coastal-protection-and-adaptive-pathways) adds `alignment-study`, `alignment-evidence`, `coastal-barrier`, `barrier-service` and `pathway-test` under `earth.` and 21 relationships. At this checkpoint the catalogue had 547 definitions, 1,070 provenance citations and 769 relationships touching 474 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_coast.py -v` for the [tests](test_coast.py). [The Estuary](coast.py) is an illustrative stress test. The [Thames planning example](../missing/adaptation.md) motivates working backwards from a service need, not the numbers below.
+
+**One datum, one inlet.** Use either measured local relative change or sea-surface change minus upward land motion over the same interval. For example, 4 cm sea rise and 6 cm subsidence give 10 cm relative rise; do not add subsidence to the gauge result. The coast accepts one [A7 hydrograph](flood.py) at the expected gauge and start hour, aligned to the tide series. The test routes the two towns’ outflow of 100, 60, 0 m³ into the mouth with no lag; an identical fixed record produces identical results. Never add the original tributary again.
+
+**Two ways to miss the service target.** Hourly demand is storm tide (tide plus surge) above the original mean, plus relative change and a supplied wave allowance. Above 180 cm the operable gate closes, raising the protection limit to 220 cm. During maintenance only the passive limit remains. At relative rise 30 cm, a 180 cm storm tide and 10 cm wave allowance exactly meet the closed limit. Another centimetre exceeds it. A negative margin flags a marine failure, not a predicted breach or seawater volume.
+
+High water blocks gravity drainage even if the gate cannot operate. Otherwise the outlet passes up to 120 m³/h. Pump only the remaining river water, using delivered capacity. Carry undrained volume forward; more than 100 m³ exceeds the inland buffer. In a two-hour high tide followed by a low hour, compare the same mouth flows and an upgraded 280 cm crest:
+
+| Pump service | Stored after hour 1 | Hour 2 | Hour 3 | Peak above buffer |
+|---|---:|---:|---:|---:|
+| Unavailable | 100 | 160 | 40 | 60 m³ |
+| 30 m³/h | 70 | 100 | 0 | 0 m³ |
+
+A taller barrier alone does not resolve this inland failure. The water balance covers only river inflow. The level comparison is a screening rule, not a simulation of tides, wave dynamics, sediment, breach flows or backwater upstream. Habitat migration and relocation outcomes require separate evidence.
+
+**Decision calendar.** Replay the same three-hour design event (storm tides 180, 130, 90 cm with 10 cm wave allowance in hour one) independently at each annual check from 2030 to 2100. The test constructs three illustrative linear relative-rise paths crossing the old crest between annual checks. A shortfall means at least one hour outside either limit, not a predicted disaster. The first failing check for existing works sets the delivery target. No observed crossing within the supplied years means no deadline identified, not perpetual protection.
+
+| Path | First shortfall | Latest decision with 5 years of studies + 20 years delivery | Last review if held every decade from 2030 |
+|---|---:|---:|---:|
+| Lower | 2095 | 2070 | 2070 |
+| Central | 2075 | 2050 | 2050 |
+| Higher | 2060 | 2035 | 2030 |
+
+All dates are start-of-year. A decision commits an available alignment. If incompatible development takes it in 2040, reserve it **before** 2040 or commit earlier. Reservation alone changes no water level. An already completed survey removes only the five study years. Under the higher path, deciding in 2040 without prior study commissions in 2065, missing the 2060–64 checks. With a completed study and available land, the same decision commissions in 2060. The last timely review concerns delivery only: retest the replacement against later events. See [the council exercise](../SCENARIOS.md#the-estuary-when-is-waiting-too-late).
+
+### 4D.9g · Managed relocation and receiving communities
+
+[A9](../missing/adaptation-services.md#a9--planned-relocation-and-receiving-communities) adds `move-offer`, `serviced-homes`, `receiving-services`, `voluntary-move` and `relocation-evidence` under `earth.` and 24 relationships. At this checkpoint the catalogue had 552 definitions, 1,075 provenance citations and 793 relationships touching 486 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_relocation.py -v` for the [tests](test_relocation.py). The [phase and follow-up](relocation.py) are illustrative, not a property valuation, entitlement policy or prediction of behaviour.
+
+**One voluntary phase.** A regional move agreement and appeal rights cannot replace household acceptance. An accepted offer also needs a ready move team and household, one vacant permanent serviced home with secure tenure, appropriate accessibility and room for the whole household, plus funded support and sufficient staffed services. Emergency shelter does not qualify. Original tenure is reported, not an eligibility gate. Neither a pending appeal nor a refusal transfers anyone. In this snapshot only completed moves consume resources; later phases must carry forward occupancy, funds, enrolments and outstanding cases.
+
+**[One school place short](../SCENARIOS.md#one-school-place-short).** Start with three vacant homes, 60 one-time support units, ten clinic enrolments and three school places. Existing hosts use four clinic and two school places first. Each resident needs one clinic enrolment. Consider offers in the stated order; this is a transparent allocation example, not an optimal or prescribed priority rule.
+
+| Household | People | Pupils | Decision | Outcome with three school places |
+|---|---:|---:|---|---|
+| Renter needing step-free access | 3 | 1 | Accept | Moves; 20 units spent |
+| Owner | 2 | 1 | Accept | Waits for a school place |
+| Informal resident | 1 | 0 | Accept | Moves; 15 units spent |
+| Owner | 2 | 1 | Decline | Remains at origin |
+| Renter | 1 | 0 | Appeal | Remains pending resolution |
+| Host household | 4 | 2 | Already resident | Existing service demand retained |
+
+Four people move, five remain and four are hosts. One home, 25 support units and two clinic enrolments remain available. A fourth school place lets the waiting household move and uses the remaining resources. A failed offer never consumes half a household’s capacity. Report any pre-existing host shortages separately.
+
+**Matched follow-up for the three-place case.** Supply observations under the same household IDs before and after. Of four movers, three leave assessed exposure. The fourth remains exposed and reports lost work and community ties. The renter household’s recurring housing cost rises 100 units, with unchanged income and 20 minutes more clinic travel. The host household reports a 50-unit cost increase. The household declining the offer loses its clinic journey and reports one pupil without school access. These are separate observations, not causal estimates. One-time support is not income. Leaving assessed exposure is not a composite wellbeing or durable success score.
+
+**Composition check.** Supply clinic minutes directly or use `clinic_trips` with the [trip audit](access.py) to assess one representative visit per household. Both legs, fares, accessibility and shared seats matter. The result includes waiting but excludes the appointment. A missing return is `None`, never zero travel time. Identical direct and scheduled results give identical reviews. Enrolment capacity alone does not guarantee a journey. The fixture checks one phase and one follow-up, not housing markets, legal adjudication or long-term service operation.
+
+### 4D.9h · Essential-service continuity and recovery logistics
+
+[A10](../missing/adaptation-services.md#a10--essential-service-continuity-and-recovery-logistics) completes human adaptation. Five definitions (`continuity-drill`, `repair-roster`, `restoration-crew`, `fallback-service`, `recovery-evidence` under `earth.`) and 24 relationships bring the catalogue to 557 definitions, 1,080 provenance citations and 817 relationships touching 495 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_recovery.py -v` for the [tests](test_recovery.py). [ETS #150](../missing/ets-adaptation.md) motivates distinguishing routine reliability from disaster recovery. All repair times, tolerances and loads below are invented, not operating or clinical guidance.
+
+**[Two repair plans](../missing/adaptation.md).** One crew can repair separate branches in sequence (2 hours east, then 22 west) or restore a shared junction in 5 hours in an alternative plan. The repair recipes are scenario inputs, not a claim about equivalent field work. A clinic in the west has four hours of independent power, with a one-hour maximum interruption for this exercise.
+
+| Plan | East: 900 households | West: 100 households | Household-hours lost | Last restoration | Clinic interruption |
+|---|---:|---:|---:|---:|---:|
+| East | 2 h | 24 h | 4,200 | 24 h | 20 h |
+| Both | 5 h | 5 h | 5,000 | 5 h | 1 h |
+
+East saves 800 household-hours but misses the clinic target. Both meets the target exactly; it does not provide uninterrupted care. At hour 12 under East, the observed loss is 900 × 2 + 100 × 12 = 3,000 household-hours. Report 100 households still waiting and no final restoration time yet. Do not count the reporting cutoff as the repair time.
+
+**Dispatch.** [The recovery fixture](recovery.py) takes named crews and jobs. Pick the earliest feasible start, breaking ties in input order. A qualified crew stays occupied for the entire job and spends one compatible spare at start. Access time includes any alternate route. An unreachable site holds neither resource. A neighbouring crew requires an agreement and a real release time including travel; `None` means unavailable. The fixture schedules a fixed work list with no replenishment, preemption or repeat failures. It is not an optimiser.
+
+**Service routes.** Each route needs every named component; any complete route suffices. Two feeders repaired at hours 2 and 3 still wait until hour 12 if both require the same failed substation. A genuinely independent path ready at hour 4 changes that result. Household groups are disjoint and restoration is lasting. For critical services use hourly profiles to represent intermittent delivery. Count total failed hours and longest consecutive gap separately; a gap breaches the illustrative target only if it exceeds the tolerance. Both backup and normal routes can require the same communications or water service.
+
+**Composition check.** A component can have a restoration time or a supplied hourly record, never both. The [electricity model](reliability.py) dispatches once across all competing critical loads. In the six-hour isolation check, a qualified 8 kWh store limited to 2 kW supplies a priority 2 kW clinic for four hours and leaves no simultaneous power for a 1 kW pump. A fixed record yields the same continuity result. Without island qualification the battery supplies neither. Only fully served electrical loads pass. Power is not proof of water delivery, food safety or medical outcomes; supply separate service evidence for those checks. See [the recovery exercise](../SCENARIOS.md#who-gets-the-lights-back-first).
+
 ## Executable boundary
 
 [The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Unsupported start consumption or non-regional reservations are rejected rather than silently ignored. Project `produces` edges must name commissioning, not start. Policies, research outputs and commissioning effects remain descriptive; the pilot does not mutate a region automatically. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.

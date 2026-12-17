@@ -85,12 +85,18 @@ def _barrier(visit, outward, back, legs, free):
     return None
 
 
-def audit_day(catalogue, region, legs, visits):
+def audit_day(catalogue, region, legs, visits, *, shared_places=None):
     """One purpose per resident ID. First feasible option in request order, not an optimiser.
 
     Leg IDs identify scheduled movements, not individual passengers. Regional fleet
-    and path slots are assumed rostered; only seats are allocated here.
+    and path slots are assumed rostered. Optionally reserve staffed places at one
+    shared event together with the outward and return seats.
     """
+    if shared_places is not None:
+        if type(shared_places) is not int or shared_places < 0:
+            raise ValueError('Expected whole nonnegative places')
+        if len({(v.destination, v.start, v.finish) for v in visits.values()}) > 1:
+            raise ValueError('Shared places require one destination and visit window')
     running = {None}
     for op in {leg.operation for leg in legs.values()} - {None}:
         reserved = {edge['target'] for edge in catalogue['relationships']
@@ -106,6 +112,9 @@ def audit_day(catalogue, region, legs, visits):
         if visit.step_free_needed and not visit.entrance_step_free:
             refused[person] = ('entrance',)
             continue
+        if shared_places is not None and visit.party > shared_places:
+            refused[person] = ('staffed places',)
+            continue
         reasons = []
         for outward, back in visit.options:
             if any(i not in legs for i in (*outward, *back)):
@@ -115,6 +124,8 @@ def audit_day(catalogue, region, legs, visits):
                 reasons.append(barrier)
                 continue
             booked[person] = (*outward, *back)
+            if shared_places is not None:
+                shared_places -= visit.party
             for i in booked[person]:
                 free[i] -= visit.party
             break

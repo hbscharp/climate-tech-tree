@@ -1,0 +1,143 @@
+# Earth 2100 · Playing and teaching through scenarios
+
+Design proposal for 4E–5, not an implemented mode or a licensing commitment. A player should be able to spend their entire time with Earth 2100 playing guided scenarios, without starting a campaign. A class should be able to start with a consequential decision, not a tour of the technology catalogue.
+
+## Build your own game
+
+**Start with “What would you like to manage?” rather than a map of everything.** A custom game can be a permanent way to play, not a step towards managing the planet. A player can explore one difficult problem in depth or manage a broad portfolio with extensive delegation. Scope is independent of difficulty.
+
+A **module** offers a set of decisions, such as scheduling buses. A **scenario** combines modules in one place and time with shared resources, events and objectives. A **campaign** links scenarios over time. Playing a heat lesson followed by a transport lesson is not the same as making the last bus determine whether anyone can use the cooling centre tonight.
+
+### A player builds a game
+
+1. **Pick an interest and a place.** Start from a preset or a blank selection. Choose “Keep public buildings usable during a heatwave” in one district. The opening view shows the hall, residents and a timetable, not the full technology graph.
+2. **Add interests in any compatible combination.** Offer “Manage the bus service” and “Manage backup electricity” with a preview of the decisions each adds. The player can choose either, both or neither. Show unavailable combinations with a reason and a suggested fix.
+3. **Choose what counts.** Select a main question, a few indicators and optional constraints, or play without a win condition. For example, maximise occupied hours meeting both air and temperature limits while preserving the last clinic journey. Keep unmet needs visible; removing a service from player control must not remove its users from the denominator.
+4. **Preview and save.** Show what the player controls, what runs automatically, what is fixed and which trade-offs the game cannot represent. Save the selection as a named, shareable preset. A teacher can lock certain assumptions and let students choose the rest.
+
+### One hall, different games
+
+| Player manages | New decision | What stays outside player control |
+|---|---|---|
+| Heat and smoke | Allocate a finite electricity allowance between cooling and filtration | Published bus timetable and hourly power allowance |
+| Also transport | Move the last bus or redirect an accessible vehicle from another duty | Same power allowance |
+| Also electricity instead of transport | Schedule battery use against an outage and other critical loads | Same bus timetable |
+| All three | Coordinate the return journey, cooling and filtration with other district services | Supplied weather and smoke sequence; no need to simulate global climate |
+
+The two middle rows are alternatives, not difficulty levels. A player interested in electricity and public transport alone could instead start at a bus depot and manage charging against scheduled departures. The hall need not exist in that game.
+
+### How modules fit together
+
+For each required input, choose **one source**: a player-managed module, a delegated module following a visible policy, or a supplied condition such as a timetable, price or power limit. Delegation responds to events. A supplied condition need not run a hidden simulation, but must state what it cannot respond to. If a power allowance is fixed, installing a battery elsewhere cannot silently increase it. An unrelated system with no required exchange can be omitted entirely.
+
+- **Replace, never add.** Selecting electricity replaces the supplied power allowance with actual allocations. Selecting transport replaces the timetable provider. Do not award a second supply, fleet or budget. Use one owner for each changing stock and one identity for each shared asset, place and population.
+- **Connect decisions, not whole catalogues.** Declare inputs and outputs with units, location, interval and timing. A daily energy total cannot stand in for hourly power availability. Offer an explicit conversion rule where justified or reject the combination. Catalogue prerequisites are not instructions to turn on every related management screen.
+- **Resolve competition before play.** If several modules need the same resource, name the allocation policy or give the decision to the player. If two scenarios prescribe different initial states for the same asset, ask which to keep. Never let module loading order decide.
+- **Keep one clock and one outcome record.** Align event times, settle shared allocations once and derive each report from the same results. Preserve module versions, supplied conditions, delegation rules and objective choices with the replay. Do not combine incompatible victory rules by default.
+
+**First composition test:** reproduce the evening refuge with a fixed timetable. Replace it with a transport module issuing the identical trips; admissions must be unchanged. Move the last accessible return from 21:59 to 22:00; the four-hour visit should become feasible if seats and staffing permit. Repeat with delegated transport issuing those same trips. Then replace the power allowance with an identical dispatch and check that no extra energy appears. Reject a second provider for the same supply. These are proposed acceptance tests, not an implemented scenario builder.
+
+## First paper prototype: Six trips before the river rises
+
+**Brief for players · 15–20 minutes · no prior lessons.** You are the district planning team before flood season. Your budget buys one improvement. A drill identified 400 residents who can use ordinary places and 80 who need supported boarding. A warning gives 210 minutes. Mobilisation takes 30; every complete fleet trip takes another 30. The shelter can receive everyone. The warning reaches 360 ordinary and 60 supported travellers. Each trip has 80 places, including eight supported places. Supported passengers board first. Others can use spare supported places, not vice versa.
+
+- **Fund neighbourhood visits.** Reach all 480 people. Keep the same vehicles.
+- **Adapt the fleet.** Double supported places to 16 per trip within the same 80. Keep the same outreach.
+
+Before seeing the result, name a priority, choose an investment and predict **who will still be waiting**. Make one decision as a team. No countdown clock is needed.
+
+**Facilitator reveal · keep separate in the player view.** These invented outcomes come from the [flood tests](earth/test_evacuation.py). Equal upgrade cost is a lesson assumption, not a cost estimate. Reached residents are ready at the start; this is not the delayed-grant variant.
+
+| Plan | Ordinary admitted / 400 | Supported admitted / 80 | Total admitted | Lower of the two admission rates |
+|---|---:|---:|---:|---:|
+| Current service | 360 | 48 | 408 | 60% |
+| Visits only | 400 | 48 | 448 | 60% |
+| Adaptation only | 360 | 60 | 420 | 75% |
+| Both, for comparison only | 400 | 80 | 480 | 100% |
+
+**Debrief.** Visits admit 28 more residents overall than adaptation. Adaptation admits 12 more supported residents than visits. Which result would you defend at a public meeting? What evidence could change your recommendation? Show the two groups side by side before discussing any aggregate. Neither policy is the answer key. A learner can complete the lesson with either choice by identifying the constraint, quantifying the trade-off and defending or revising the decision.
+
+**Replay.** Rewind to the same decision with the same weather and switch investments. Then fund both and move road closure 30 minutes earlier. Only five trips finish: 320 ordinary and 80 supported residents arrive. Where did the new limit appear? Count people still exposed, not predicted deaths.
+
+## Evening refuge: what did the backup protect?
+
+**Guided comparison · 10 minutes.** A resident needs a powered aid and a cool place from 18:00 to 22:00. The hall has a trained team and space. The last accessible bus leaves at 21:59. Will buying more cooling equipment help this resident tonight? Ask the learner to identify the first barrier and name one change that removes it.
+
+**Reveal after the decision.** The resident cannot book the full visit. Move the return to 22:00 and compare two service records: one shows an hour above the room limit but continuous aid power; the other shows a cool room but two hours without the aid. Ask which facts the statement “the refuge stayed open” omits. The records are illustrative, not equivalent-cost alternatives or medical advice. Use the [heat example](earth/README.md#4d9c--heat-health-services-and-worker-protection) for the figures. In independent play, hide the prompts, not the timetable or the two service indicators.
+
+## Smoke and heat: when did both services work?
+
+**Guided comparison · 10 minutes.** Two people spend four hours in a refuge. The operator says that cooling met its target for three hours and indoor particles met their target for three hours. Can the class tell how long both targets were met? Ask for the best and worst possible overlap before showing the hourly records.
+
+**Facilitator reveal.** If both failures coincide, the overlap is three hours. If they occur in different hours, it is two. The [worked hall](earth/README.md#4d9d--wildfire-and-smoke-protection) misses the particle target first and the temperature target second. Only four of eight occupant-hours meet both targets. Replay with continuous filtration and an exhausted spare supply. Ask what failed this time: electricity, supplies, or access? Keep the hourly evidence available even when hints are disabled.
+
+## Two towns, one river
+
+**Composable exercise · 15–25 minutes.** Two councils share a bridge gauge. The lower channel carries 100 m³ each hour. The upper town receives 120 m³ of runoff in the first hour, and a separate lower tributary contributes 40 m³ in that hour. Both then run dry. The upper council wants to double drainage from 60 to 120 m³ per hour. Ask each team to draw three hourly bars before deciding whether to support the upgrade.
+
+- **Lower town only:** supply bridge volumes of 120, 0, 0 m³. Compare a defence carrying an extra 40 m³/h with a connected floodplain holding 60 m³ and returning up to 30 m³/h. Where does any excess go?
+- **Upper town only:** manage the drains and a 60 m³ detention park. The downstream response stays automatic. Can the council keep its streets dry without increasing the peak at the bridge?
+- **Both towns:** replace the supplied bridge record with the upper town’s actual discharge. Split responsibility between teams or let one player coordinate. Do not add the record and the simulated discharge. Give each team the same timeline and a report for both towns.
+
+**Facilitator reveal.** Faster drains alone shift 60 m³ of ponding from the upper streets to the lower town. The defence sends a higher peak onwards. The park and floodplain can give the same final discharge sequence, but different communities give up land. Who should pay? Replay with a second storm before the park empties. The [worked comparison](earth/README.md#4d9e--urban-drainage-and-river-flooding) and [tests](earth/test_flood.py) exercise the fixed-versus-linked input; the team interface is a proposal.
+
+## The Estuary: when is waiting too late?
+
+**Council exercise · 20 minutes.** It is 2030. The council meets every ten years. Under three conditional futures the existing barrier first misses its service target in 2095, 2075 or 2060. A replacement takes five years of investigation and twenty more years to deliver. Housing development will occupy the proposed alignment at the start of 2040 unless the council reserves it or commits to the project earlier. No probabilities are assigned.
+
+1. Choose whether to commit now, reserve land, commission a survey, combine the preparatory actions or wait. Name the trade-off, including the opportunity cost of tying up land. Which paths can your decision still accommodate at the 2040 review?
+2. At that review, test the higher-rise path. Does the alignment remain available? Can the project still be delivered on time? Distinguish the engineering deadline from the last meeting at which the council can act.
+3. Replay a two-hour high tide with a working barrier but unavailable pumps. The river adds 100 and 60 m³; the inland buffer holds 100 m³. Does a taller crest solve the problem?
+
+**Facilitator reveal.** The higher path requires a decision by 2035 without prior studies. The last regular meeting is therefore 2030. Reserving the land and finishing studies before the next review allows a 2040 decision and 2060 commissioning. Either preparatory measure alone falls short in this particular case. Under the pump outage, 60 m³ exceeds the buffer even without overtopping. Discuss which risks justify early commitment rather than grading players on whether they guessed a future correctly.
+
+**Composable variant.** Use a supplied river sequence or link the [two towns](#two-towns-one-river). Compare the same mouth flows first, then change the upstream plan. The [worked calculations](earth/README.md#4d9f--coastal-protection-and-adaptive-pathways) use invented inputs. Land prices, habitat outcomes and population relocation are not calculated here.
+
+## One school place short
+
+**Council exercise · 15 minutes.** The estuary council has three suitable vacant homes and 60 units for moving support. Three households accept: three renters with one pupil need 20 units; two owners with one pupil need 25; one resident without formal title needs 15. Consider them in that order. The receiving district has ten clinic enrolments and three school places, including four clinic and two school places already used by local residents. Another household declines and one appeals. Neither decision may be overridden.
+
+1. Which consenting households can move together this phase? Would another home, more moving funds or one additional school place change the result? Try reversing the first two offers. Who waits now?
+2. Reveal the [matched follow-up](earth/README.md#4d9g--managed-relocation-and-receiving-communities) for the original order. Compare departures with reduced exposure, remaining income, work, care and community ties. Ask each team to name a problem a report on the old district alone would miss.
+3. Give one team responsibility for the receiving district and another for maintaining services at origin. What obligations remain after the last moving grant is spent?
+
+**Facilitator reveal.** Four people move with three school places, six with four. In the first case only three movers leave assessed exposure. The household declining relocation loses its clinic journey; an existing host household faces higher housing costs. Ask for a revised plan, not a maximum departure count. The [tests](earth/test_relocation.py) also allow the same clinic access observations to come from a transport schedule or a supplied record.
+
+## Who gets the lights back first?
+
+**Emergency council · 15 minutes.** East has 900 households and West has 100. One repair team can restore East after two hours and West after 24 hours, or restore both after five hours. Ask the council to choose a plan and justify its measure of success. What would the public report at hour 12 say under each plan?
+
+**Second briefing.** The western clinic has four hours of tested backup. Its illustrative service target allows at most one consecutive hour without power. Revisit the choice. Could the council keep the original plan by arranging another independent supply? How long would it have to last? A neighbouring crew may be requested, but a regional storm might keep it at home.
+
+**Facilitator reveal.** East loses 4,200 household-hours versus 5,000 under Both. Yet its clinic faces 20 hours without power versus one. To meet the target under East with continuous backup from hour zero, the clinic would need 23 hours of coverage, 19 more than it has. Compare a fixed backup profile with the [shared battery calculation](earth/README.md#4d9h--essential-service-continuity-and-recovery-logistics). Ask what happens to the water pump if the clinic takes priority. These are invented service targets, not medical advice.
+
+## Three independent choices
+
+| Setting | Example options | What changes |
+|---|---|---|
+| Guidance | Guided, adviser on request, independent | Prompts, explanations, suggested comparisons and pauses. Never change the outcome of identical actions. |
+| Responsibility | One decision, linked services, whole region | Which decisions the player owns. State what is fixed or delegated, show its costs and allow inspection. |
+| Challenge | Practice, standard, stress test | Declared world assumptions such as budget, staffing, spare capacity or forecast uncertainty. Keep physical rules and accounting unchanged. |
+
+For the flood, practice can fund both improvements; standard funds one; a stress test can narrow the safe window. Publish the changed assumptions before play, not the future event realisation. A guided stress test and an independent practice run are both valid. Offer named presets rather than requiring setup. Accessibility, readable units, pause and screen-reader alternatives belong to every preset. A lesson's value judgement or assessment rubric is separate from difficulty.
+
+## What a scenario pack needs
+
+1. **Identity and prerequisites:** stable ID, version, compatible model version, language, estimated time, learning question and optional prior lessons. Permit direct entry and a self-contained starting state.
+2. **World:** reference [catalogue IDs](earth/catalogue.json), supply local assets, obligations, constraints and data sources. Distinguish hypothetical values from observed evidence. Avoid copying simulation logic into lesson content.
+3. **Decisions:** specify what is visible at each point, allowed actions, costs, delegated policies and the next decision trigger. Branch on measured outcomes, not a prescribed sequence of clicks. Include a route forward after a poor result.
+4. **Events and replay:** keep future events separate from the player's forecast. Record scenario and rules versions, starting state, selected settings, decisions and event sequence. Replay the same external conditions to compare policies; label a changed-weather run separately.
+5. **Evidence and completion:** define the metrics, population denominators, outcome breakdowns, reflection prompts and a stopping point. Separate finishing a lesson, meeting a service target and demonstrating understanding. Do not grant a campaign victory for passing a lesson.
+6. **Teaching materials:** separate student briefing, optional hints, facilitator notes, alternative defensible answers and worked arithmetic. Validate references, costs, reachable endings and example outcomes before distributing a pack.
+
+## Educational use and licensing
+
+A school could assign a single scenario or a sequence, e.g. [school solar](earth/README.md) → [false alarms and relief funding](earth/test_alerts.py) → the flood → [cement and carbon claims](earth/test_removal.py). Each can stand alone. In a longer class, different teams can represent residents, transport operators and the treasury, then compare decisions under the same conditions.
+
+Prioritise an offline lesson pack, printable briefing, shared-screen facilitation and a local export of decisions, outcome tables and written reasoning. A teacher should be able to change the budget or add a local case without editing Python. Default to no student accounts or telemetry. A roster, LMS integration or institutional reporting would be a separate product and privacy decision, not a simulation requirement.
+
+Keep rights to the engine, scenario text, datasets and third-party illustrations separate. Record attribution and redistribution permissions per pack. Do not ship original game text or private research notes with a classroom edition. Decide institutional terms and pricing separately from gameplay.
+
+## Prototype gate
+
+Before choosing a general scenario format, run the flood on paper with first-time players. Can they make a choice without seeing the graph, explain the difference between reached and admitted, and revise a plan after replay? Then try the school feeder case: if the same briefing, decision, comparison and debrief structure works for both, prototype the smallest shared runner. A later 4G check should confirm that changing guidance alone never changes simulated outcomes.

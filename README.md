@@ -238,6 +238,8 @@ The future dates in these articles are scenario checkpoints, not deployment fore
 
 ## 4. Design the Earth tree
 
+[Build your own game](SCENARIOS.md#build-your-own-game) describes how players could combine interests in one scenario, delegate other services or use fixed starting assumptions. [Playing and teaching through scenarios](SCENARIOS.md) also covers independent guidance and challenge settings and classroom exercises. These are design proposals, not implemented game modes.
+
 ### Stage 4A — technology ontology and design principles
 
 [What belongs in the technology network?](DESIGN.md) distinguishes knowledge, capabilities, projects, institutions and operations. The school solar example tests when ordinary technology is available, where deployment is blocked and why installed capacity does not guarantee a service. The 144 research references are not a target node count.
@@ -320,4 +322,20 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.8f · Climate intervention research and governance](earth/README.md#4d8f--climate-intervention-research-and-governance) complete.** This closes 4D.8 (C1–C18) at 515 definitions and 636 relationships. [Research tests](earth/test_intervention.py) compare regional rainfall and termination risk, require affected-region consent and preserve a path without intervention.
 
-**Next: 4D.9a — warnings and anticipatory assistance.** Start [adaptation and ecosystems](missing/adaptation.md) by tracing forecasts to usable help. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.9a · Warnings and anticipatory assistance](earth/README.md#4d9a--warnings-and-anticipatory-assistance) complete.** This brought the catalogue to 520 definitions and 657 relationships. [Alert tests](earth/test_alerts.py) distinguish warning receipt, grant delivery and time to act, including false alarms under a shared budget.
+
+**[4D.9b · Accessible evacuation and temporary shelter](earth/README.md#4d9b--accessible-evacuation-and-temporary-shelter) complete.** This brought the catalogue to 525 definitions and 677 relationships. [Evacuation tests](earth/test_evacuation.py) reproduce the riverside flood with shared vehicles, supported boarding, closure deadlines and staffed shelter limits.
+
+**[4D.9c · Heat-health services and worker protection](earth/README.md#4d9c--heat-health-services-and-worker-protection) complete.** This brought the catalogue to 530 definitions and 699 relationships. [Heat tests](earth/test_heat.py) compare paid rest, shift timing and evening refuge access while tracking income, heat exposure and powered care separately.
+
+**[4D.9d · Wildfire and smoke protection](earth/README.md#4d9d--wildfire-and-smoke-protection) complete.** This brought the catalogue to 536 definitions and 722 relationships. [Fire tests](earth/test_fire.py) track maintenance, residual vulnerability, habitat and carbon, then test simultaneous filtration and cooling in one shared refuge.
+
+**[4D.9e · Urban drainage and river flooding](earth/README.md#4d9e--urban-drainage-and-river-flooding) complete.** This brought the catalogue to 542 definitions and 748 relationships. [Flood tests](earth/test_flood.py) show how drainage can shift the peak downstream and verify that identical supplied and simulated flows give the same results in [Two towns, one river](SCENARIOS.md#two-towns-one-river).
+
+**[4D.9f · Coastal protection and adaptive pathways](earth/README.md#4d9f--coastal-protection-and-adaptive-pathways) complete.** This brought the catalogue to 547 definitions and 769 relationships. [Estuary tests](earth/test_coast.py) connect tide and river conditions to operating limits, land availability and review dates. Try [the council exercise](SCENARIOS.md#the-estuary-when-is-waiting-too-late).
+
+**[4D.9g · Managed relocation and receiving communities](earth/README.md#4d9g--managed-relocation-and-receiving-communities) complete.** This brought the catalogue to 552 definitions and 793 relationships. [Relocation tests](earth/test_relocation.py) distinguish accepted offers, permanent moves and outcomes for movers, hosts and those staying. Try [One school place short](SCENARIOS.md#one-school-place-short).
+
+**[4D.9h · Essential-service continuity and recovery logistics](earth/README.md#4d9h--essential-service-continuity-and-recovery-logistics) complete.** This closes A1–A10 at 557 definitions and 817 relationships. [Recovery tests](earth/test_recovery.py) compare repair priorities, shared failures, finite backup and unresolved outages. Try [Who gets the lights back first?](SCENARIOS.md#who-gets-the-lights-back-first).
+
+**Next: 4D.9i — habitat protection and stewardship.** Begin [E1–E8](missing/ecosystems.md) by comparing avoided loss, ongoing management and pressure displaced elsewhere. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
