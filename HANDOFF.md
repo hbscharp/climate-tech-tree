@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.9h](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.9i — habitat protection and stewardship.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.9p](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.10 — computing and fundamental science.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 557 definitions, 1,080 provenance links and 817 relationships touching 495 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g and 24 in 4D.9h). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 425 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 588 definitions, 1,111 provenance links and 946 relationships touching 538 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g, 24 in 4D.9h, 19 in 4D.9i, 17 in 4D.9j, 19 in 4D.9k, 16 in 4D.9l, 16 in 4D.9m, 14 in 4D.9n, 12 in 4D.9o and 16 in 4D.9p). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 516 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -68,11 +68,27 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.9h checkpoint:** [essential-service continuity and recovery logistics](earth/README.md#4d9h--essential-service-continuity-and-recovery-logistics) closes A1–A10. `earth/recovery.py` reproduces the [two repair plans](missing/adaptation.md), separates household-hours from critical service gaps and checks mutual aid, spares and shared failures. [Who gets the lights back first?](SCENARIOS.md#who-gets-the-lights-back-first) is the seventh guided exercise. Natural Git checkpoint before ecosystems.
 
-**Suggested 4D.9i:** begin [E1–E8](missing/ecosystems.md) with habitat protection and stewardship. Compare protected remnants with a credible no-action trajectory and a reference condition. Track ongoing staff, rights, pressures displaced elsewhere and residual loss separately from legal designation. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.9i checkpoint:** [E1 habitat protection and stewardship](earth/README.md#4d9i--habitat-protection-and-stewardship) separates designation, annual care and survey evidence in [habitat.py](earth/habitat.py). The eighth exercise, [The last meadow or the larger reserve?](SCENARIOS.md#the-last-meadow-or-the-larger-reserve), tests how missing or adverse neighbouring observations affect a landscape claim.
+
+**4D.9j checkpoint:** [E2 habitat connectivity and climate refuges](earth/README.md#4d9j--habitat-connectivity-and-climate-refuges) in [connectivity.py](earth/connectivity.py) takes E1’s remaining funds and field days or an equivalent allowance. [Valley or ridge?](SCENARIOS.md#valley-or-ridge) is the ninth exercise. Maintain links once, assess each species and climate independently and compare with repeat surveys.
+
+**4D.9k checkpoint:** [E3 native regeneration and active restoration](earth/README.md#4d9k--native-regeneration-and-active-restoration) in [restoration.py](earth/restoration.py) uses the remaining E2 budget or a standalone allowance. [Plant or let it grow?](SCENARIOS.md#plant-or-let-it-grow) is the tenth exercise. Diagnose site constraints before allocating care and nursery stock. Compare marked survivors, natural recruits, native cover and soil function independently of carbon stocks.
+
+**4D.9l–p checkpoint:** E4–E8 complete the [ecosystems series](missing/ecosystems.md). The eight ecosystem batches add 31 definitions, 129 relationships and 91 tests after A10. All E-sourced definitions participate. Fifteen guided paper exercises now exist; the final five are below.
+
+| Batch | Executable boundary | Scenario |
+|---|---|---|
+| [4D.9l · E4](earth/conservation.py) | Viable origins and independent backups; review eligibility is not wild recovery | [Which collection survives?](SCENARIOS.md#which-collection-survives) |
+| [4D.9m · E5](earth/wetlands.py) | Check lost barrier services and compare degraded and intact sites; A7 can supply peak depth | [What does the barrier do?](SCENARIOS.md#what-does-the-barrier-do) |
+| [4D.9n · E6](earth/shoreline.py) | A8 tide, barrier and land motion; confirm habitat before crediting wave attenuation | [Room for the marsh](SCENARIOS.md#room-for-the-marsh) |
+| [4D.9o · E7](earth/fisheries.py) | E6 landing access constrains both grounds; F12 assesses affordable diets | [Where did the boats go?](SCENARIOS.md#where-did-the-boats-go) |
+| [4D.9p · E8](earth/reef.py) | Matched surveys across shared heat events; restored cover need not restore the community | [Has the reef returned?](SCENARIOS.md#has-the-reef-returned) |
+
+**Suggested 4D.10a:** start [computing and fundamental science](earth/README.md#4c6--computing-communications-fundamental-science-and-space) with networked gauges. Compare a fast, correctly referenced reading against manual reporting and a faster unusable reading. Feed the usable warning window to A1–A2; preserve a supplied alternative and avoid counting the same trip twice. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
-**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.9i next.
+**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.10 next.
 
 ## Research workflow
 
@@ -130,8 +146,14 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.9f | Coastal protection and adaptive pathways — complete |
 | 4D.9g | Managed relocation and receiving communities — complete |
 | 4D.9h | Essential-service continuity and recovery logistics — complete |
-| 4D.9i | Habitat protection and stewardship |
-| 4D.9 remainder | Ecosystems and biodiversity |
+| 4D.9i | Habitat protection and stewardship — complete |
+| 4D.9j | Habitat connectivity and climate refuges — complete |
+| 4D.9k | Native regeneration and active restoration — complete |
+| 4D.9l | Conservation collections and species recovery decisions — complete |
+| 4D.9m | River reconnection and wetland recovery — complete |
+| 4D.9n | Living shorelines and coastal migration space — complete |
+| 4D.9o | Fisheries recovery and marine protection — complete |
+| 4D.9p | Reef resilience and marine heat monitoring — complete |
 | 4D.10 | Computing and fundamental science |
 | 4D.11 | Economics and institutions |
 | 4D.12 | Endgame and dependency audit |

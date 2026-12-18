@@ -111,6 +111,76 @@ Before seeing the result, name a priority, choose an investment and predict **wh
 
 **Facilitator reveal.** East loses 4,200 household-hours versus 5,000 under Both. Yet its clinic faces 20 hours without power versus one. To meet the target under East with continuous backup from hour zero, the clinic would need 23 hours of coverage, 19 more than it has. Compare a fixed backup profile with the [shared battery calculation](earth/README.md#4d9h--essential-service-continuity-and-recovery-logistics). Ask what happens to the water pump if the clinic takes priority. These are invented service targets, not medical advice.
 
+## The last meadow or the larger reserve?
+
+**Local stewardship council · 15 minutes.** You have 100 budget units and ten field days. Either agreement needs 60 in compensation, 40 for annual care and ten days each year. Both communities have authorised the proposed access terms. Choose between 100 ha of native meadow and 500 ha of woodland. Write down what you want the agreement to achieve.
+
+**Second briefing.** Without action, the area meeting the meadow condition test is expected to fall from 90 to 50 ha this year. Woodland in good condition would fall from 450 to 440 ha. Would you change your vote? What if seasonal access to the meadow has not been agreed?
+
+**Facilitator reveal.** Show the [follow-up surveys](earth/README.md#4d9i--habitat-protection-and-stewardship). Protecting the meadow leaves 85 ha in good condition. Ask how a loss of five can also mean 35 saved. The neighbouring grassland comes in 15 ha below expectation, leaving +20 across the landscape versus +8 under the woodland plan. Ask what evidence would distinguish displaced grazing from drought.
+
+**Replay.** Withhold the neighbour survey. Which claims can the council still publish? Then reveal 130 ha instead of 155: the landscape difference becomes −5. Finally, offer only 39 units next year. The reserve remains designated, but neither agreement can fund care. All figures are illustrative.
+
+## Valley or ridge?
+
+**Habitat planning board · 15 minutes.** A woodland species can cross up to 100 m of exposed ground between resting places. You have 20 units and four field days for upkeep. Spend it all on a bridge across a 90 m gap to the valley, or split it equally between an 80 m gap to a grove and another 100 m to a cool ridge. Both destinations support breeding today. The grove offers shelter but no breeding sites. Draw the routes and choose one. What would you monitor?
+
+**Second briefing.** Under a warmer climate, the valley no longer supports breeding. The grove might lose its shelter in drought. An unwanted organism on the ridge can cross 120 m at a time and also rests in the grove. Which risks does each plan leave? What changes if only three field days remain?
+
+**Facilitator reveal.** With shelter, the grove makes both the outward journey and unwanted return passage possible. Without shelter, the focal species cannot complete the second leg. Three days cannot cover both links or the bridge. Now show the [repeat surveys](earth/README.md#4d9j--habitat-connectivity-and-climate-refuges): crossings fall from 12 to five while recruitment rises from zero to three. Ask whether fewer crossings prove failure, or whether three recruits prove long-term success.
+
+**Linked play.** Give the board 120 units and 14 days before [core habitat care](earth/habitat.py). Spend 100 and ten there, then use only the balance for links. Compare against the standalone decision. Do not pay again to assess a second species on the same maintained network.
+
+## Plant or let it grow?
+
+**Restoration council · 15 minutes.** You have 60 units and six field days. Spend them helping native woodland regenerate across 60 ha at a forest edge, or planting 600 locally raised plants across 15 ha of a former extraction pit. Both communities agree. The edge has nearby seed trees; the pit has none. Choose a site and name two things you will measure three years later.
+
+**Second briefing.** The pit soil is still compacted. Can the nursery solve that problem? Would you move the stock to a nearby native grassland instead? Replay with the soil repaired by an earlier programme and the same remaining budget. Decide how to fund care next year if it needs ten units and two days.
+
+**Facilitator reveal.** Show the [survey table](earth/README.md#4d9k--native-regeneration-and-active-restoration). Of 600 marked plants, 480 survive the first survey and 300 remain after drought. The pit also has three natural recruits per hectare. Should those recruits count towards survival? Which site is now closer to intact woodland? Ask why that answer alone cannot tell us which treatment would work better on a third site.
+
+**Linked play.** Start with 80 units and ten days. Spend 20 and four on [passage maintenance](earth/connectivity.py) before allocating the balance. If that passage leads to the pit, what evidence would convince you that seeds now reach it? A line on a map is not enough.
+
+## Which collection survives?
+
+**Conservation trustees · 15 minutes.** Your annual allowance is 30 units and three curator days. Each holding needs ten units and one day. The valley centre can maintain material from the north, south and island populations. An upland centre can maintain an independent second copy from the north. Choose three holdings. Now imagine a long outage disables the whole valley centre. Would a second refrigerator in the same building have changed your decision?
+
+**Second briefing.** The island holding is a living collection. What if ordinary seed storage is unsuitable for this species? A proposal to move the species into a cooler catchment has passed independent ecological review, but the recipient community has not agreed. Choose whether to defer or decline. What evidence would you seek before reconsidering?
+
+**Facilitator reveal.** The [two budgets](earth/README.md#4d9l--conservation-collections-and-species-recovery-decisions) trade three represented origins without backup for two with one independently backed up. Neither measures diversity within an origin. A favourable review cannot substitute for consent. Even with clearance, wild surveys show presence, zero observed recruits and then a missed recruitment count. Ask what the trustees can honestly claim.
+
+## What does the barrier do?
+
+**Basin council · 15 minutes.** Spend 80 of 100 units on one priority including monitoring: safeguard an intact upstream wetland, address an identified pollution source or reopen a blocked river connection. The barrier also supplies power and flood protection. Which services and agreements must be checked before work begins?
+
+**Replay.** Upstream pollution is now controlled and replacement services are agreed. Show the [seasonal observations](earth/README.md#4d9m--river-reconnection-and-wetland-recovery) after reconnection. Ask one group to report progress since degradation and another to assess the gap to an intact wetland. Did the river spend too few or too many days on the floodplain? What else would you need to know?
+
+**Facilitator reveal.** Native share rises from 20% to 50%, still 30 percentage points below the intact site. Inundation lasts five days longer than at the reference. Replace the final downstream peak of 0.4 m with a [flood exercise](earth/test_wetlands.py) result of 0.8 m, against 0.6 m initially. The ecological gain remains, but the downstream safety conclusion changes.
+
+## Room for the marsh
+
+**Coastal planning hearing · 15 minutes.** A marsh occupies a 20 m strip rising 1 cm per metre inland. Relative sea level rises 10 cm while sediment adds 4 cm and erosion removes 2 cm. Decide how much land to reserve behind the marsh. The developer offers only three metres. How wide a suitable strip would remain?
+
+**Second briefing.** Two surveys find 12 m then 16 m of restored cover. For this exercise, count only the width confirmed twice. Compare the [hybrid shoreline and barrier](earth/README.md#4d9n--living-shorelines-and-coastal-migration-space) with a bare shoreline under one storm. Invite the neighbouring town and the fishing cooperative to respond.
+
+**Facilitator reveal.** Eight metres of migration space retain the full width; three leave 15 m. The hybrid reduces local crest exceedance from 30 to 3 cm but neighbouring depth rises from 10 to 16 cm. Fishing access falls from 100 to 85 days. Ask who should negotiate the next design. Carry the 85 days into the next exercise instead of adding a second access allowance.
+
+## Where did the boats go?
+
+**Fishery council · 15 minutes.** A household fishes four days in a nursery and six outside it. Patrols cover all four nursery days. Compare moving those four days outside with paying three units per day for four days of alternative work. Recorded catches are 20 and 12 kg respectively. Each kg earns one unit. Four kg are exported in either case. A daily fish and grain basket costs three units. The household has no other cash and the market has ten grain portions.
+
+**Facilitator reveal.** [Both plans](earth/README.md#4d9o--fisheries-recovery-and-marine-protection) record two kg per fishing day. Only the second reduces total fishing effort. Earnings of 20 versus 24 buy six versus eight complete diet days. Increase exports to ten kg in the second plan. Even with extra cash, only two fish portions remain locally. Ask which stock observations would be needed to claim recovery.
+
+**Linked replay, longer season.** One boat needs the same landing for both grounds. Ten nursery days plus 80 outside days fit the original 100-day season. After the [marsh decision](#room-for-the-marsh), only 85 are available. Moving effort alone fails. Can five days of alternative work funded by 15 units make the revised season feasible?
+
+## Has the reef returned?
+
+**Reef board · 15 minutes.** You have 70 units but only three team days. Each option needs all three days: protect a cooler refuge for 30, reduce runoff at the bay for 40, or run a 12 m² restoration trial for 60. Only 10 m² is authorised for trials. Choose a plan and specify how you will judge success after a second marine heatwave.
+
+**Second briefing.** Reveal only the managed bay's coral cover: 60%, 32%, 44%, 20%, 60%. The heatwaves occur at the second and fourth observations. The comparison plot ends at 42%. Write a public statement, then reveal the [full surveys](earth/README.md#4d9p--reef-resilience-and-marine-heat-monitoring).
+
+**Facilitator reveal.** Water is clearer and cover has returned. Massive corals now dominate instead of branching forms. Structural relief falls from 45 to 22 cm, fish richness from 30 to 19 species and fishing income from 1,000 to 760. An independent assessment finds the historic community infeasible over this planning horizon. Revise the statement and choose a defensible objective for the next funding round. What can local action still accomplish under shared warming and acidification?
+
 ## Three independent choices
 
 | Setting | Example options | What changes |

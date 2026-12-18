@@ -338,4 +338,20 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.9h · Essential-service continuity and recovery logistics](earth/README.md#4d9h--essential-service-continuity-and-recovery-logistics) complete.** This closes A1–A10 at 557 definitions and 817 relationships. [Recovery tests](earth/test_recovery.py) compare repair priorities, shared failures, finite backup and unresolved outages. Try [Who gets the lights back first?](SCENARIOS.md#who-gets-the-lights-back-first).
 
-**Next: 4D.9i — habitat protection and stewardship.** Begin [E1–E8](missing/ecosystems.md) by comparing avoided loss, ongoing management and pressure displaced elsewhere. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.9i · Habitat protection and stewardship](earth/README.md#4d9i--habitat-protection-and-stewardship) complete.** E1 brings the catalogue to 562 definitions and 836 relationships. [Habitat tests](earth/test_habitat.py) separate legal designation, funded care and observed condition. Try [The last meadow or the larger reserve?](SCENARIOS.md#the-last-meadow-or-the-larger-reserve).
+
+**[4D.9j · Habitat connectivity and climate refuges](earth/README.md#4d9j--habitat-connectivity-and-climate-refuges) complete.** E2 brings the catalogue to 566 definitions and 853 relationships. [Connectivity tests](earth/test_connectivity.py) distinguish potential routes from movement, occupancy, recruitment and genetic diversity. Try [Valley or ridge?](SCENARIOS.md#valley-or-ridge).
+
+**[4D.9k · Native regeneration and active restoration](earth/README.md#4d9k--native-regeneration-and-active-restoration) complete.** E3 brings the catalogue to 569 definitions and 872 relationships. [Restoration tests](earth/test_restoration.py) distinguish area treated, survival after drought, natural recruitment and soil function. Try [Plant or let it grow?](SCENARIOS.md#plant-or-let-it-grow).
+
+**4D.9l–p · Ecosystems complete.** The final five [ecosystem topics](missing/ecosystems.md) close 4D.9. The catalogue now has 588 definitions and 946 relationships. The executable examples accompany guided paper scenarios; there is no general game runner yet.
+
+| Topic | Decision | Guided exercise |
+|---|---|---|
+| [E4 · Conservation collections](earth/README.md#4d9l--conservation-collections-and-species-recovery-decisions) | Represent more origins or secure independent backups | [Which collection survives?](SCENARIOS.md#which-collection-survives) |
+| [E5 · River and wetland recovery](earth/README.md#4d9m--river-reconnection-and-wetland-recovery) | Reconnect, protect upstream habitat or address pollution | [What does the barrier do?](SCENARIOS.md#what-does-the-barrier-do) |
+| [E6 · Living shorelines](earth/README.md#4d9n--living-shorelines-and-coastal-migration-space) | Reserve migration space and assess neighbouring risk | [Room for the marsh](SCENARIOS.md#room-for-the-marsh) |
+| [E7 · Fisheries](earth/README.md#4d9o--fisheries-recovery-and-marine-protection) | Shift fishing effort or fund alternative work | [Where did the boats go?](SCENARIOS.md#where-did-the-boats-go) |
+| [E8 · Reef resilience](earth/README.md#4d9p--reef-resilience-and-marine-heat-monitoring) | Reconsider recovery goals after successive heatwaves | [Has the reef returned?](SCENARIOS.md#has-the-reef-returned) |
+
+**Next: 4D.10 — computing and fundamental science.** Start with [the upstream gauge example](earth/README.md#4c6--computing-communications-fundamental-science-and-space) and its consequences for evacuation. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
