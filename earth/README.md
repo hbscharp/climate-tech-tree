@@ -1222,6 +1222,203 @@ The last check before the second event was still below opening cover. By 2038 th
 ../.venv/Scripts/python.exe -m unittest test_habitat test_connectivity test_restoration test_conservation test_wetlands test_shoreline test_fisheries test_reef
 ```
 
+### 4D.10a · Field reporting and usable warning time
+
+[4C.6](#4c6--computing-communications-fundamental-science-and-space) starts with `InfNet` and `PlaNets`. Four additions (`field-telemetry`, `manual-reporting`, `exchange-audit`, `exchange-evidence` under `earth.`) and 13 relationships bring the catalogue to 592 definitions, 1,117 provenance citations and 959 relationships touching 543 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_reporting.py -v` for the [11 tests](test_reporting.py).
+
+[Reporting](reporting.py) connects an existing upstream gauge, not a second instrument. `relay` replays one reading against a common closure time. Supply one copy per channel, each with its transmission delay (`None` for outage). Check the actual route at the site and regional sharing rights for cross-border transfers, even by phone. Match gauge, timestamp, centimetres, local zero (datum), quality flag and maximum age at receipt. Reject mismatched units rather than guessing a conversion. Simultaneous conflicting first readings require review. Later copies cannot advance or retract a warning already issued.
+
+**[One more trip](../SCENARIOS.md#one-more-trip).** The scenario supplies a local forecast probability of 0.6 conditional on the reading being accepted. The model does not derive flood probability from gauge height. The earliest usable copy yields at most one forecast for [A1](alerts.py), replacing a supplied forecast. A1 applies a 0.5 threshold and five minutes of radio outreach. Its district notice time becomes [A2](evacuation.py) lead time; mobilisation is charged only in A2. All times and thresholds are illustrative, not emergency guidance.
+
+| Minutes before closure | Manual | Telemetry |
+|---|---:|---:|
+| Observation | 240 | 240 |
+| Receipt after 40 or 10 minutes | 200 | 230 |
+| Forecast after 15 minutes of interpretation | 185 | 215 |
+| Residents notified | 180 | 210 |
+| Available after 30 minutes of mobilisation | 150 | 180 |
+| Complete 30-minute cycles | 5 | 6 |
+| Residents still exposed | 80 | 0 |
+
+Four vehicles each carry 20 residents including up to four requiring support. Of 480 residents, 80 need support. A fast copy with the wrong datum falls back to the valid manual report; a missing local broadcast leaves everyone unreached. With only 50 supported places at the shelter, 30 people remain exposed even with six cycles. The exercise tests information delivery, not a change in river behaviour or an increase in transport capacity.
+
+### 4D.10b · Shared Earth observations and instrument continuity
+
+[Orbital Spaceflight](../retrospective/orbital-spaceflight.md), `SingMec` and `AlphCen` inform the [observatory model](observatory.py). Three new definitions (`archive-custody`, `instrument-comparison`, `coverage-review` under `earth.`) and 14 relationships bring the catalogue to 595 definitions, 1,123 provenance citations and 973 relationships touching 546 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_observatory.py -v` for the [12 tests](test_observatory.py).
+
+**[Did the drought ease?](../SCENARIOS.md#did-the-drought-ease)** `handover` funds contracts in priority order. Shared access needs regional data-sharing terms; a purchased subscription can supply the same observations without that compact. Both require satellite access, neither a launch industry. In this scenario the original provider withdraws after March. Transfer of records and calibration history requires archive capacity and costs 10 units, overlapping missions cost 20 and renewal of the incoming service costs 30. A skipped or unaffordable contract spends nothing. The review is retrospective: loss of custody prevents later use of earlier records, not decisions already taken.
+
+| Storage change from opening, mm water equivalent | Jan | Feb | Mar | Apr | May | Jun |
+|---|---:|---:|---:|---:|---:|---:|
+| Outgoing A | 0 | −4 | −8 | — | — | — |
+| Incoming B | — | +4 | 0 | −4 | −8 | −12 |
+| Comparable series with all three contracts | 0 | −4 | −8 | −12 | −16 | −20 |
+
+`review` matches distinct sources by region, reference, unit, first month and monthly grid. Set `switch=3` for April. Use only earlier pairs: B minus A is +8 mm twice. The example accepts a constant offset with at least two pairs and a range of differences no greater than 1 mm. Subtract the mean offset from B. Without overlap, renewed raw readings remain visible but cannot extend A's series. With overlap but no renewal, the correction is known but no later data arrive. No interpolation or fitting to future readings. These thresholds illustrate a decision, not a satellite calibration standard; real comparisons need uncertainty, drift and seasonal checks. See the [Landsat calibration review](https://doi.org/10.1016/j.rse.2011.06.026).
+
+**Field check.** The exercise assumes independently derived regional groundwater storage anomalies, not raw satellite total water storage or point well heights. Other water components and spatial scaling must already be resolved. An absolute difference above 2 mm flags a dispute. Keep both values. A missing field estimate leaves the comparable value unchecked; a missing remote observation stays missing even with field coverage. Only a matched, undisputed pair yields a confirmed value. For coastal use, compare like-for-like land motion in a separate series, not against these water anomalies.
+
+**Linked replay.** Substitute [W1's closing aquifer balance](water.py) for the final synthetic field estimate in a controlled test, not as independent observational proof. A decline from 100 to 80 million m³ over 1,000 km² is −20 mm. Supplying that value or deriving it from the same water balance gives identical results. Neither access nor withdrawal of the provider changes the water balance. A change in pumping would require a separate decision.
+
+### 4D.10c · Forecasting, machine learning and decision quality
+
+[Pre-Sentient Algorithms](../retrospective/pre-sentient-algorithms.md) links forecast evaluation to preparedness. `earth.forecast-archive`, `earth.forecast-replay` and 11 relationships bring the catalogue to 597 definitions, 1,127 provenance citations and 984 relationships touching 549 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_forecasting.py -v` for the [13 tests](test_forecasting.py).
+
+**[Which warning would you buy?](../SCENARIOS.md#which-warning-would-you-buy)** [Forecasting](forecasting.py) replays supplied probabilities, not trained models. Use a distinct method/version label and one `Run` per ordered case ID. Each case fixes the input snapshot, district, evaluation period, population and verified outcome. Only the delivery delays, probabilities and metered electricity vary. The caller must verify archived input provenance and exclude hindsight; the replay cannot audit training data. The [reporting link](reporting.py) can replace a fixed input-ready time. Count subsequent processing only once.
+
+| Case in decision order | Event | Physical | Learned | Equal blend |
+|---|---|---:|---:|---:|
+| Early, hills | No | .40 | .10 | .25 |
+| Early, valley | Yes | .60 | .90 | .75 |
+| Later, valley | No | .40 | .10 | .25 |
+| Later, hills | Yes | .60 | .40 | .50 |
+
+Inputs arrive 150 minutes before each deadline. The physical service takes 30 minutes and 6 kWh; the learned service takes 60 minutes and 2 kWh. These invented end-to-end costs are not properties of either algorithm class. `blend` runs both in parallel and waits for both with no extra overhead. Trigger at probability ≥ .50. [A1](alerts.py) starts approval (20 minutes) and radio outreach (10) together. Delivery takes another 20 and residents need 60 to act. A warning needs at least 100 minutes of lead. Ten residents per case can each receive ten units. Reset the 200-unit opening fund **between methods**, never between cases or districts.
+
+| Alternative | Brier score | Electricity | Warning lead when triggered | Missed events | Spent | Timely assistance on event cases |
+|---|---:|---:|---:|---:|---:|---:|
+| Physical | .1600 | 24 kWh | 120 min | 0 | 200 | 20 of 20 |
+| Learned | .0975 | 8 kWh | 90 min | 1 | 100 | 0 of 20 |
+| Blend | .109375 | 32 kWh | 90 min | 0 | 200 | 0 of 20 |
+
+The Brier score is the mean squared difference between probability and outcome (0 or 1); lower is better. Score only cases with an output from every method by the event deadline. Disclose the denominator, failed and expired runs; no common cases means no score. Count energy and service outcomes on **all** cases. Report person-events, not unique people or lives saved. Late payments still spend money. A missed event means no trigger, distinct from unreachable residents or unmet need after a trigger.
+
+The learned score is .01 in the valley but .185 in the hills versus .16 for the physical method in each district. Slice by period too, but four invented cases cannot establish climate-related degradation, calibration or general model superiority. [GraphCast's benchmark](https://doi.org/10.1126/science.adi2336) is not a disaster detection rate. Compare archived versions on larger independent windows before changing policy.
+
+### 4D.10d · Public information and accessible digital assistance
+
+[Digital Sentience](../retrospective/digital-sentience.md) becomes a test of service delivery. `earth.service-record`, `earth.help-desk`, `earth.guidance-review` and `earth.guidance-evidence` add four definitions and 14 relationships, bringing the catalogue to 601 definitions, 1,133 provenance citations and 998 relationships touching 555 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_guidance.py -v` for the [13 tests](test_guidance.py).
+
+**[The library is closed](../SCENARIOS.md#the-library-is-closed).** [Guidance](guidance.py) replays supplied answers about a single refuge window. `advise` knows only channel listings, languages, check times and request preferences, not the real destination. The digital channel represents the output of a service, not a running language model. An uncertain digital response is withheld. Try the next accessible channel; if none works, report the unresolved request. The optional age rule checks freshness at answer time. A newly checked listing can still be wrong after a sudden closure. Skipped options are logged; each person receives at most one answer.
+
+**Illustrative fixture.** All five residents ask at 17:20. A and B use English digital guidance or the phone. C uses Spanish digital guidance, a translated notice or the phone. D uses the notice or phone; E uses only the phone. The bilingual digital listing last checked at 16:50 points to the closed library. A Spanish notice checked at 17:15 and bilingual phone desk checked at 17:20 point to the hall. Digital and posted answers are immediate. One adviser takes eight minutes per call in request order until 17:44. The accepted record age is at most 25 minutes unless explicitly replaying unchecked guidance.
+
+| Alternative | Answered | Wrong destination | Adviser minutes | Attended | Unsafe person-hours |
+|---|---:|---:|---:|---:|---:|
+| Unchecked digital only | 3 | 3 | 0 | 0 | 10 |
+| Translated notice only | 2 | 0 | 0 | 2 | 6 |
+| Phone only | 3 | 0 | 24 | 2 | 6 |
+| All channels, reject stale listing | 5 | 0 | 24 | 4 | 2 |
+| All channels, digital listing corrected at 17:20 | 5 | 0 | 8 | 5 | 0 |
+
+**From answers to visits.** `evaluate` compares directions with the actual alternative, replaces the supplied contact flags and removes journeys departing before the answer. [A3](heat.py) and [transport](access.py) then allocate the same five staffed places and five seats each way, including entrance and return access. The 17:40 bus serves an 18:00–20:00 window. In the fourth plan A and B occupy the adviser until 17:36. E gets the right address at 17:44, four minutes too late. In the last plan E gets it at 17:28. The linked result then equals a supplied all-reached replay. Reducing capacity or removing step-free access still blocks visits.
+
+The table assumes two hours of assessed home risk and a continuously cooled hall. A missed visit uses the home-risk profile; the model does not simulate travel to a wrong address, heat illness or harm during a delay. Attendance is a feasible booked visit under these assumptions, not independent confirmation of arrival. Language and channel counts use the final answer only, with unanswered requests grouped separately.
+
+### 4D.10e · Predictive maintenance and asset diagnostics
+
+[Self-Aware Machines](../retrospective/self-aware-machines.md) becomes a utility dispatch decision. `earth.asset-register`, `earth.condition-monitoring` and `earth.maintenance-evidence` add three definitions and 14 relationships, bringing the catalogue to 604 definitions, 1,136 provenance citations and 1,012 relationships touching 560 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_maintenance.py -v` for the [14 tests](test_maintenance.py).
+
+**[One crew, two alarms](../SCENARIOS.md#one-crew-two-alarms).** [Maintenance](maintenance.py) replays a single 12-hour shift. Three pumps serve disjoint groups of 10 (A), 100 (B) and 40 (C) households with no storage or backup in the base case. A stays healthy. B has a detectable fault at hour 0 and would break down at hour 1. C develops a detectable defect at hour 3 and would break down at hour 8. The dispatcher sees calls and breakdowns, not future faults. Condition thresholds and predictive model outputs are supplied as call times, not calculated from the hidden history.
+
+One qualified crew starts at hour 0 with two compatible seals. Visits take the pump offline for two hours, including any preventive work. Inspection at arrival with a detectable fault and a spare isolates the unit before breakdown. An early clear inspection does not prevent a later fault. Finding a fault without a spare does not fix it. Emergency repair takes four hours. A breakdown takes precedence over a queued visit, but never interrupts a job in progress. Choose the oldest feasible emergency, otherwise the oldest due visit. Pump order A, B, C breaks ties. A sensor that reports no alarm is distinct from missing coverage.
+
+| Strategy | Planned calls (pump:hour) | Crew hours | Emergency repairs | Household-hours without service | Shift cost |
+|---|---|---:|---:|---:|---:|
+| Reactive | None | 8 | 2 | 560 | 70 |
+| Scheduled | B:0, C:2 | 8 | 1 | 440 | 70 |
+| Condition-based | B:0, C:4 | 4 | 0 | 280 | 60 |
+| Predictive | A:0, B:0, C:4 | 8 | 1 | 600 | 90 |
+
+**Why a warning can fail.** The predictive plan detects both faults before failure. A false callout shuts A for hours 0–2. B fails at 1, waits until 2, then remains offline until 6. C is serviced from 6 to 8. Lost service is `10 × 2 + 100 × 5 + 40 × 2 = 600` household-hours. Prioritising B at the tie gives B, A and C two hours offline each: 300 household-hours with exactly the same alerts. A missed detection means no advance call; a warned breakdown can instead indicate a crew or inventory constraint.
+
+Illustrative costs are five units per crew-hour inside the window and 15 per seal committed, plus allocated monitoring overhead of ten for condition-based or 20 for predictive service. Include sensor upkeep and replacement in that allowance. These are not lifetime costs or estimates of real diagnostic performance. Work extending beyond the window keeps its future completion time and is unresolved at the cutoff. The replay allows one defect and one advance call per pump; it is not a multi-year failure model.
+
+**Linked play.** Use one crew and spare ledger, not parallel preventive and emergency allocations. `service` sends hourly equipment availability to [A10 `continuity`](recovery.py) to test complete service routes and interruption tolerances. A standby pump helps only while its own dependencies work. For a separate [W4 pressure check](water_services.py), B alone sustains pressure: at 10 m³/h demand, five failed pressure checks leave 50 m³ of demand without verified service, not necessarily 50 m³ of missing flow. The same supplied pressure trace produces the same result.
+
+### 4D.10f · Computing efficiency, accelerators and rebound effects
+
+[Optical Computers](../retrospective/optical-computers.md) separates signal transmission from arithmetic. `earth.workload-spec`, `earth.hardware-supply`, `earth.compute-capacity` and `earth.workload-audit` add four definitions and 14 relationships. The catalogue now has 608 definitions, 1,142 provenance citations and 1,026 relationships touching 566 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_computing.py -v` for the [13 tests](test_computing.py).
+
+**[Where did the savings go?](../SCENARIOS.md#where-did-the-savings-go)** [Computing](computing.py) compares candidate configurations over one common period. The benchmark needs a declared workload and site capacity. An upgrade also needs measured trial evidence and a compatible supplier. Retention needs neither purchase gate. Photonics is optional: [experimental accelerators](https://doi.org/10.1038/s41586-025-08786-6) do not establish a general system advantage. All numbers below are invented.
+
+`meter` takes one measurement per task ID. Active processing, data transfer including conversion, and cooling are disjoint. Allocate the period's idle kWh once across **all** attempts. Divide the full meter total by the number of results meeting the quality floor and deadline; no acceptable results means undefined intensity. Failed, late and low-quality attempts still consume electricity and water. Here every forecast meets the same 0.90 quality floor and 50-minute deadline. Quality is an externally validated higher-is-better score, not the probability of an event or the Brier score.
+
+| Configuration | Accepted | Processing + transfer + cooling (kWh/attempt) | Idle kWh/period | Minutes | Total kWh | Direct water consumed |
+|---|---:|---|---:|---:|---:|---:|
+| Retain | 100 | 6 + 1 + 2 | 100 | 50 | 1,000 | 2.0 m³ |
+| Efficient electronics | 100 | 3 + 1 + 1 | 100 | 30 | 600 | 1.0 m³ |
+| Specialised accelerator | 100 | 1 + 4 + 1 | 100 | 20 | 700 | 1.0 m³ |
+| Efficient, more powered equipment | 180 | 3 + 1 + 1 | 180 | 30 | 1,080 | 1.8 m³ |
+| Efficient, use existing headroom | 180 | 3 + 1 + 1 | 100 | 30 | 1,000 | 1.8 m³ |
+
+**Fixed versus expanded service.** `rebound` checks matching initial task IDs, accepted sets and criteria, then requires the expanded configuration to retain those outputs on the same technology. The caller must keep input difficulty, location and accounting interval comparable. Fixed savings are 400 kWh. Extra demand uses 480 kWh in the first expansion: 480 / 400 = 120% of savings taken back, leaving a net increase of 80 kWh. With unchanged idle use, the extra 400 kWh takes back exactly 100%. No positive fixed saving means no ratio. The model measures a conditional comparison, not whether lower cost caused the extra demand.
+
+**Procurement boundary.** At 0.2 monetary units/kWh, retention costs 200. Efficient electronics costs 120 plus 60 purchase and 10 early retirement = 190. At 0.4 kg CO₂e/kWh, electricity emissions fall from 400 to 240 kg. Add 190 kg manufacturing and 10 kg retirement once: 440 kg in the acquisition period, versus 400 for retention. Prior manufacturing is sunk. Do not repeat the upgrade charge in later periods or post these allocated emissions again as direct sources in the [C5 inventory](emissions.py). These are not lifetime estimates.
+
+**Constraints and linked replay.** Supply remaining electricity and consumptive cooling water allowances, not peak power or gross water circulation. A blocked plan reports full requirements and cannot enter the rebound comparison or forecast replay. No automatic curtailment or hourly dispatch is inferred. `forecasts` replaces [4D.10c](forecasting.py) run energy and delay, preserving failed attempts. The procurement deadline is not the emergency trigger. Compare timely assistance separately: running more forecasts is not evidence of a better decision.
+
+### 4D.10g · Quantum sensing and experimental computing
+
+[Quantum Machinery](../retrospective/quantum-machinery.md) becomes two independent trials in [quantum.py](quantum.py). `earth.geophysical-survey`, `earth.void-inspection` and `earth.simulation-evidence` add three definitions alongside 14 relationships: 611 definitions, 1,145 provenance citations and 1,040 relationships touching 572 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_quantum.py -v` for the [14 tests](test_quantum.py). All observations and prices in [Which quantum project should we fund?](../SCENARIOS.md#which-quantum-project-should-we-fund) are illustrative.
+
+**Streets.** A [field demonstration](https://doi.org/10.1038/s41586-021-04315-3) shows that gravity measurements can reveal subsurface features. Different density distributions can explain an anomaly. The city needs local records and survey capability; only physical inspection confirms a hazard. `surveys` freezes both queues before scoring them. Each alternative gets four slots and 110 credits. Surveying closes no roads here; each dig costs 25 and adds two street-days, summed even if concurrent.
+
+| Survey | Queue | Survey cost | Confirmed | Clear digs | Total cost | Street-days |
+|---|---|---:|---|---|---:|---:|
+| Conventional | A B C E | 10 | B E | A C | 110 | 8 |
+| With gravity | B E D | 30 | B E | D | 105 | 6 |
+
+The city still has unresolved streets: for the assisted route, A, C and F. A later independent audit of A–F finds no additional hazards here. Its supplied findings are outside the dispatch budget. Keep `audit_missed` and `audit_unknown` hidden until review. Unknown results remain unresolved even after a paid dig. Neither route repairs streets or locates leaks automatically.
+
+**Materials.** A [sampling benchmark](https://doi.org/10.1038/s41586-019-1666-5) or [error-corrected memory](https://doi.org/10.1038/s41586-024-08449-y) does not establish an industrial advantage. Predeclare the strongest practical comparator, materials X and Y, reference scores, minimum quality 0.95 and a 50-minute deadline per material. `benchmark` needs a regional workload specification and site computing capacity, not a street survey. Supply end-to-end attempts including classical preparation and conversion. Retries are sequential per material; only the last submission is graded. The [4D.10f meter](computing.py) owns all electricity and water accounting.
+
+| Method | Attempts | Processing + transfer + cooling per attempt (kWh) | Idle kWh | Total kWh | Water m³ | Minutes X / Y | Staff hours | Operating cost |
+|---|---:|---|---:|---:|---:|---|---:|---:|
+| Conventional | 2 | 6 + 1 + 2 | 2 | 20 | 0.200 | 40 / 40 | 1 | 30 |
+| Experimental | 3 | 2 + 2 + 3 | 3 | 24 | 0.375 | 50 / 25 | 2 | 52 |
+
+X fails once on the experimental system. Both final pairs meet the threshold. At 0.5 credits/kWh and 20/hour, the experimental service costs 22 more despite faster individual attempts. Water is capped, not priced. `cost_saving` is undefined if either proposal is blocked or either pair incomplete. Blocked plans report requirements, not deliveries. A positive operating saving would still require separate procurement analysis and factory validation before claiming a production gain.
+
+### 4D.10h · Fundamental science and long-term research
+
+[Superstring Theory](../retrospective/superstring-theory.md) is an analogy, not a climate prerequisite. [Maldacena's correspondence](https://arxiv.org/abs/hep-th/9711200) illustrates how a mathematical result can be useful within particular assumptions without establishing that they describe our universe. A [null cosmic-string search](https://doi.org/10.1103/PhysRevLett.126.241102) constrains particular models, not the whole theoretical framework. Neither gives a delivery date for hardware.
+
+`earth.research-host`, `earth.research-record`, `earth.method-check` and `earth.modelling-support` add four definitions and nine relationships. Totals: 615 definitions, 1,149 provenance citations and 1,049 relationships touching 578 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_research.py -v` for the [13 tests](test_research.py).
+
+**[Who stays through the flood year?](../SCENARIOS.md#who-stays-through-the-flood-year)** [research.py](research.py) compares annual renewals for a single intake. All amounts and durations are scenario assumptions. Four credits buy two fellowships, four additional flood modelling slots or a mix. A separately funded office handles one request per year. Five requests arrive in year one, one in year two. Renew all remaining fellows in year two and commission no extra slots that year.
+
+| Year one | Urgent requests served / expired | Fellows retained | Students eligible after year two | Two-year discretionary spend |
+|---|---|---:|---:|---:|
+| Protect both fellowships | 1 / 4 | 2 | 2 | 8 |
+| Renew one and buy two slots | 3 / 2 | 1 | 1 | 6 |
+| Buy four slots | 5 / 0 | 0 | 0 | 4 |
+
+All three serve the new request in year two. Unused annual funds do not roll over. Expired requests cannot be rescued next year. `renew` fills the supplied priority order; use either background or simulated base capacity, excluding slots purchased here. Extra slots are paid for even if unused. A host is required only to retain fellows. An infeasible allocation yields blockers, not partial service.
+
+Pass the returned `cohort` to the next year. One supervisor represents one placement. The common tenure works because there is no new intake; a lapse ends the placement, not the person's career. Supply `passed` by supervisor ID only after two consecutive funded years. Sum annual `completed` events, not the graduate markers for current staff. Time alone never guarantees a pass.
+
+**Separate evidence review.** A fellowship can close with a record and no method. `review` can also use a prior archive without current funding. Supply versioned method IDs, distinct author and reviewer teams, tested domain and independent verdict. Independence beyond distinct IDs must be checked by the scenario. Only reported use by another team in the verified domain counts; repeated uses count once per method. Neither a citation nor an unsuccessful check earns reuse credit. A verified method may enter a [forecast replay](forecasting.py) or [materials benchmark](quantum.py); it confers no automatic improvement, avoided emissions or production. Those trials remain available without it.
+
+### 4D.10i · Space infrastructure and frontier energy research
+
+[Orbital Spaceflight](../retrospective/orbital-spaceflight.md) and [Advanced Spaceflight](../retrospective/advanced-spaceflight.md) close [4C.6](#4c6--computing-communications-fundamental-science-and-space). Five additions (`grid-need`, `lifecycle-estimate`, `orbital-stewardship`, `orbital-service-audit`, `orbital-service-record` under `earth.`) and ten relationships bring the catalogue to 620 definitions, 1,155 provenance links and 1,059 relationships touching 585 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_frontier.py -v` for the [14 tests](test_frontier.py).
+
+**Which service survived?** [frontier.py](frontier.py) accepts required, primary and fallback service sets by period. Supply only services that met local accuracy, access and timing requirements. An empty set means no service; an omitted period is invalid. A working navigation fix and a backup radio link still leave an observation gap. Credit each need once. Supply availability from a record or an operator, not both. Continue to use [observatory.py](observatory.py) for calibration and [reporting.py](reporting.py) for warning delays. No launch industry or power study is required.
+
+**[Power by the deadline](../SCENARIOS.md#power-by-the-deadline).** [NASA's 2024 study](https://www.nasa.gov/organizations/otps/space-based-solar-power-report/) found both conceptual orbital systems more expensive than terrestrial alternatives under its assumptions. The following numbers are invented, not NASA estimates. The feasibility study requires a regional grid need, lifecycle estimates and independent review. The two bids serve the same bus, one MW for four consecutive hours. This is a compressed stress test, not a construction forecast, lifetime levelised cost or probabilistic reliability assessment.
+
+| Hour | Terrestrial source MW | Battery change MWh | Orbital source MW after delay | Orbital backup MWh |
+|---|---:|---:|---:|---:|
+| 1 | 2.5 | +1 | 0 (construction) | 1 |
+| 2 | 0 | −1 | 2 | 0 |
+| 3 | 2.5 | +1 | 0 (outage) | 1 |
+| 4 | 0 | −1 | 2 | 0 |
+
+`study` takes aligned kW profiles; delay suppresses early output without moving later weather or outages. Terrestrial transfer delivers 90%. Each solar hour supplies 1 MWh directly and charges an initially empty 1 MWh [battery](storage.py) at 1.25 MW with 80% round-trip efficiency and 1 MW discharge. Orbital delivery retains 50% after conversion and transmission. Neither surplus nor closing inventory counts as delivered. Both portfolios assume clean primary sources. The clean service forgone during orbital construction is the terrestrial delivery in hour one (1 MWh), not the later outage or an extra emissions debit.
+
+| Four-hour allocation | Terrestrial | Orbital |
+|---|---:|---:|
+| Base cost + separate orbital provision + backup | 240 + 0 + 0 | 200 + 40 + 160 |
+| Base kg CO₂e + backup | 120 + 0 | 100 + 800 |
+| Delivered MWh | 4 | 4 |
+| Credits / delivered MWh | 60 | 100 |
+| kg CO₂e / delivered MWh | 30 | 225 |
+
+Supply comparable allocated costs and emissions including construction, launch where applicable, operations, storage, networks, fixed backup costs and retirement. Exclude the separately priced orbital provision from base cost. [Launch and reentry effects](https://doi.org/10.1029/2021EF002612) depend on assumptions; CO₂e alone does not capture all atmospheric impacts. Dispatch at most 1 MW of firm backup after storage at 80 credits and 400 kg CO₂e per MWh. Replace this allowance with residual availability from a simulated system if connected; never sell the same reserve twice.
+
+Both bids must cover every hour. A shortage in either, missing debris mitigation or unfunded disposal withholds the comparative premium, not the diagnostic evidence. With no delay or outage, 3 MW orbital source each hour and base cost 160, the orbital bid instead costs 50/MWh including provision; 2 MWh are curtailed. Ask which assumptions warrant further investigation. The study creates evidence only: no installed power, launch permission, solar intervention, sea-level change or veto over terrestrial deployment.
+
 ## Executable boundary
 
 [The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Unsupported start consumption or non-regional reservations are rejected rather than silently ignored. Project `produces` edges must name commissioning, not start. Policies, research outputs and commissioning effects remain descriptive; the pilot does not mutate a region automatically. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.

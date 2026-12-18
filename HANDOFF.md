@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.9p](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.10 — computing and fundamental science.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.10i](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.11 — economics and institutions.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 588 definitions, 1,111 provenance links and 946 relationships touching 538 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g, 24 in 4D.9h, 19 in 4D.9i, 17 in 4D.9j, 19 in 4D.9k, 16 in 4D.9l, 16 in 4D.9m, 14 in 4D.9n, 12 in 4D.9o and 16 in 4D.9p). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 516 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 620 definitions, 1,155 provenance links and 1,059 relationships touching 585 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g, 24 in 4D.9h, 19 in 4D.9i, 17 in 4D.9j, 19 in 4D.9k, 16 in 4D.9l, 16 in 4D.9m, 14 in 4D.9n, 12 in 4D.9o, 16 in 4D.9p, 13 in 4D.10a, 14 in 4D.10b, 11 in 4D.10c, 14 in 4D.10d, 14 in 4D.10e, 14 in 4D.10f, 14 in 4D.10g, 9 in 4D.10h and 10 in 4D.10i). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 633 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -74,7 +74,7 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.9k checkpoint:** [E3 native regeneration and active restoration](earth/README.md#4d9k--native-regeneration-and-active-restoration) in [restoration.py](earth/restoration.py) uses the remaining E2 budget or a standalone allowance. [Plant or let it grow?](SCENARIOS.md#plant-or-let-it-grow) is the tenth exercise. Diagnose site constraints before allocating care and nursery stock. Compare marked survivors, natural recruits, native cover and soil function independently of carbon stocks.
 
-**4D.9l–p checkpoint:** E4–E8 complete the [ecosystems series](missing/ecosystems.md). The eight ecosystem batches add 31 definitions, 129 relationships and 91 tests after A10. All E-sourced definitions participate. Fifteen guided paper exercises now exist; the final five are below.
+**4D.9l–p checkpoint:** E4–E8 complete the [ecosystems series](missing/ecosystems.md). The eight ecosystem batches add 31 definitions, 129 relationships and 91 tests after A10. All E-sourced definitions participate. The ecosystem checkpoint (`e124f50`) brought the guided exercises to fifteen; the final five of that batch are below.
 
 | Batch | Executable boundary | Scenario |
 |---|---|---|
@@ -84,11 +84,29 @@ Start with the [research index and review method](README.md). The project asks t
 | [4D.9o · E7](earth/fisheries.py) | E6 landing access constrains both grounds; F12 assesses affordable diets | [Where did the boats go?](SCENARIOS.md#where-did-the-boats-go) |
 | [4D.9p · E8](earth/reef.py) | Matched surveys across shared heat events; restored cover need not restore the community | [Has the reef returned?](SCENARIOS.md#has-the-reef-returned) |
 
-**Suggested 4D.10a:** start [computing and fundamental science](earth/README.md#4c6--computing-communications-fundamental-science-and-space) with networked gauges. Compare a fast, correctly referenced reading against manual reporting and a faster unusable reading. Feed the usable warning window to A1–A2; preserve a supplied alternative and avoid counting the same trip twice. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.10a checkpoint:** [Field reporting and usable warning time](earth/README.md#4d10a--field-reporting-and-usable-warning-time) links [reporting.py](earth/reporting.py) to A1 and A2. [One more trip](SCENARIOS.md#one-more-trip) is the sixteenth guided exercise. Replace the supplied forecast once; keep local outreach, fleet and shelter limits independent of telemetry.
+
+**4D.10b checkpoint:** [Shared Earth observations and instrument continuity](earth/README.md#4d10b--shared-earth-observations-and-instrument-continuity) separates archive custody, overlap and renewal in [observatory.py](earth/observatory.py). [Did the drought ease?](SCENARIOS.md#did-the-drought-ease) is the seventeenth exercise. An instrument change can reverse the apparent direction of a trend. Preserve raw, comparable and field-confirmed values separately; never change W1 storage from a coverage gap.
+
+**4D.10c checkpoint:** [Forecasting and decision quality](earth/README.md#4d10c--forecasting-machine-learning-and-decision-quality) compares supplied physical, learned and blended forecasts with [A1 assistance](earth/alerts.py). [Which warning would you buy?](SCENARIOS.md#which-warning-would-you-buy) is exercise 18. Score common outputs but count costs and outcomes on every case. The seasonal budget carries across districts and resets only between alternatives.
+
+**4D.10d checkpoint:** [Public information and accessible digital assistance](earth/README.md#4d10d--public-information-and-accessible-digital-assistance) links [guidance.py](earth/guidance.py) to the existing A3 refuge and transport checks. [The library is closed](SCENARIOS.md#the-library-is-closed) is exercise 19. Keep the directory separate from actual operating conditions. Direct calls and referrals share one adviser; five correct answers can still mean only four feasible visits.
+
+**4D.10e checkpoint:** [Predictive maintenance and asset diagnostics](earth/README.md#4d10e--predictive-maintenance-and-asset-diagnostics) in [maintenance.py](earth/maintenance.py) shares one roster and stock between preventive work and emergency repairs. [One crew, two alarms](SCENARIOS.md#one-crew-two-alarms) is exercise 20. Use supplied alarms, not future failure times, to dispatch. A10 checks redundant routes; W4 checks pressure-dependent verified service.
+
+**4D.10f checkpoint:** [Computing efficiency and rebound](earth/README.md#4d10f--computing-efficiency-accelerators-and-rebound-effects) in [computing.py](earth/computing.py) replaces 4D.10c run energy and delay rather than adding a second meter. [Where did the savings go?](SCENARIOS.md#where-did-the-savings-go) is exercise 21. Compare matching useful outputs first; report expansion, idle loads and one-time equipment impacts separately.
+
+**4D.10g checkpoint:** [Quantum trials](earth/README.md#4d10g--quantum-sensing-and-experimental-computing) in [quantum.py](earth/quantum.py) keep audit findings out of dispatch and charge failed attempts without awarding production. Exercise 22, [Which quantum project should we fund?](SCENARIOS.md#which-quantum-project-should-we-fund), supports two independent decisions.
+
+**4D.10h checkpoint:** [Fundamental science](earth/README.md#4d10h--fundamental-science-and-long-term-research) in [research.py](earth/research.py) separates renewal decisions from evidence review. Exercise 23, [Who stays through the flood year?](SCENARIOS.md#who-stays-through-the-flood-year), trades urgent modelling against uninterrupted placements. Archived methods remain reviewable after a funding lapse.
+
+**4D.10i checkpoint — 4D.10 complete:** [Space infrastructure](earth/README.md#4d10i--space-infrastructure-and-frontier-energy-research) in [frontier.py](earth/frontier.py) separates usable services from speculative generation. Exercise 24, [Power by the deadline](SCENARIOS.md#power-by-the-deadline), uses storage dispatch, finite backup and orbital duties. A study generates no electricity and does not gate terrestrial projects or authorise solar intervention.
+
+**Suggested 4D.11:** review [4C.7](earth/README.md#4c7--economics-institutions-and-political-philosophy) and the [institutions study](missing/institutions.md). Start with a local decision: distinguish authority, payment, service access and appeal rather than applying a political bonus. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
-**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.10 next.
+**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.11 next.
 
 ## Research workflow
 
@@ -154,7 +172,15 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.9n | Living shorelines and coastal migration space — complete |
 | 4D.9o | Fisheries recovery and marine protection — complete |
 | 4D.9p | Reef resilience and marine heat monitoring — complete |
-| 4D.10 | Computing and fundamental science |
+| 4D.10a | Field reporting and usable warning time — complete |
+| 4D.10b | Shared Earth observations and instrument continuity — complete |
+| 4D.10c | Forecasting, machine learning and decision quality — complete |
+| 4D.10d | Public information and accessible digital assistance — complete |
+| 4D.10e | Predictive maintenance and asset diagnostics — complete |
+| 4D.10f | Computing efficiency, accelerators and rebound effects — complete |
+| 4D.10g | Quantum sensing and experimental computing — complete |
+| 4D.10h | Fundamental science and long-term research — complete |
+| 4D.10i | Space infrastructure and frontier energy research — complete |
 | 4D.11 | Economics and institutions |
 | 4D.12 | Endgame and dependency audit |
 | 4E | Design research branches and player-facing progression |

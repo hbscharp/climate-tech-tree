@@ -354,4 +354,22 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 | [E7 · Fisheries](earth/README.md#4d9o--fisheries-recovery-and-marine-protection) | Shift fishing effort or fund alternative work | [Where did the boats go?](SCENARIOS.md#where-did-the-boats-go) |
 | [E8 · Reef resilience](earth/README.md#4d9p--reef-resilience-and-marine-heat-monitoring) | Reconsider recovery goals after successive heatwaves | [Has the reef returned?](SCENARIOS.md#has-the-reef-returned) |
 
-**Next: 4D.10 — computing and fundamental science.** Start with [the upstream gauge example](earth/README.md#4c6--computing-communications-fundamental-science-and-space) and its consequences for evacuation. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.10a · Field reporting and usable warning time](earth/README.md#4d10a--field-reporting-and-usable-warning-time) complete.** Computing and fundamental science begins with 592 definitions and 959 relationships. [Reporting tests](earth/test_reporting.py) link gauge quality and delivery delays to actual evacuation capacity. Try [One more trip](SCENARIOS.md#one-more-trip).
+
+**[4D.10b · Shared Earth observations and instrument continuity](earth/README.md#4d10b--shared-earth-observations-and-instrument-continuity) complete.** The catalogue now has 595 definitions and 973 relationships. [Observatory tests](earth/test_observatory.py) separate archive custody, instrument overlap, renewal and field corroboration. Try [Did the drought ease?](SCENARIOS.md#did-the-drought-ease).
+
+**[4D.10c · Forecasting, machine learning and decision quality](earth/README.md#4d10c--forecasting-machine-learning-and-decision-quality) complete.** The catalogue has 597 definitions and 984 relationships. [Forecast tests](earth/test_forecasting.py) compare probability scores, electricity use and timely help under one seasonal budget per method. Try [Which warning would you buy?](SCENARIOS.md#which-warning-would-you-buy).
+
+**[4D.10d · Public information and accessible digital assistance](earth/README.md#4d10d--public-information-and-accessible-digital-assistance) complete.** The catalogue has 601 definitions and 998 relationships. [Guidance tests](earth/test_guidance.py) compare digital answers, translated notices and staffed assistance against real transport and refuge constraints. Try [The library is closed](SCENARIOS.md#the-library-is-closed).
+
+**[4D.10e · Predictive maintenance and asset diagnostics](earth/README.md#4d10e--predictive-maintenance-and-asset-diagnostics) complete.** The catalogue has 604 definitions and 1,012 relationships. [Maintenance tests](earth/test_maintenance.py) compare four strategies against the same pump failures, crew and spare stock. Try [One crew, two alarms](SCENARIOS.md#one-crew-two-alarms).
+
+**[4D.10f · Computing efficiency, accelerators and rebound effects](earth/README.md#4d10f--computing-efficiency-accelerators-and-rebound-effects) complete.** The catalogue has 608 definitions and 1,026 relationships. [Computing tests](earth/test_computing.py) compare useful output, metered electricity, water limits and equipment emissions. Try [Where did the savings go?](SCENARIOS.md#where-did-the-savings-go).
+
+**[4D.10g · Quantum sensing and experimental computing](earth/README.md#4d10g--quantum-sensing-and-experimental-computing) complete.** The catalogue has 611 definitions and 1,040 relationships. [Trial tests](earth/test_quantum.py) show how a city can save an excavation while a laboratory rejects a faster but costlier method. Try [Which quantum project should we fund?](SCENARIOS.md#which-quantum-project-should-we-fund).
+
+**[4D.10h · Fundamental science and long-term research](earth/README.md#4d10h--fundamental-science-and-long-term-research) complete.** The catalogue has 615 definitions and 1,049 relationships. [Research tests](earth/test_research.py) separate fellowship continuity, completed training and verified reuse from urgent modelling work. Try [Who stays through the flood year?](SCENARIOS.md#who-stays-through-the-flood-year).
+
+**[4D.10i · Space infrastructure and frontier energy research](earth/README.md#4d10i--space-infrastructure-and-frontier-energy-research) completes 4D.10.** The catalogue has 620 definitions and 1,059 relationships. [Frontier tests](earth/test_frontier.py) separate satellite service gaps from orbital power studies. Try [Power by the deadline](SCENARIOS.md#power-by-the-deadline).
+
+**Next: 4D.11 — economics and institutions.** Identify who can decide, who pays and who receives the service. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).

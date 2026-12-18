@@ -181,6 +181,94 @@ Before seeing the result, name a priority, choose an investment and predict **wh
 
 **Facilitator reveal.** Water is clearer and cover has returned. Massive corals now dominate instead of branching forms. Structural relief falls from 45 to 22 cm, fish richness from 30 to 19 species and fishing income from 1,000 to 760. An independent assessment finds the historic community infeasible over this planning horizon. Revise the statement and choose a defensible objective for the next funding round. What can local action still accomplish under shared warming and acidification?
 
+## One more trip
+
+**Upstream and downstream councils · 15 minutes.** Replay [Six trips before the river rises](#first-paper-prototype-six-trips-before-the-river-rises) with 480 residents, full outreach and 80 places per convoy. The upstream observer takes a reading 240 minutes before the road closes. Manual reporting takes 40 minutes, telemetry ten. Allow 15 minutes for interpretation, five for radio outreach and 30 to mobilise. Each complete trip takes 30 minutes. How many people can reach shelter under each plan?
+
+**Second briefing.** The automatic report comes from the right gauge but uses an old reference level. The manual report is valid. Would you still pay to keep the manual channel staffed? Replay with both reports valid but the radio announcement one minute later. Finally, ask whether either channel may relay the reading across the border without a sharing agreement.
+
+**Facilitator reveal.** The [linked replay](earth/README.md#4d10a--field-reporting-and-usable-warning-time) leaves 150 or 180 minutes for travel. That allows five or six complete cycles: 400 or 480 arrivals. The bad automatic report leaves only the manual option. A one-minute delay reduces 180 to 179, costing the last trip. Neither route bypasses sharing rights. Ask which investment would give the sixth trip a margin for delay.
+
+## Did the drought ease?
+
+**Basin council · 15 minutes.** A partner will leave the regional observatory at the end of March. You have 40 units. Keeping the old records and calibration history costs 10, overlapping the instruments costs 20 and renewing the replacement service costs 30. Choose contracts and explain what you will still be able to report in June. Would you ask for another 20 units?
+
+**First briefing.** The old instrument reports storage changes of 0, −4 and −8 mm from January through March. The replacement reports −4, −8 and −12 mm from April through June. A newspaper calls April the turning point. Can you defend that headline? Which readings would your plan actually retain?
+
+**Facilitator reveal.** Replay with all 60 units. During February and March the replacement recorded +4 and 0 mm alongside the old instrument. It read 8 mm higher both times. On a common basis April is −12 mm, a further 4 mm decline. The [worked comparison](earth/README.md#4d10b--shared-earth-observations-and-instrument-continuity) ends at −20 mm. Ask why a subscription alone would not have resolved the apparent rebound.
+
+**Independent check.** Reveal a June field estimate of −14 mm. The exercise allows 2 mm disagreement. Publish both estimates and flag the difference. Replay with the field visit missing instead: what changed about the evidence, and what changed about the water itself?
+
+## Which warning would you buy?
+
+**Emergency procurement board · 15 minutes.** Show the [four forecast cases](earth/README.md#4d10c--forecasting-machine-learning-and-decision-quality) without the results table. Each district has ten residents who need assistance if the event occurs. Trigger at 50% or above. You have 200 units for the season and each grant costs ten. Choose a service using probability error and electricity use. Which district might object?
+
+**Second briefing.** The physical forecast arrives 120 minutes before the deadline. The learned forecast and the equal blend arrive 90 minutes before it. Approval and outreach take 20 minutes in parallel, delivery takes 20 more, and people need 60 minutes to act. Count payments separately from timely assistance. Would you change your purchase? What if the learned service could deliver ten minutes sooner?
+
+**Facilitator reveal.** The learned forecast has the best average probability score but misses the hills event. Its valley grants arrive too late to act. The blend triggers on both events but is also late. The physical service gets timely grants to all 20 people across the two events. Saving ten minutes on the learned service helps ten people in the valley without changing its probability score.
+
+**Replay.** Lower the threshold to 40% for all alternatives. The physical service now triggers on every case. A false alarm spends 100 units, the first real event spends the rest and the hills receive no grants on the final event. Ask whether the next investment should improve forecasts, shorten delivery or expand the emergency fund.
+
+## The library is closed
+
+**Heatwave information desk · 15 minutes.** At 17:20 the library is closed. The hall has five cooled places for 18:00–20:00. The only bus leaves at 17:40 with five seats and a return trip. Five people ask for directions. A and B use the English digital guide or phone. C uses the Spanish guide, a translated notice or phone. D uses the notice or phone. E has only the phone. Use each person's first available option in that order.
+
+**First briefing.** The bilingual digital guide still lists the library from a 16:50 check. A Spanish notice checked at 17:15 and a bilingual adviser checked at 17:20 give the hall address. The adviser takes eight minutes per call, in A–E order, until 17:44. Compare each channel alone. Which one gives the most answers? Which gets the most people to the hall?
+
+**Second briefing.** Combine all three, suppressing records more than 25 minutes old at answer time. Write down who speaks to the adviser and when each call finishes. Then correct the digital listing at 17:20. Who benefits even though they cannot use the digital guide?
+
+**Facilitator reveal.** In the [linked exercise](earth/README.md#4d10d--public-information-and-accessible-digital-assistance), unchecked digital guidance sends three people to the wrong site. The notice alone and the phone alone each get two people to the hall. The combined plan gives five correct answers but E finishes at 17:44. After the update E is first in the phone queue and finishes at 17:28. All five can attend. Replay with three staffed places or an inaccessible entrance. What should the city measure besides response volume?
+
+## One crew, two alarms
+
+**Water utility dispatch · 15 minutes.** Three pumps serve 10 households (A), 100 (B) and 40 (C). You have one crew, two replacement seals and a 12-hour shift. Each inspection shuts a pump for two hours, including preventive repair if needed. A breakdown takes four hours to repair. Finish work already started; then handle breakdowns before inspections. The predictive dashboard flags A and B together at hour zero. Decide which goes first and state your rule before seeing the inspection results.
+
+**Facilitator reveal.** A is healthy. B will fail at hour 1 unless isolated for repair first. At hour 4 another alert flags C, which has been faulty since hour 3 and will fail at hour 8. Draw the crew timeline. Multiply each pump's offline hours by the households it serves, including planned inspections. Which failure did the dashboard miss?
+
+**Replay.** The dashboard missed neither fault. Taking A first costs 600 household-hours of service; taking B first costs 300. Compare [four strategies](earth/README.md#4d10e--predictive-maintenance-and-asset-diagnostics) on the same history. A fixed schedule visits B at 0 and C at 2; the condition monitor flags B at 0 and C at 4. A visit can detect only faults present on arrival. Why is C's scheduled inspection too early?
+
+**Linked challenge.** Remove one seal. Which alarm is now impossible to act on fully? Then give B a backup route through A, but put both on the same electricity feeder. Use [the service continuity tests](earth/test_maintenance.py) to distinguish pump downtime from household water interruptions.
+
+## Where did the savings go?
+
+**Forecast centre procurement board · 15 minutes.** Your existing fleet delivers 100 accepted forecasts using 1,000 kWh. Efficient electronics delivers the same workload in 600 kWh. A specialised accelerator finishes ten minutes faster than the efficient system but uses 700 kWh. All three meet the 50-minute deadline and the same quality requirement. Choose a bid. What additional information would make the fastest option worth buying?
+
+**Second briefing.** The research team requests 180 forecasts. Each efficient run needs 5 kWh of active electricity. Keeping extra equipment powered raises period idle use from 100 to 180 kWh. Your electricity allowance is 1,000 kWh and your cooling water allowance is 1.8 m³. Each efficient attempt consumes 0.01 m³. Would the plan fit if spare capacity on existing machines kept idle use unchanged?
+
+**Facilitator reveal.** The [meter comparison](earth/README.md#4d10f--computing-efficiency-accelerators-and-rebound-effects) shows 1,080 kWh with extra powered equipment, or 1,000 kWh with existing headroom. Both consume 1.8 m³. The first uses 120% of the expected savings, the second 100%. Ask whether releasing electricity for other users or generating 80 additional forecasts better serves the district.
+
+**Replay.** Return to 100 forecasts. Electricity emits 0.4 kg CO₂e/kWh; making the replacement and retiring the old fleet adds 200 kg CO₂e once. Compare the acquisition period with the next period. Then use [Which warning would you buy?](#which-warning-would-you-buy) to ask whether an earlier result changes who gets timely help. Count each computing load only once.
+
+## Which quantum project should we fund?
+
+**City engineer · 10 minutes.** After a flood, six streets A–F need assessment. You have 110 credits and four inspection slots. A conventional survey costs 10 and flags A, B, C, E in order. Adding gravity measurements brings the survey price to 30 and changes the queue to B, E, D. Each excavation costs 25 and closes one street for two days. Choose a queue and write down which streets will remain unverified before opening the inspection records.
+
+**Materials laboratory · 5 minutes, playable separately.** Two candidate materials must each score at least 0.95 within 50 minutes. Conventional software takes 40 minutes each, 20 kWh total and one staff hour. Experimental runs take 25 minutes each, but X needs a retry. The batch uses 24 kWh and two staff hours including the failure. Both final scores are 0.95. Electricity costs 0.5 credits/kWh and labour 20/hour. Would you switch for lower operating costs?
+
+**Facilitator reveal.** Only B and E contain confirmed hazards. Both queues find both. The [trial accounts](earth/README.md#4d10g--quantum-sensing-and-experimental-computing) show that avoiding one clear excavation saves 25 against a survey premium of 20 and cuts closures from eight to six street-days. The laboratory pays 52 instead of 30. Ask each team what evidence, if any, the other team's result supplies for its own decision.
+
+**Replay.** Limit the city to two digs. Which hazard does the conventional queue miss? Now move the hazard at B to F without changing either queue. What would the city learn if it never checked unflagged streets? Separately, tighten the laboratory deadline to 49 minutes. Charge the retry even though X now misses the deadline.
+
+## Who stays through the flood year?
+
+**Research council · 15 minutes.** A flood office can handle one urgent modelling request each year. Five arrive this year. Rank them before allocating four discretionary credits. Each extra request costs one credit. Two university fellows, A and B, each need two credits to stay for a year. Each supervises one student who needs two uninterrupted years before assessment. You may renew both, one or neither. Tell the districts whose requests will expire unanswered.
+
+**Second year.** Only one new request arrives. You have four fresh credits. A lapsed placement cannot be renewed in this exercise. Each eligible student now passes an independent assessment. How many students finish? Would you have allocated the first grant differently knowing the second year's demand?
+
+**Facilitator reveal.** The [two-year comparison](earth/README.md#4d10h--fundamental-science-and-long-term-research) leaves four, two or zero urgent requests unanswered in year one. Renew every remaining fellow and two, one or zero students finish. No team produces a reusable method during the grant. Ask whether training alone justified the forgone modelling work. A completed model is not a count of lives saved.
+
+**Optional archive round.** An earlier grant produced a method independently checked for rivers. Two districts use it for rivers and a third tries it on the coast. How many distinct verified methods were reused? One, even if the current council funded no fellows. Replay with neither student passing, or delegate the flood office and supply its available slots instead. Keep the same budget rules.
+
+## Power by the deadline
+
+**Grid review panel · 15 minutes.** A community needs 1 MW in each of four hours. The terrestrial solar and battery bid covers every hour for 240 credits and 120 kg CO₂e. A space solar bid quotes 200 credits and 100 kg CO₂e before a separate 40-credit disposal provision. It delivers 1 MW in hours two and four only: construction runs late and a later outage interrupts service. Either team can buy up to 1 MW of backup each hour for 80 credits and 400 kg CO₂e per MWh. Which bid would you advance for further review?
+
+**Facilitator reveal.** Both supply 4 MWh with backup. The [hourly comparison](earth/README.md#4d10i--space-infrastructure-and-frontier-energy-research) gives 60 versus 100 credits/MWh and 30 versus 225 kg CO₂e/MWh. Just 1 MWh of potential terrestrial service is forgone during construction. The other backup hour is an outage. Ask why adding the forgone energy as another emissions charge would double count the gap.
+
+**Replay.** Cut available backup to 0.5 MW in hour three. Can the panel still compare prices for the promised service? Then try an orbital bid that delivers 1.5 MW every hour for 160 credits plus disposal. What happens to the excess without storage or another customer? Would a cheaper bid justify overlooking an absent debris plan?
+
+**Independent service round.** A district needs satellite imagery, navigation and communications. Navigation works and a local radio link restores communications. Which service is still missing? Use the gap in [Did the drought ease?](#did-the-drought-ease) without changing the underlying water balance. This round needs no power simulation.
+
 ## Three independent choices
 
 | Setting | Example options | What changes |
