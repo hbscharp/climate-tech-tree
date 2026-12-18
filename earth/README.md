@@ -1419,6 +1419,198 @@ Supply comparable allocated costs and emissions including construction, launch w
 
 Both bids must cover every hour. A shortage in either, missing debris mitigation or unfunded disposal withholds the comparative premium, not the diagnostic evidence. With no delay or outage, 3 MW orbital source each hour and base cost 160, the orbital bid instead costs 50/MWh including provision; 2 MWh are curtailed. Ask which assumptions warrant further investigation. The study creates evidence only: no installed power, launch permission, solar intervention, sea-level change or veto over terrestrial deployment.
 
+### 4D.11a · Carbon charges and household dividends
+
+[4C.7](#4c7--economics-institutions-and-political-philosophy) starts with [P1](../missing/policy-finance.md#p1--carbon-charges-and-revenue-recycling) and household access from P8–P9. Four additions (`fiscal-office`, `levy-ledger`, `payment-access`, `return-ledger` under `earth.`) and 12 relationships bring the catalogue to 624 definitions, 1,162 provenance links and 1,071 relationships touching 593 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_levy.py -v` for the [13 tests](test_levy.py).
+
+**[One levy, two promises](../SCENARIOS.md#one-levy-two-promises).** [levy.py](levy.py) reproduces the [100-home decision](../missing/institutions.md#worked-decision--can-one-carbon-charge-pay-for-two-promises). It isolates the first year of an invented programme at unchanged safe heating service. [Empirical pricing evaluations](https://doi.org/10.1038/s41467-024-48512-w) do not supply a universal annual reduction multiplier. Here only completed work changes heating CO₂.
+
+1. Supply one home record per ID, one ordered offer per applicant and one crew limit. Use scenario slots or residual installer capacity, not both. Skip orders without work authority or cash for the contribution. Each eligible slot means completed work in this fixture. A future dividend cannot finance the upfront share.
+2. Require a charge, inventory evidence, fiscal office and appeals. Substitute post-work tonnes for selected homes. Apply coverage after exemptions, then rate and collection fraction. Unpaid assessments remain arrears, not receipts. The regional inventory is the evidence boundary, not a second quantity to add.
+3. Pay grants once and divide the remainder equally, or specify a fixed dividend. Require payment access. A failed individual delivery reserves that entitlement, not a bonus for reachable neighbours. `outside_limit` is separately authorised funding; draw only the shortfall. A blocked package reports no completed work or payments. Annual settlement assumes grant bridging is available; it does not model in-year borrowing.
+
+| Package at 50 credits/t | Heating t CO₂ | Receipts | Grants | Dividend/home | Outside draw | Net resource cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Charge only | 400 | 20,000 | 0 | 200 | 0 | 0 |
+| 20 retrofits, residual return | 300 | 15,000 | 12,000 | 30 | 0 | 15,000 |
+| Same work, fixed return | 300 | 15,000 | 12,000 | 200 | 17,000 | 15,000 |
+| Only ten can contribute | 350 | 17,500 | 6,000 | 115 | 0 | 7,500 |
+
+**Check both ledgers.** Receipts + outside draw = grants + paid dividends + reserved claims + surplus. Household spending change = paid charge + contribution − fuel saving − received dividend. In the balanced 20-home case, initially low emitters spend 70 more, renovated households 220 more and high emitters still waiting 320 more. Across homes, spending changes + outside draw − reserved claims − surplus equal work costs less fuel savings. This assumes full pass-through, fuel prices equal resource costs and no administration, financing, construction emissions or future tax incidence. Neither cash balances nor tenure establish who is poor. Appeals are a required institution, not yet a simulated queue.
+
+### 4D.11b · Emissions caps and allowance markets
+
+[P2](../missing/policy-finance.md#p2--emissions-caps-and-allowance-markets) adds `earth.registry-custody`, `earth.surrender-mandate` and `earth.allowance-ledger` with ten relationships. Totals: 627 definitions, 1,165 provenance links and 1,081 relationships touching 599 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_allowances.py -v` for the [14 tests](test_allowances.py).
+
+**[Who gets the spare hundred?](../SCENARIOS.md#who-gets-the-spare-hundred)** [allowances.py](allowances.py) settles a supplied annual register, not a price forecast. The cap limits new awards, not necessarily this year's emissions. Require cap rules, custody, surrender authority, independent review and inventory evidence. Use one [direct source](emissions.py) per account in a single region with complete whole tonnes of CO₂, no removals. Exporting the plant's output does not move its territorial obligation. The covered subset is not an extra inventory to add to regional emissions.
+
+The invented heating operator receives 400 free units, while the plant buys 600 at auction for 30 credits each. One unit covers one tonne. Supply heating emissions directly or replace them with the [renovation result](levy.py) for the same year and coverage. Do not import levy receipts or infer that both policies must apply. For a 100-unit trade at 40, the plant spends 22,000 overall, the seller receives 4,000 and the treasury receives only 18,000. Allocating the plant's 600 free instead changes treasury receipts to zero with the same physical inputs.
+
+| Annual replay | Heating t | Plant t | Total t | Closing bank | Retired | Shortfall |
+|---|---:|---:|---:|---:|---:|---:|
+| Before work | 400 | 600 | 1,000 | 0 | 0 | 0 |
+| Sell 100, plant expands | 300 | 700 | 1,000 | 0 | 0 | 0 |
+| Sell 100, plant banks them | 300 | 600 | 900 | 100 | 0 | 0 |
+| Heating operator cancels 100 | 300 | 600 | 900 | 0 | 100 | 0 |
+| Plant expands without buying | 300 | 700 | 1,000 | 100 | 0 | 100 |
+
+**Closing rules.** Free + auctioned ≤ cap. Execute uniquely referenced transfers in order against existing holdings. Surrender against current tonnes plus outstanding obligations before allowing voluntary retirement. Bank remaining units or expire them if carry-forward is disabled. Across all accounts, opening bank + new awards = surrendered + retired + expired + closing bank. Unissued units never enter holdings. A deficit remains a breach even when another account has enough spare units. A later make-good surrender does not add those tonnes to the new year's inventory.
+
+**Second year.** Pass `previous` from the preceding year for the same region and roster; omit only for a fresh run with no opening bank or debt. If heating banks 100 in year one and sells 200 in year two (100 old and 100 newly spare), the plant can emit 800 alongside heating's 300 with 1,000 new awards. Cumulative emissions are 900 + 1,100 = 2,000. Reducing second-year awards to 900 still permits 1,000 with the opening bank. These are conditional behaviours, not predictions. Cancellation removes permission, not atmospheric CO₂. The climate budget still follows physical emissions. Penalty pricing, market clearing, leakage and strategic responses remain outside this settlement fixture.
+
+### 4D.11c · Performance standards and phase-out schedules
+
+[P3](../missing/policy-finance.md#p3--performance-standards-and-phase-out-schedules) adds `earth.heating-enforcement`, `earth.heating-compliance` and `earth.heater-remedy` with ten relationships. Totals: 630 definitions, 1,169 provenance links and 1,091 relationships touching 604 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_phaseout.py -v` for the [14 tests](test_phaseout.py).
+
+**[A deadline is not a heater](../SCENARIOS.md#a-deadline-is-not-a-heater).** [phaseout.py](phaseout.py) compares one pre-winter round under three rules. The regional office needs a schedule, an asset register and delivery staff. It reviews existing equipment and applications for corrective work or natural replacement, not a market for voluntary early purchases. The deadline applies from the start of the named year. In this illustrative fixture, a 2035 boiler with a 25-year life stops at the start of 2060. This hard stop is an assumption, not a failure prediction.
+
+| Rule from 2050 | Treatment of the working boiler | Service years lost to replacement |
+|---|---|---:|
+| Sales restriction | Keep it; block a new restricted unit at expiry | 0 |
+| Mandatory retirement, replacement completed | Remove the restricted unit in 2050 | 10 |
+| Performance limit of 0.125 kg CO₂e/kWh of heat delivered | A conversion delivering 6 kWh with 0.75 kg passes at the threshold and keeps the original end date | 0 |
+
+**Two queues.** Inspect in declared priority order, skipping expired equipment and active exceptions. A dated exception includes its start but excludes its end. It neither renews a heater nor waives a new sale restriction. Unvisited in-scope homes are unchecked, not compliant. Process applications in filing order only for expired equipment and detected breaches. A site short of funds does not consume an installation slot. Use available installer slots from a supplied record or a linked schedule, never both. Site funds are already allocated; no borrowing or grant is implied. Unresolved breaches continue operating unless a stop order is explicitly enforced. Count stranded years only on actual early replacement, not on a notice or temporary shutdown.
+
+**Commissioning and service.** Test the same heat requirement before and after work. A failed conversion still costs money and incurs embodied emissions. With zero delivery there is no passing intensity result. Commissioning tests are included in the work slot, separate from initial inspections. A passing equipment classification does not guarantee adequate heat. For a one-hour 6 kWh thermal requirement, a heat pump with COP 3 and a 1 kW feeder delivers only 3 kWh. `Reading.electric` takes [heat_hours](heating.py) results instead of a second load estimate. Use matched, preallocated feeder limits and a common electricity factor. Never apply a separate policy savings multiplier.
+
+The fixture reports unmet heat, not indoor temperature or health outcomes. Keep test-period operating kg CO₂e separate from one-time embodied kg CO₂e. Do not infer lifecycle savings from one cold hour. For a new round, carry forward each resulting heater with refreshed service observations and supply the new year's inspections, orders and exceptions. The fixture does not persist legal cases or simulate appeals.
+
+### 4D.11d · Development banks, guarantees and currency risk
+
+[P4](../missing/policy-finance.md#p4--development-banks-guarantees-and-currency-risk) adds `earth.development-mandate`, `earth.development-capital`, `earth.project-appraisal`, `earth.development-funding` and `earth.finance-outcomes`. Eleven relationships bring the catalogue to 635 definitions, 1,175 provenance links and 1,102 relationships touching 611 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_finance.py -v` for the [16 tests](test_finance.py). [ETS #189 and #244](../missing/ets-institutions.md) and [Mazzucato and Semieniuk](https://doi.org/10.1016/j.techfore.2017.05.021) motivate tracking who bears risk at each stage. The figures below are invented.
+
+**[Who carries the currency risk?](../SCENARIOS.md#who-carries-the-currency-risk)** [finance.py](finance.py) separates the decision to commit funds from subsequent draws, delivery and repayment. `commit` requires a regional mandate, capital and local appraisal. Public loans also require public lending authority; private guarantees require guarantee terms. Neither is mandatory for privately funded construction. Reject the whole proposed package if public cash, private lending or maximum guarantee authority is insufficient. Each offer covers one project's local gap, not its full cost on top of existing funds.
+
+| Instrument for a 1,000-credit gap | Public cash at draw | Private loan | Public contingent ceiling | What the public receives |
+|---|---:|---:|---:|---|
+| Direct investment | 1,000 | 0 | 0 | Public project, subject to delivery |
+| Grant | 1,000 | 0 | 0 | No loan claim |
+| Development loan | 1,000 | 0 | 0 | Claim on principal and interest |
+| 80% guarantee | 0 | 1,000 | 800 | No private loan repayments |
+
+`settle` takes one observed outcome per approval. Undrawn offers lapse. Cash available for repayment is local cash after operations, not gross tariffs. One payment is due at a common maturity; simple interest = translated principal × annual rate × years. Foreign principal is multiplied by the ratio of closing to opening local price of foreign currency. Pay interest first. A guarantee covers a share of unpaid principal only, capped at the same share of original local principal. No refinancing, fees, hedging, public funding costs, asset valuation or later recoveries are modelled.
+
+**One year, 10% interest, 1,200 available.** A local loan requires 1,100. If foreign currency costs 50% more, foreign debt requires 1,500 principal + 150 interest. The borrower pays 150 interest and 1,050 principal. The 450 principal shortfall is measured at maturity, not a 450 reduction from the original 1,000 cash advance. A public lender receives 1,200 but misses 450 of its translated claim. For a guaranteed private loan the public call is 360 and the lender retains 90 of uncovered principal if paid in full. A functioning project can default.
+
+**Correlated calls.** Two such guarantees require 2,000 private lending and 1,600 authorised exposure. With 500 liquid after advances, simultaneous calls of 720 receive 250 each before any public loan repayments. Preserve the unpaid 220 as obligations. The private principal gap of 400 includes that 220; do not add it twice. Closing cash = initial capital − drawn grants, investment and public loans − payouts + public repayments. Cash is not net worth.
+
+**Delivery boundary.** Supply matched functioning records from a physical model or a scenario, never both. Include `neighbours` outside the portfolio when work competes for a shared crew. In the [heating round](phaseout.py), a one-credit grant closes A's 999-to-1,000 gap. With one installer, A replaces B in the queue: one additional, one displaced, zero net change. The outcome comparison is conditional on the supplied baseline, not proof of causation. Do not infer energy, service or emissions from a funding approval.
+
+### 4D.11e · Long-term contracts, green bonds and procurement
+
+[P5](../missing/policy-finance.md#p5--long-term-contracts-green-bonds-and-procurement) adds `earth.bond-issue`, `earth.bond-ledger`, `earth.tender-spec` and `earth.contract-ledger`. Eleven relationships bring the catalogue to 639 definitions, 1,180 provenance links and 1,113 relationships touching 616 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_procurement.py -v` for the [16 tests](test_procurement.py). All quantities in [What did the green bond buy?](../SCENARIOS.md#what-did-the-green-bond-buy) are invented.
+
+**One debt, multiple uses.** [procurement.py](procurement.py) keeps borrowing independent of purchasing. `bond` requires agreed terms and takes cumulative draws at one review date, not incremental spending to add to earlier snapshots. A five-year issue of 100,000 credits at 4% pays 4,000 in each of the first four years and 104,000 in the fifth. Total scheduled payments are 120,000 even if construction slips. No amortisation, fees or interest on unused cash here.
+
+| Designated use | Allocated | Drawn | New MW | New MW without issue |
+|---|---:|---:|---:|---:|
+| Refinance existing plant | 40,000 | 40,000 | 0 | 0 |
+| Solar expansion | 35,000 | 30,000 | 3 | 1 |
+| Waiting for connection | 25,000 | 10,000 | 0 | 0 |
+
+Nothing remains unallocated, yet 20,000 is unspent. Refinancing replaces existing borrowing, not equipment. Supply verified commissioning and a matched baseline: three new MW here, two above the alternative. The snapshot does not calculate net government indebtedness, lifecycle savings or certify a green label. If a bond finances an invoice, record that payment as a draw under the corresponding use, not another project cost or a second loan.
+
+**Annual steel lots.** `award` requires a published specification, procurement staff and independent review, not bond funding. Rank prequalified bids for the same terms by unit price at the declared reference index, breaking ties by supplier ID. The indexed price is base × (1 − indexed share + indexed share × index). At index 1, a half-indexed bid of 10 beats a fixed 11; an unqualified 5 is ineligible. At realised index 1.4, the winner charges 12. Replaying the tender with a different reference index is a separate decision, not a retrospective switch.
+
+`review` takes one unique lot record per elapsed year per contract, including zero offers. Partition needs and supplier output before replay; no backlog or substitution. Annual order = demand bounded by the floor and ceiling. The buyer must take conforming deliveries up to that order, but owes nothing on missing, late, off-spec, unverified or over-limit lots. With a floor of 80 t, ceiling of 100 t, need of 60 t and 80 accepted at 12, the invoice is 960 for 60 useful and 20 surplus tonnes. At 0.4 t CO₂e/t, all 80 count towards the accepted footprint of 32 t CO₂e. Two remaining years imply 160 t of minimum orders, not an unconditional payable. Supplier concentration is the largest share of accepted tonnes across lots, undefined before acceptance.
+
+**Industrial replay.** Replace supplied offers with [conversion](transition.py) output, using only `new_t` from the qualified line. With 100 t orders each year, old production through year one, qualification in year two and grid connection in year three, only 100 of 300 t qualify. At index 1, invoice 1,000. The accepted 40 t CO₂e are already included in the plant's 240 t CO₂e including old output. Do not add them again or erase emissions of rejected production. No automatic plant investment, financing approval or avoided emissions follow from a signed contract.
+
+### 4D.11f · Utility governance and electricity tariffs
+
+[P6](../missing/policy-finance.md#p6--utility-governance-and-electricity-tariffs) adds `earth.network-costs`, `earth.customer-representation`, `earth.utility-settlement` and `earth.tariff-evidence`. Eleven relationships bring the catalogue to 643 definitions, 1,186 provenance links and 1,124 relationships touching 621 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_tariffs.py -v` for the [15 tests](test_tariffs.py). [ETS #276](../missing/ets-institutions.md) motivates comparing grid access, pricing and reliability; the numbers here are illustrative, not South African tariff data.
+
+**[Who pays for the wires?](../SCENARIOS.md#who-pays-for-the-wires)** [tariffs.py](tariffs.py) requires a utility mandate, an adopted tariff, audited costs, independent review and customer representation. Ownership confers no price or dispatch bonus. Settle two aligned one-hour readings at 1 credit per imported kWh for energy, plus one of four network tariffs. Operations cost 10 and maintenance needs 6. All four rates bill 16 for the network before arrears. Bills below include energy.
+
+| Household | Day / evening imports (kWh) | Fixed | Usage | Individual peak | Time of use |
+|---|---|---:|---:|---:|---:|
+| Renter | 1 / 1 | 6 | 4 | 3.6 | 3.8 |
+| Rooftop solar | 0 / 3 | 7 | 6 | 7.8 | 8.1 |
+| Rural home | 2 / 2 | 8 | 8 | 7.2 | 7.6 |
+| EV household | 4 / 3 | 11 | 14 | 13.4 | 12.5 |
+
+The network charges are 4 per connection, 1 per imported kWh, 1.6 per kW of individual maximum imports, or 0.1 daytime and 1.7 evening per imported kWh. Mixed rates are additive. The solar home also serves 2 kWh locally. Individual peaks sum to 10 kW, but simultaneous gross imports peak at 9 kW. This is not a feeder flow calculation: exports, losses and network topology matter.
+
+**Cash and access.** Each household pays up to its available bill budget. The renter has 5 credits and the others 20 each. Under fixed charges the utility collects 31 of 32, pays 16 for energy and 10 for operations, leaving 5 for maintenance. A 3-credit fixed charge plus 4 in actual public funding restores full collection. Energy costs and export proceeds pass through at matching market prices. A net credit is paid out, not counted as negative arrears. Network cash = collections − payouts + public payment − net energy settlement. Report the full balance separately from the maintenance gap. No automatic disconnection, repair, capital investment or future outage is inferred.
+
+**Physical replay.** Supply meter records or replace them with `MeterHour.from_grid` using matched input and output from [a dedicated household bus](reliability.py), not shared district totals. Use one net exchange direction per hour. Onsite supply is energy actually serving load. A connected account retains its fixed charge through outages, even when islanded. An unconnected household owes no network bill and is counted separately from outage hours. Record unmet energy in either case; zero imports alone do not establish deprivation or adequate service.
+
+- Add 2 kWh of daytime self-supply at the rural home: usage-based receipts fall by 2 with the evening peak still 9 kW and no unserved load.
+- Separately, use [consented rescheduling](flexibility.py) to move 1 kWh of EV charging from evening to day. Total imports stay at 16 kWh, the peak falls to 8 kW and the time-of-use bill for that home falls to 10.9. The resulting 1.6 maintenance gap assumes unchanged short-run costs, not a claim that peak reduction has no future investment value.
+
+### 4D.11g · Cooperative and community ownership
+
+[P7](../missing/policy-finance.md#p7--cooperative-and-community-ownership) adds `earth.ownership-register`, `earth.ownership-advice` and `earth.ownership-evidence`. Ten relationships bring the catalogue to 646 definitions, 1,189 provenance links and 1,134 relationships touching 626 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_ownership.py -v` for the [16 tests](test_ownership.py).
+
+**[Whose wind farm?](../SCENARIOS.md#whose-wind-farm)** [ownership.py](ownership.py) compares one all-equity project and one sales period. The invented accounts isolate distribution, not investment returns over the turbine's lifetime. `form` requires a recognised ownership register and access to advice. Resident subscriptions also require cooperative finance and governance terms. Preserve all households, including unsuccessful applicants and those who do not apply. Distinguish ineligibility, a request below the minimum and insufficient cash. Do not silently fill a shortfall or ration excess subscriptions.
+
+The project needs 1,000 credits. A and B subscribe 750 and 250. C applies for the minimum 100 but has only 60 available; D does not apply. A 200 construction overrun calls for another 150 and 50 respectively. With 275 available in total, B falls 25 short. A blocked proposal cannot fund the gap from future dividends. Construction contributions and calls are separate from recurring income.
+
+**Cash distribution.** Take 125 kWh delivered at 2 credits/kWh, pay 50 in operating costs, then reserve 40 for project maintenance. Distribute the remaining 160. A benefit fund here pays all four households equally before the residual is split by capital share.
+
+| Arrangement | A | B | C | D | Municipality | External investor | Local distributions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Outside owner | 0 | 0 | 0 | 0 | 0 | 160 | 0 |
+| Outside owner, 25% fund | 10 | 10 | 10 | 10 | 0 | 120 | 40 |
+| Municipality | 0 | 0 | 0 | 0 | 160 | 0 | 160 |
+| Cooperative | 120 | 40 | 0 | 0 | 0 | 0 | 160 |
+| Cooperative, 25% fund | 100 | 40 | 10 | 10 | 0 | 0 | 160 |
+| Mixed: A 50%, town 25%, external 25% | 80 | 0 | 0 | 0 | 40 | 40 | 120 |
+
+`ballots=None` applies agreed terms. Otherwise supply the complete eligible resident roll with yes, no or explicit abstention. A strict majority of that roll must approve the proposed fund; ties leave all distributable cash with owners. The roll comes from the charter, not subscription weights. This decision does not approve siting or confer consent on behalf of others.
+
+**Service boundary.** Supply delivered energy or use [transfer_hour](pilot.py) once: 150 kWh offered through a 125 kW lossless corridor for one hour yields at most 125 kWh. No transfer capacity means no sales here. At 40 kWh delivered, only 30 can be reserved; report a 10 reserve gap and no distributions. A reserve is not a completed repair or a second network maintenance budget. [Tariff accounts](tariffs.py) can supply each household's separate bill and service record. `bill_less_income` is a comparison, not a bill adjustment or arrears payment. Do not credit the wind sale twice, infer reliability from ownership or grant islanding capability. Local distributions count households and the municipality, excluding reserves, external payouts and unmodelled local wages or taxes.
+
+### 4D.11h · Essential services and household income protection
+
+[P8](../missing/policy-finance.md#p8--essential-services-and-household-income-protection) adds `earth.service-needs`, `earth.emergency-supply` and `earth.benefit-evidence`. Twelve relationships bring the catalogue to 649 definitions, 1,194 provenance links and 1,146 relationships touching 631 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_benefits.py -v` for the [15 tests](test_benefits.py).
+
+**[Paid but still without power](../SCENARIOS.md#paid-but-still-without-power).** [benefits.py](benefits.py) tests one essential service: prepaid electricity over consecutive one-hour intervals. Use a population needs register, not the utility's customer list. This is an alternative to [postpaid settlement](tariffs.py), not a second purchase of already billed electricity. Income determines eligibility; cash after other commitments determines what can be bought. All numbers are invented.
+
+| Home | Income | Opening electricity cash | Basic + medical kWh each hour | Retail supply | Enrolment |
+|---|---:|---:|---:|---|---|
+| A | 100 | 0 | 1 + 0 | 1 kWh/h | Online |
+| B | 101 | 1 | 1 + 0 | 1 kWh/h | Online |
+| C | 80 | 0 | 1 + 1 | 2 kWh/h | Online |
+| D | 60 | 0 | 1 + 0 | No account | Offline |
+
+Two hours at 2 credits/kWh, four processing slots, zero administration cost and payment before hour one. Targeting uses income ≤ 100, a 4-credit allowance and an extra 4 for C. Direct provision below has a separate physical budget of 1 kWh each hour, priority D, C, A, B.
+
+| Policy | Paid | Fully served household-hours / 8 | Unmet kWh | Medical power interruption hours |
+|---|---:|---:|---:|---:|
+| Universal 4 each | 16 | 5 | 4 | 1 |
+| Targeted + supplement | 16 | 4 | 3.5 | 0 |
+| Targeted + supplement + direct provision | 16 | 6 | 1.5 | 0 |
+
+B has one more credit of income than A but loses four in support. Half a kWh is useful without meeting the hourly minimum. C spends the universal allowance in the first hour, with no automatic rationing across time. D can receive cash offline but cannot purchase power here. Moving B ahead of D in emergency dispatch changes who receives complete service even when total direct supply is unchanged.
+
+**Delivery sequence.** Require a service entitlement, needs record, staff and appeal rights. Cash requires payment access; direct supply requires emergency capability. Reserve all promises plus the cost of processed cases before admitting a plan. Missing routes and staff queues leave protected claims, not spare funding. `payment_hour=0` is timely; later payment cannot restore earlier service. Unresolved claims and arrivals outside the window stay reserved. Appeals are an institutional prerequisite, not an implemented case-resolution system.
+
+Use preallocated retail limits or replace them with a matched, dedicated [grid dispatch](reliability.py) offer. Unbought supply is not household consumption. No reallocation of retail headroom is assumed. Dispatch a separate reachable emergency pool to residual demand once in declared priority order, independent of financial eligibility. Unused emergency capacity expires hourly. Within each home protect medical loads first. [Continuity](recovery.py) tracks device power interruptions, not device operation or health outcomes. Full electricity service alone establishes neither safe indoor temperatures nor adequate meals. Those require separate physical observations.
+
+### 4D.11i · Rental incentives and renovation finance
+
+[P9](../missing/policy-finance.md#p9--rental-incentives-and-renovation-finance) completes P1–P9. `earth.tenancy-record`, `earth.rental-programme` and `earth.tenancy-outcomes` add three definitions and twelve relationships. Totals: 652 definitions, 1,199 provenance links and 1,158 relationships touching 634 definitions. Run `.venv/Scripts/python.exe -m unittest discover -s earth -p test_rentals.py -v` for the [15 tests](test_rentals.py). [Social Psych](../retrospective/social-psych.md) motivates checking actual costs after the first winter. Evidence about perceived fairness does not supply a political support multiplier.
+
+**[Who keeps the savings?](../SCENARIOS.md#who-keeps-the-savings)** [rentals.py](rentals.py) models one allocation round and a matched winter billing period. All figures are illustrative. `schedule` requires agreed terms, original tenancy records, delivery staff and appeal rights. Freeze priority before seeing results. Require owner approval and tenant agreement separately. Check site-specific owner cash, then remaining grant and repayable credit budgets. Reserve one [B7 crew slot](../missing/building-envelope.md#b7--prefabricated-deep-retrofits) and one inspection per job; deferred applications consume neither. Use residual capacity after competing work, not another pool of installers.
+
+**Capital account.** Work costing 10,000 credits uses a 4,000 grant, 3,000 owner cash and a 3,000 interest-free advance. Approved [development finance](finance.py) can replace an assumed funding source; never add the same principal twice. `review` assumes selected installations went ahead, including those that fail inspection. Unsold property leaves the advance outstanding but not due. At sale, recover at most the principal from available sale cash. With 2,200 recoverable, 800 remains overdue. The grant is not a loan, repayment is not a tenant saving and later recoveries do not fund earlier orders. These are alternative snapshots, not a rolling mortgage ledger.
+
+**Two comparisons.** For the renovated address compare measured energy and operating emissions, including failed inspections. For the original household compare rent plus bills, payment shortfalls and occupied hours outside the comfort band. Match weather, duration, occupancy and service boundaries. Use a supplied bill or the [tariff result](tariffs.py) once; do not infer energy or comfort from price alone. The example assumes the tenant pays energy and applies up to 1,000 credits to rent and bills; the remaining gap is modelled new arrears, not a prediction of eviction.
+
+| Original household | Rent | Bill | Total | Change | New arrears | Uncomfortable hours |
+|---|---:|---:|---:|---:|---:|---:|
+| Before | 800 | 200 | 1,000 | — | 0 | 30 |
+| Stays, rent rises 120 | 920 | 100 | 1,020 | +20 | 20 | 5 |
+| Stays, rent rises 100 | 900 | 100 | 1,000 | 0 | 0 | 5 |
+| Stays, enforced 50 limit | 850 | 100 | 950 | −50 | 0 | 5 |
+| Moves to another home | 900 | 180 | 1,080 | +80 | 80 | 40 |
+
+The original building falls from 500 to 250 kWh and 100 to 50 kg CO₂e in every replay. A 50-credit increase limit follows the dwelling: a recorded 120 rise flags 70 excess, not an automatic refund. Appeals are required, not simulated. Retention and any destination observation are supplied separately. A move does not establish its cause. Missing destination data stay unknown, never replaced by the incoming tenant's bill. Do not sum the new address into the original building's savings.
+
+**One crew.** Another dwelling starts at 400 kWh and 65 uncomfortable hours. With the same post-work 250 kWh and five uncomfortable hours, choosing it first saves 150 rather than 250 kWh but restores 60 rather than 25 comfortable hours if the original tenant stays. Treat this as a retrospective comparison of queues, not knowledge available before commissioning.
+
 ## Executable boundary
 
 [The pilot](pilot.py) evaluates regional start requirements and reserves one unit of each requested crew capability for the whole interval, in request order. It checks site suitability, funding and permission independently. A blocked request reserves nothing. Unsupported start consumption or non-regional reservations are rejected rather than silently ignored. Project `produces` edges must name commissioning, not start. Policies, research outputs and commissioning effects remain descriptive; the pilot does not mutate a region automatically. `consumes` is reserved for later stock accounting; no consumption rule runs in this pilot.

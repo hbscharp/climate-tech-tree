@@ -269,6 +269,96 @@ Before seeing the result, name a priority, choose an investment and predict **wh
 
 **Independent service round.** A district needs satellite imagery, navigation and communications. Navigation works and a local radio link restores communications. Which service is still missing? Use the gap in [Did the drought ease?](#did-the-drought-ease) without changing the underlying water balance. This round needs no power simulation.
 
+## One levy, two promises
+
+**Council budget meeting · 15 minutes.** Sixty homes emit 2 tonnes of heating CO₂ each; forty emit 7 each. Everyone stays warm. At 50 credits per tonne, how much can the council return equally to all 100 homes? Assume full collection and no other changes. Announce the dividend before opening the renovation proposal.
+
+**Second briefing.** Crews can renovate 20 of the 40 high emitters before winter. Each falls to 2 tonnes, costs 1,000 credits and saves 250 in fuel purchases this year. The grant is 600; the occupant must contribute 400 upfront. Choose a smaller dividend or request outside funds to keep your announcement. Ask a renovated household and a neighbour still waiting to compare their first-year spending changes against no policy.
+
+**Facilitator reveal.** The [two ledgers](earth/README.md#4d11a--carbon-charges-and-household-dividends) show why keeping the 200-credit dividend takes 17,000 outside credits: grants cost 12,000 and receipts fall by 5,000. Returning only the remainder pays 30 each. The renovated household spends 100 + 400 − 250 − 30 = 220 extra; the waiting neighbour spends 350 − 30 = 320 extra. Both plans use the same crews and save the same fuel.
+
+**Replay.** Thirty applicants have only 399 credits available. Can a year-end dividend help them sign today? Ten completions leave 350 tonnes and a 115-credit dividend. Ask whether a larger dividend means the policy worked better. Then restore all 20 completions and interrupt one payment route: reserve the missing 30 or deliver it offline, never both. For a smaller game, supply available crew slots rather than running construction scheduling.
+
+## Who gets the spare hundred?
+
+**Heating operator, plant manager and registrar · 15 minutes.** The region issues 1,000 allowances, each covering one tonne of CO₂. Heating receives 400 free and the plant buys 600 at auction for 30 credits each. Both previously emitted exactly their allocations. Supply the [renovation](#one-levy-two-promises) result or simply hand the heating team a card showing 300 tonnes this year. The plant offers 40 credits each for the spare 100. Should heating sell, bank or cancel them?
+
+**Separate decisions.** Before revealing the plant's emissions, record whether the trade happened. Then give the plant either a 600-tonne or a 700-tonne production card. Each operator must surrender its own allowances. Who receives the auction money? Who receives the sale proceeds? Can the region meet its aggregate target while one operator is in breach?
+
+**Facilitator reveal.** The [registry replay](earth/README.md#4d11b--emissions-caps-and-allowance-markets) gives the treasury 18,000 and, if sold, heating 4,000. The plant's output determines whether regional emissions are 900 or 1,000 tonnes. At 700 without a trade, the plant owes 100 units even if heating holds 100 spare. At 600, cancelling spare units prevents later use but does not remove another 100 tonnes from the air.
+
+**Replay.** Start from 900 tonnes with heating banking 100. Issue the same awards next year. Heating again emits 300, sells all 200 spare units and the plant emits 800. Compare the two-year sum with two years of 1,000. Then cut the new free allocation to 300: how much can the plant now emit without a breach? Keep the opening bank.
+
+## A deadline is not a heater
+
+**Housing office · 15 minutes.** Four homes A–D each have a restricted boiler installed in 2035 with 25 years of life. In 2050, choose between banning new sales and requiring retirement. You can inspect three homes in alphabetical order and replace one heater. All four apply in that order. Each replacement costs 1,000 credits. A has 999; B, C and D each have 1,000. Who gets a replacement? Who is still waiting, and whose compliance is unknown?
+
+**Facilitator reveal.** A sales ban leaves the working boilers in place until 2060 in this exercise. Under the retirement rule, A cannot pay, B replaces a boiler with ten years left, C lacks an installer and D is unchecked. If unresolved boilers keep running, three still burn fuel. If inspectors shut down A and C, how will those families stay warm? Revisit the [household contribution problem](#one-levy-two-promises).
+
+**Cold-hour replay.** Each home needs 6 kWh of heat in one hour. B's approved heat pump supplies three units of heat per unit of electricity but has only 1 kW of feeder capacity. The [commissioning test](earth/README.md#4d11c--performance-standards-and-phase-out-schedules) leaves B short by 3 kWh of heat. What changes if the feeder can supply 2 kW? Do not count a cold home as an efficiency improvement.
+
+**Policy replay.** Give A an exception through the end of 2050. Who can now be inspected, and what happens in 2051? Alternatively, set a performance limit of 0.125 kg CO₂e per kWh of delivered heat. A conversion supplies all 6 kWh with 0.75 kg CO₂e. Does it qualify, and when will the converted boiler still need replacement?
+
+## Who carries the currency risk?
+
+**Development bank, utility and private lender · 15 minutes.** A grid project needs 1,000 local credits. It will have 1,200 available after operating expenses at the end of year one. Choose a public grant, a local development loan or a private foreign loan with an 80% public guarantee. Both loans charge 10% for one year. The guarantee covers unpaid principal, not interest, and pays at most 800 local credits. Who advances the money? What would you record as public expenditure today?
+
+**Shock card.** The project works as planned, but one unit of foreign currency now costs 50% more in local credits. Tariffs have not changed. Calculate debt service in local credits, paying interest first. Would granting the loan directly in foreign currency instead protect the borrower?
+
+**Facilitator reveal.** The [settlement](earth/README.md#4d11d--development-banks-guarantees-and-currency-risk) requires 1,100 locally or 1,650 on foreign debt. The foreign borrower pays 150 interest and 1,050 principal. The guarantee calls for 360 of the missing 450, leaving 90 with the lender if paid. The guarantee shifts the loss; it does not reduce the borrower's bill. A foreign public loan leaves the public lender with the full shortfall.
+
+**Replay.** Two utilities suffer the same shock. The guarantor has 500 liquid credits and cannot borrow today. Divide the 720 in calls proportionally. What remains unpaid? Separately, revisit [A deadline is not a heater](#a-deadline-is-not-a-heater). Give A one extra credit and keep one installer. Who gains, who waits, and how many more homes have working replacements? Repeat with a second installer.
+
+## What did the green bond buy?
+
+**Treasury team · 10 minutes.** Issue 100,000 credits for five years at 4% annual interest, repaying principal at maturity. Allocate 40,000 to refinancing, 35,000 to solar expansion and 25,000 to a site awaiting grid connection. Draw 40,000, 30,000 and 10,000 respectively. Only the expansion opens: 3 MW, of which 1 MW would have opened anyway. Report unallocated and unspent funds, additional capacity and the final year's payment.
+
+**Independent purchasing team · 10 minutes.** Tender three annual steel deliveries, minimum 80 and maximum 100 tonnes each. Require verified intensity at most 0.5 t CO₂e/t and on-time, conforming steel. An unqualified mill bids 5 credits/t. Two qualified bids are fixed at 11 or half-indexed at 10. Choose at the published index of 1 before opening the next card. No borrowing is required for this round.
+
+**Shock card.** The index rises to 1.4, so the indexed half of the price rises 40%. You need only 60 tonnes. The winner offers 80 conforming tonnes at 0.4 t CO₂e/t. How much is payable? How many tonnes remain surplus? Replay with the same lot arriving late, or without verified emissions.
+
+**Facilitator reveal.** The [two ledgers](earth/README.md#4d11e--long-term-contracts-green-bonds-and-procurement) show zero unallocated, 20,000 unspent, 2 additional MW and 104,000 due in year five. The indexed winner charges 12 per tonne. Pay 960, including 240 for the 20 surplus tonnes. Two future minimum orders total 160 tonnes. A failed delivery earns no invoice under these terms. For an industrial replay, order 100 tonnes each year but delay the qualified line's grid connection until year three. Which promised revenues can the [development bank](#who-carries-the-currency-risk) safely rely on?
+
+## Who pays for the wires?
+
+**Utility board and household representatives · 15 minutes.** Operations need 10 credits and maintenance needs 6. Energy costs a separate 1 per imported kWh. Daytime and evening imports in two one-hour periods are 1/1 for a renter, 0/3 for a solar home, 2/2 for a rural home and 4/3 for an EV household. The solar home serves another 2 kWh locally. Choose a network tariff before learning who can pay.
+
+**Rate cards.** Charge 4 per connection, 1 per imported kWh, 1.6 per kW of each customer's own peak, or 0.1 per daytime kWh and 1.7 per evening kWh. Calculate each bill including energy. Is the sum of customer peaks the same as the network peak?
+
+**Facilitator reveal.** All four [tariffs](earth/README.md#4d11f--utility-governance-and-electricity-tariffs) bill 16 for the wires. The renter has only 5 credits available, everyone else 20. The fixed tariff leaves 1 unpaid and only 5 for maintenance after energy and operations. Try a 3-credit connection charge and a public payment of 4. Who now carries the cost?
+
+**Independent replays.** Under usage pricing, give the rural home 2 kWh of daytime rooftop supply. What happens to maintenance funding and evening demand? Reset, then shift 1 kWh of EV charging from evening to day under time-of-use pricing. Compare the new peak with the cash available. Finally, ask how you would distinguish a home using solar during an outage from one simply going without electricity. Supply the meter cards directly or link a household electricity simulation, never both.
+
+## Whose wind farm?
+
+**Town meeting · 15 minutes.** A wind farm needs 1,000 credits. In a cooperative, household A can invest 750 and B can invest 250. C wants the minimum share of 100 but has only 60. D does not apply. An outside developer offers a quarter of distributable income to a fund shared equally by all four homes. The municipality could instead own the whole project. Decide what matters most: local income, the number of households receiving it, or control over the project.
+
+**Sales card.** The farm delivers 125 kWh at 2 credits/kWh. Pay 50 in operating costs and reserve 40 for maintenance before distributing income. Compare the three proposals. Now let the cooperative vote on the same 25% fund. A votes no; B, C and D vote yes. First count only members, then let each household vote. Who changes the outcome?
+
+**Facilitator reveal.** The [distribution table](earth/README.md#4d11g--cooperative-and-community-ownership) gives A and B 120 and 40 under the cooperative. A tied member vote fails. A resident majority passes the fund, changing household receipts to 100, 40, 10 and 10. The outside developer distributes only 40 locally but reaches every home. The municipality retains 160 without promising any household a payment.
+
+**Replay.** Construction costs rise by 200 before the first sale. Investors must cover the increase in proportion to their shares. A has 900 total and B has 275. How much is missing? Separately, hold financing fixed and cut delivered energy to 40 kWh. Can anyone still receive a dividend? For a linked round, bring in [Who pays for the wires?](#who-pays-for-the-wires) and ask whether paying a non-member 10 credits changes an outage already recorded at their home.
+
+## Paid but still without power
+
+**Service agency · 15 minutes.** You have 16 credits for a two-hour emergency. Electricity costs 2 credits/kWh. Four homes each need 1 kWh per hour; C also needs 1 kWh per hour for medical equipment. A, B and C can buy their full needs. D can collect cash offline but has no utility account or retail electricity supply. In A–D order, incomes are 100, 101, 80 and 60. Only B starts with electricity money: 1 credit.
+
+**Choose a policy.** Pay 4 to everyone, or pay 4 to each home with income at or below 100 plus an extra 4 to C. Pay before the first hour. Each home buys what it can for the current hour, powering medical equipment first. Count fully served household-hours, unmet kWh and medical interruptions separately. Who is worse off at income 101 than at 100?
+
+**Facilitator reveal.** The [service comparison](earth/README.md#4d11h--essential-services-and-household-income-protection) shows five of eight household-hours fully supplied under universal support and four under targeting. Targeting cuts unmet electricity from 4 to 3.5 kWh and prevents C's second-hour medical power interruption. Both policies pay 16. Which outcome would you prioritise?
+
+**Replay.** Under targeting, give responders a separate 1 kWh each hour, allocated after household purchases. Try D first, then B first. Does the same total conceal a different household losing service? Separately, delay A's payment until hour two or close D's offline desk. Distinguish late payment, an outstanding entitlement and an electricity shortage. A cash-only game can use supplied grid limits; a linked game can replace those limits with actual available power.
+
+## Who keeps the savings?
+
+**Tenant, landlord and housing office · 15 minutes.** A household has 1,000 credits for a winter month's rent and energy. It pays 800 in rent and 200 for energy. The landlord can contribute 3,000 towards a 10,000 renovation. The council offers a 4,000 grant and a 3,000 advance repayable on sale. Both parties must agree. Negotiate a permitted rent increase before revealing the winter bills.
+
+**First winter.** The building uses 250 instead of 500 kWh. Its bill falls to 100 and uncomfortable occupied hours fall from 30 to five. The landlord charges 920 rent. Is the household better off? Compare an increase limit of 50 that is respected with the same limit that is ignored. How much would the tenant challenge? If only 2,200 is recoverable when the building sells, what remains due to the council?
+
+**Facilitator reveal.** The [two comparisons](earth/README.md#4d11i--rental-incentives-and-renovation-finance) give 1,020 combined costs at the observed rent and 950 if the limit is respected. The excess rent is 70. The unpaid advance balance is 800. Now reveal that the original household moved and pays 900 rent plus 180 for energy elsewhere, with 40 uncomfortable hours. Which results belong to the building, and which to the original residents?
+
+**One-crew replay.** Choose between the first home and a second using 400 kWh with 65 uncomfortable hours. Both tenants want work and would stay. Reveal afterwards that both renovations would reach 250 kWh and five uncomfortable hours. Which allocation saves more energy? Which restores more comfortable hours? Repeat with no inspector available or with the original tenant's forwarding address unknown.
+
 ## Three independent choices
 
 | Setting | Example options | What changes |

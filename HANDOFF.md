@@ -4,9 +4,9 @@ Start with the [research index and review method](README.md). The project asks t
 
 ## Current checkpoint
 
-**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.10i](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.11 — economics and institutions.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
+**Stages 1–3, [4A](DESIGN.md), 4B, [4C](earth/README.md#reconciliation) and [4D through 4D.11i](earth/README.md#stage-4d--dependency-network) complete. Next: 4D.11j — public delivery and regulatory capacity.** Work in stages and update this checkpoint and the README after each batch. The Git root is `climate-tech-tree/`; the original installation and scraped wiki are outside it.
 
-[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 620 definitions, 1,155 provenance links and 1,059 relationships touching 585 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g, 24 in 4D.9h, 19 in 4D.9i, 17 in 4D.9j, 19 in 4D.9k, 16 in 4D.9l, 16 in 4D.9m, 14 in 4D.9n, 12 in 4D.9o, 16 in 4D.9p, 13 in 4D.10a, 14 in 4D.10b, 11 in 4D.10c, 14 in 4D.10d, 14 in 4D.10e, 14 in 4D.10f, 14 in 4D.10g, 9 in 4D.10h and 10 in 4D.10i). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 633 tests.
+[Stage 4C audit](earth/README.md#stage-4c-audit): 144/144 candidates and 77/77 historical entries. Current snapshot: 652 definitions, 1,199 provenance links and 1,158 relationships touching 634 definitions (14 original, 15 in 4D.1, 27 in 4D.2, 12 in 4D.3a, 23 in 4D.3b, 16 in 4D.3c, 22 in 4D.4a, 18 in 4D.4b, 19 in 4D.4c, 26 in 4D.5a, 24 in 4D.5b, 28 in 4D.5c, 23 in 4D.6a, 24 in 4D.6b, 28 in 4D.6c, 23 in 4D.6d, 25 in 4D.7a, 28 in 4D.7b, 28 in 4D.7c, 27 in 4D.7d, 34 in 4D.7e, 29 in 4D.8a, 26 in 4D.8b, 25 in 4D.8c, 31 in 4D.8d, 23 in 4D.8e, 18 in 4D.8f, 21 in 4D.9a, 20 in 4D.9b, 22 in 4D.9c, 23 in 4D.9d, 26 in 4D.9e, 21 in 4D.9f, 24 in 4D.9g, 24 in 4D.9h, 19 in 4D.9i, 17 in 4D.9j, 19 in 4D.9k, 16 in 4D.9l, 16 in 4D.9m, 14 in 4D.9n, 12 in 4D.9o, 16 in 4D.9p, 13 in 4D.10a, 14 in 4D.10b, 11 in 4D.10c, 14 in 4D.10d, 14 in 4D.10e, 14 in 4D.10f, 14 in 4D.10g, 9 in 4D.10h, 10 in 4D.10i, 12 in 4D.11a, 10 in 4D.11b, 10 in 4D.11c, 11 in 4D.11d, 11 in 4D.11e, 11 in 4D.11f, 10 in 4D.11g, 12 in 4D.11h and 12 in 4D.11i). Provenance is not dependency. Run `.venv/Scripts/python.exe earth/validate.py --audit --pending`, `earth/pilot.py` and `-m unittest discover -s earth -v` with the repository virtual environment. Current suite: 767 tests.
 
 **4D.3c checkpoint:** the [72-hour case](earth/README.md#4d3c--grid-forming-support-microgrids-and-reliability) separates tested islanding from actual supply. `earth/test_reliability.py` verifies that extra empty capacity does not avert eight hours without critical electricity. The original school snapshots are unchanged. Electrical service alone does not establish safe indoor conditions.
 
@@ -102,11 +102,29 @@ Start with the [research index and review method](README.md). The project asks t
 
 **4D.10i checkpoint — 4D.10 complete:** [Space infrastructure](earth/README.md#4d10i--space-infrastructure-and-frontier-energy-research) in [frontier.py](earth/frontier.py) separates usable services from speculative generation. Exercise 24, [Power by the deadline](SCENARIOS.md#power-by-the-deadline), uses storage dispatch, finite backup and orbital duties. A study generates no electricity and does not gate terrestrial projects or authorise solar intervention.
 
-**Suggested 4D.11:** review [4C.7](earth/README.md#4c7--economics-institutions-and-political-philosophy) and the [institutions study](missing/institutions.md). Start with a local decision: distinguish authority, payment, service access and appeal rather than applying a political bonus. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
+**4D.11a checkpoint:** [Carbon charges](earth/README.md#4d11a--carbon-charges-and-household-dividends) in [levy.py](earth/levy.py) reproduce the [institutions study](missing/institutions.md). Exercise 25, [One levy, two promises](SCENARIOS.md#one-levy-two-promises), separates 17,000 in outside funding from 15,000 in net resource cost. Use actual post-work tonnes once, not the levy as a physical multiplier.
+
+**4D.11b checkpoint:** [Emissions caps](earth/README.md#4d11b--emissions-caps-and-allowance-markets) in [allowances.py](earth/allowances.py) use direct CO₂ from one registered source per operator. Exercise 26, [Who gets the spare hundred?](SCENARIOS.md#who-gets-the-spare-hundred), links renovation to annual banking and surrender. Preserve account deficits, keep private trades out of treasury receipts and never count cancellation as removal.
+
+**4D.11c checkpoint:** [Phase-out schedules](earth/README.md#4d11c--performance-standards-and-phase-out-schedules) in [phaseout.py](earth/phaseout.py) separate inspection, funding, installation and service. Exercise 27, [A deadline is not a heater](SCENARIOS.md#a-deadline-is-not-a-heater), contrasts a ten-year early retirement with conversion and a sales restriction. A compliant pump can still leave half the heat demand unmet.
+
+**4D.11d checkpoint:** [Development finance](earth/README.md#4d11d--development-banks-guarantees-and-currency-risk) in [finance.py](earth/finance.py) separates cash, exposure, draw, functioning assets and repayment. Exercise 28, [Who carries the currency risk?](SCENARIOS.md#who-carries-the-currency-risk), compares simultaneous calls with available cash. Include unfunded neighbours in the baseline when a grant shifts a scarce installation slot.
+
+**4D.11e checkpoint:** [Procurement](earth/README.md#4d11e--long-term-contracts-green-bonds-and-procurement) in [procurement.py](earth/procurement.py) keeps debt separate from accepted deliveries. Exercise 29, [What did the green bond buy?](SCENARIOS.md#what-did-the-green-bond-buy), compares refinancing and commissioning, then indexed steel orders. Use qualified plant output once; accepted emissions are a subset of production emissions.
+
+**4D.11f checkpoint:** [Utility tariffs](earth/README.md#4d11f--utility-governance-and-electricity-tariffs) in [tariffs.py](earth/tariffs.py) separate billing from collection, maintenance funding and physical access. Exercise 30, [Who pays for the wires?](SCENARIOS.md#who-pays-for-the-wires), holds service constant before replaying self-supply and flexible demand. Import dedicated bus readings once, not shared network totals per home.
+
+**4D.11g checkpoint:** [Community ownership](earth/README.md#4d11g--cooperative-and-community-ownership) in [ownership.py](earth/ownership.py) separates entry, votes, equity, project reserves and distributions. Exercise 31, [Whose wind farm?](SCENARIOS.md#whose-wind-farm), compares members and non-members. A dividend changes income, not metered service or existing arrears.
+
+**4D.11h checkpoint:** [Essential services](earth/README.md#4d11h--essential-services-and-household-income-protection) in [benefits.py](earth/benefits.py) compare prepaid electricity access, household-hours and medical interruptions. Exercise 32, [Paid but still without power](SCENARIOS.md#paid-but-still-without-power), includes an offline claimant outside the utility register. Emergency supply has a separate physical limit.
+
+**4D.11i checkpoint — P1–P9 complete:** [Rental renovations](earth/README.md#4d11i--rental-incentives-and-renovation-finance) in [rentals.py](earth/rentals.py) separate capital, commissioning and original tenant outcomes. Exercise 33, [Who keeps the savings?](SCENARIOS.md#who-keeps-the-savings), compares rent conditions, moves and competing crew priorities. Never substitute a new tenant's bill for missing follow-up.
+
+**Suggested 4D.11j:** begin [P10–P18](missing/governance.md) with public delivery and regulatory capacity. Compare staff, delegated work, rework, missing surveys and contractor failure under the same budget. Link delivery capacity to existing queues without allocating staff twice. Keep state outside the graph and leave progression to 4E, inherited regional state to 4F and full reachability to 4G.
 
 [Endgame proposal](earth/README.md#a-shared-assessment-not-a-race): `Thresh` and `TranT` are analogies for shared assessment and repeatable durability review. The reporting compact, evidence check and durability review are reusable definitions. Scenario-specific qualification and victory tests are not technologies. The ten-year lookback and recovery deadlines are illustrative; no endgame simulation has been implemented.
 
-**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.11 next.
+**Playability direction (4E–5):** [Build your own game](SCENARIOS.md#build-your-own-game) makes selectable, composable interests a first-class play mode alongside guided scenarios and offline educational packs. Separate scope from difficulty. Test swapping fixed timetables and power allowances for delegated or player-controlled services without changing outcomes for identical inputs or double-counting assets. Test the one-investment flood decision on paper, then the school feeder, before specifying a general scenario runner. This is a proposal, not an implemented mode. Continue 4D.11j next.
 
 ## Research workflow
 
@@ -181,7 +199,17 @@ Start with the [research index and review method](README.md). The project asks t
 | 4D.10g | Quantum sensing and experimental computing — complete |
 | 4D.10h | Fundamental science and long-term research — complete |
 | 4D.10i | Space infrastructure and frontier energy research — complete |
-| 4D.11 | Economics and institutions |
+| 4D.11a | Carbon charges and household dividends — complete |
+| 4D.11b | Emissions caps and allowance markets — complete |
+| 4D.11c | Performance standards and phase-out schedules — complete |
+| 4D.11d | Development banks, guarantees and currency risk — complete |
+| 4D.11e | Long-term contracts, green bonds and procurement — complete |
+| 4D.11f | Utility governance and electricity tariffs — complete |
+| 4D.11g | Cooperative and community ownership — complete |
+| 4D.11h | Essential services and household income protection — complete |
+| 4D.11i | Rental incentives and renovation finance — complete |
+| 4D.11j | Public delivery and regulatory capacity |
+| 4D.11 remainder | Economics and institutions |
 | 4D.12 | Endgame and dependency audit |
 | 4E | Design research branches and player-facing progression |
 | 4F | Define starting conditions and regional differences |

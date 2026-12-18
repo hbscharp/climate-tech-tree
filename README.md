@@ -372,4 +372,22 @@ The [proposed endgame](earth/README.md#a-shared-assessment-not-a-race) separates
 
 **[4D.10i · Space infrastructure and frontier energy research](earth/README.md#4d10i--space-infrastructure-and-frontier-energy-research) completes 4D.10.** The catalogue has 620 definitions and 1,059 relationships. [Frontier tests](earth/test_frontier.py) separate satellite service gaps from orbital power studies. Try [Power by the deadline](SCENARIOS.md#power-by-the-deadline).
 
-**Next: 4D.11 — economics and institutions.** Identify who can decide, who pays and who receives the service. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
+**[4D.11a · Carbon charges and household dividends](earth/README.md#4d11a--carbon-charges-and-household-dividends) complete.** Economics and institutions begins with 624 definitions and 1,071 relationships. [Levy tests](earth/test_levy.py) reconcile actual receipts, renovation grants, household cash changes and outstanding claims. Try [One levy, two promises](SCENARIOS.md#one-levy-two-promises).
+
+**[4D.11b · Emissions caps and allowance markets](earth/README.md#4d11b--emissions-caps-and-allowance-markets) complete.** The catalogue has 627 definitions and 1,081 relationships. [Registry tests](earth/test_allowances.py) track auctions, transfers, surrender, retirement and banking separately from physical emissions. Try [Who gets the spare hundred?](SCENARIOS.md#who-gets-the-spare-hundred).
+
+**[4D.11c · Performance standards and phase-out schedules](earth/README.md#4d11c--performance-standards-and-phase-out-schedules) complete.** The catalogue has 630 definitions and 1,091 relationships. [Phase-out tests](earth/test_phaseout.py) compare sales restrictions, compulsory retirement and measured performance under limited inspection and installation capacity. Try [A deadline is not a heater](SCENARIOS.md#a-deadline-is-not-a-heater).
+
+**[4D.11d · Development banks, guarantees and currency risk](earth/README.md#4d11d--development-banks-guarantees-and-currency-risk) complete.** The catalogue has 635 definitions and 1,102 relationships. [Finance tests](earth/test_finance.py) separate approvals, loans, guarantee calls and additional projects under shared delivery constraints. Try [Who carries the currency risk?](SCENARIOS.md#who-carries-the-currency-risk).
+
+**[4D.11e · Long-term contracts, green bonds and procurement](earth/README.md#4d11e--long-term-contracts-green-bonds-and-procurement) complete.** The catalogue has 639 definitions and 1,113 relationships. [Procurement tests](earth/test_procurement.py) distinguish debt service, commissioned capacity and accepted steel deliveries. Try [What did the green bond buy?](SCENARIOS.md#what-did-the-green-bond-buy).
+
+**[4D.11f · Utility governance and electricity tariffs](earth/README.md#4d11f--utility-governance-and-electricity-tariffs) complete.** The catalogue has 643 definitions and 1,124 relationships. [Tariff tests](earth/test_tariffs.py) compare household bills, arrears, service gaps and maintenance funding under four rate designs. Try [Who pays for the wires?](SCENARIOS.md#who-pays-for-the-wires).
+
+**[4D.11g · Cooperative and community ownership](earth/README.md#4d11g--cooperative-and-community-ownership) complete.** The catalogue has 646 definitions and 1,134 relationships. [Ownership tests](earth/test_ownership.py) compare voting rights, construction overruns, reserves and household income from the same wind farm. Try [Whose wind farm?](SCENARIOS.md#whose-wind-farm).
+
+**[4D.11h · Essential services and household income protection](earth/README.md#4d11h--essential-services-and-household-income-protection) complete.** The catalogue has 649 definitions and 1,146 relationships. [Benefit tests](earth/test_benefits.py) compare cash assistance, offline access, medical power continuity and finite emergency supply. Try [Paid but still without power](SCENARIOS.md#paid-but-still-without-power).
+
+**[4D.11i · Rental incentives and renovation finance](earth/README.md#4d11i--rental-incentives-and-renovation-finance) completes P1–P9.** The catalogue has 652 definitions and 1,158 relationships. [Rental tests](earth/test_rentals.py) follow the original household separately from the renovated building and reconcile advances on sale. Try [Who keeps the savings?](SCENARIOS.md#who-keeps-the-savings).
+
+**Next: 4D.11j — public delivery and regulatory capacity.** Compare staffing, contractor dependence, rework and backlogs under a fixed workload. See the [remaining roadmap](HANDOFF.md#provisional-roadmap).
